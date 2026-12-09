@@ -1,6 +1,6 @@
-﻿# History of the Day — Frontend
+# History of the Day — Frontend
 
-A Vue application for reading daily historical stories in selected languages and at individual language levels. It runs locally in a web browser and is being prepared for use as a Telegram Mini App. Stories and administrative configuration are served by a separate Content Repository over HTTP.
+A Vue application for reading daily historical stories in selected languages and at individual language levels. It runs in a web browser and as a Telegram Mini App. Stories and administrative configuration are served by a separate Content Repository over HTTP.
 
 ## Project status
 
@@ -18,7 +18,7 @@ The local web MVP implements:
 - Feature flags, maintenance mode with Retry, local-day rollover and resume handling without interrupting Reader or Quiz.
 - Light/dark browser themes and Telegram appearance/safe-area adaptation, checked with SDK mocks.
 
-Frontend and content are published independently through GitHub Actions and Pages. The frontend workflow builds and validates master, then deploys only its verified dist artifact through the frontend-pages environment. Iteration 15 implements CloudStorage inside Telegram and localStorage outside it, without automatic fallback. SDK-controlled tests cover launch, storage failures and theme updates; bot configuration and real Telegram acceptance are still pending. See [Telegram setup and checks](docs/TELEGRAM_INTEGRATION.md).
+Frontend and content are published independently through GitHub Actions and Pages. The frontend workflow builds and validates master, then deploys only its verified dist artifact through the frontend-pages environment. Iteration 15 implements CloudStorage inside Telegram and localStorage outside it, without automatic fallback. SDK tests cover launch, storage failures and theme updates. The user confirmed Main Mini App launch, persistence, theme changes and offline Save/Retry on iOS; native gestures and the exact client matrix remain iteration 16. See [Telegram setup and checks](docs/TELEGRAM_INTEGRATION.md).
 
 See the [documentation index](docs/README.md), [product requirements](REQUIREMENTS.md), [agent instructions](AGENTS.md) and local [implementation plan](IMPLEMENTATION_PLAN.md). The implementation plan is currently ignored by Git; it may be absent from a fresh clone.
 
@@ -203,12 +203,12 @@ Archive dates survive navigation through Reader and Quiz. Local-day rollover and
 
 - [Project consistency review](docs/PROJECT_REVIEW.md): local checks on 9 December 2026, temporary-test discovery correction and observations about the unchanged implementation plan.
 - [Frontend publication](docs/FRONTEND_PUBLICATION.md): iteration 14 workflow, Pages build settings and deployment acceptance status.
-- [Telegram integration](docs/TELEGRAM_INTEGRATION.md): iteration 15 implementation, BotFather setup and outstanding real-client acceptance.
+- [Telegram integration](docs/TELEGRAM_INTEGRATION.md): iteration 15 implementation, BotFather setup and user-confirmed iOS acceptance.
 - [Local MVP acceptance](docs/LOCAL_MVP_ACCEPTANCE.md): historical iteration 11 checks with synthetic content, including browser flows and controlled lifecycle/error scenarios.
 - [Skill compatibility](docs/SKILL_COMPATIBILITY.md): historical iteration 12 evidence; later corpus checks are linked separately.
 - [Content publication](docs/CONTENT_PUBLICATION.md): iteration 13 Actions/Pages acceptance, rejected invalid publication, catalogue changes, restoration and CDN limitations.
 
-T-01 is complete for the recorded corpora, not all future content. Content portions of T-02/T-03 are complete for their documented snapshots. Iteration 14 established the frontend public URL and verified its artifact bytes, paths and browser flows. T-04 covers physical Telegram, CloudStorage and native iOS/Android gesture interactions; SDK-mock appearance tests do not close it.
+T-01 is complete for the recorded corpora, not all future content. Content portions of T-02/T-03 are complete for their documented snapshots. Iteration 14 established the frontend public URL and verified its artifact bytes, paths and browser flows. Iteration 15 added user-confirmed Telegram/CloudStorage checks on iOS. T-04 remains open for native gestures and the final client/version matrix; neither SDK mocks nor one reported client establish all-platform acceptance.
 
 ## Git hooks and commits
 

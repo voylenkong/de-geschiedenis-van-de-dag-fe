@@ -2,11 +2,17 @@
 
 ## Status
 
-The client integration is implemented and checked with a controlled Telegram SDK.
-It is not yet accepted in a real Telegram client. The user identified the launch
-bot as [@fiveminutestories_bot](https://t.me/fiveminutestories_bot) and confirmed
-that its Mini App launch is not configured yet. Bot configuration and real-client
-CloudStorage/theme checks remain required before iteration 15 is complete.
+Iteration 15 is complete for the implemented client and user-reported iOS checks
+on 9 December 2026. The user identified the launch
+bot as [@fiveminutestories_bot](https://t.me/fiveminutestories_bot) and confirmed on
+9 December 2026 that its Main Mini App is configured with the published application
+URL. The user also confirmed that languages, levels and font choice survived
+closing and reopening the Mini App. Theme switching also works, as reported by
+the user on iOS. Relaunch also returns to today's Stories without restoring the
+previous archive/quiz context. The user also confirmed failed offline Save,
+retained choices and successful Retry after reconnecting. The Telegram version
+has not been provided; exact client versions and broader platform/gesture checks
+remain iteration 16/T-04.
 
 The application URL remains:
 
@@ -77,7 +83,7 @@ two external-corpus tests explicitly skipped. New service/component tests cover:
 The production Pages build, type checking, artifact verification and read-only
 Oxlint/ESLint passed. These checks do not prove operation of native CloudStorage.
 
-## Real-client acceptance still required
+## Real-client acceptance procedure
 
 Record the Telegram client/platform/version and results after bot setup:
 
@@ -105,7 +111,22 @@ overflow or registered Service Workers. This confirms ordinary web behaviour;
 it is not native Telegram/CloudStorage acceptance. Temporary tooling and artifacts
 remain under ignored logs, outside the published application.
 
-Real-client evidence remains pending BotFather setup and testing in Telegram.
+### User-reported Telegram checks — 9 December 2026
+
+- Main Mini App configuration on the published URL: confirmed.
+- Languages, individual levels and Large font persisted after closing/reopening:
+  confirmed by the user in response to the real-client test instructions.
+- Theme switching in the open Mini App: confirmed by the user on iOS.
+- Relaunch after an archive story/Quiz: today's Stories opens without restoring
+  the previous quiz, confirmed by the user on iOS.
+- Offline Save and recovery: the user confirmed an error while Wi-Fi/mobile data
+  were disabled, choices retained on screen, then successful Retry after reconnecting.
+- Explicit Reset for corrupt/unsupported data, failed removal and strict lack of
+  localStorage fallback were verified with controlled SDK tests. Corruption/reset
+  was not manufactured in the user's native cloud record.
+- Client platform: iOS; version not provided. These are user-reported native
+  results, separate from the automated SDK and public browser evidence above.
+
 Native gestures and the final iOS/Android matrix remain iteration 16/T-04.
 
 ## References

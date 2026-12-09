@@ -1,9 +1,10 @@
 # Frontend documentation
 
-Documentation updated on 9 December 2026. The local MVP and iterations 12–14
+Documentation updated on 9 December 2026. The local MVP and iterations 12–15
 are complete within their documented checks. Frontend and content have been
 published independently, including public web acceptance of the frontend.
-Physical Telegram and CloudStorage checks remain T-04.
+Telegram launch, CloudStorage persistence, theme and offline Save/Retry were
+confirmed by the user on iOS. Native gestures and the exact client matrix remain T-04.
 
 [REQUIREMENTS.md](../REQUIREMENTS.md) defines product behaviour;
 [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md) defines iteration order.
@@ -17,7 +18,7 @@ These reports describe specific snapshots, not a new test run of the current cod
 | [Skill compatibility](SKILL_COMPATIBILITY.md) | Historical iteration 12 audit of five Dutch editions and the schema then in use |
 | [Content publication](CONTENT_PUBLICATION.md) | Iteration 13 outcome, cloud acceptance links and CDN limitations |
 | [Frontend publication](FRONTEND_PUBLICATION.md) | Iteration 14 workflow, deployment configuration and acceptance status |
-| [Telegram integration](TELEGRAM_INTEGRATION.md) | Iteration 15 client implementation, BotFather setup and pending real-client checks |
+| [Telegram integration](TELEGRAM_INTEGRATION.md) | Iteration 15 implementation, BotFather setup, SDK tests and user-confirmed iOS checks |
 
 Current Content Repository reports are maintained separately:
 
