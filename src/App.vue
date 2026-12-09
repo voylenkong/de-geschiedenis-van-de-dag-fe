@@ -1,47 +1,116 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { onMounted, onUnmounted, watch } from 'vue'
+import { useConfig } from '@/composables/useConfig'
+import PreferencesShell from '@/components/PreferencesShell.vue'
+import MaintenanceView from '@/components/MaintenanceView.vue'
+import { useTheme } from '@/composables/useTheme'
+import { usePreferences } from '@/composables/usePreferences'
+import { useStories } from '@/composables/useStories'
+import { createRefreshState } from '@/composables/useRefresh'
+import { useDayRollover } from '@/composables/useDayRollover'
+
+const configuration = useConfig()
+const { state, config, manifest, content, load } = configuration
+const preferences = usePreferences()
+const updates = createRefreshState(configuration, preferences, useStories())
+useDayRollover(preferences, updates)
+const { refreshing, error: refreshError, refresh, cancel } = updates
+function requestRefresh() {
+  return refreshError.value === null ? refresh() : updates.retry()
+}
+onUnmounted(cancel)
+onMounted(load)
+useTheme(() => config.value?.appearance.theme)
+watch(
+  () => config.value?.app.name,
+  (name) => {
+    if (name) document.title = name
+  },
+)
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+  <main class="startup" :aria-busy="state.status === 'idle' || state.status === 'loading'">
+    <div v-if="state.status === 'error'" class="startup-error">
+      <h1 class="page-title">Unable to load the app</h1>
+      <div class="state-panel">
+        <span class="state-symbol" aria-hidden="true">!</span>
+        <p role="alert">Check your connection and try again.</p>
+        <button type="button" @click="load">Retry</button>
+      </div>
     </div>
-  </header>
-
-  <main>
-    <TheWelcome />
+    <MaintenanceView
+      v-else-if="state.status === 'ready' && config?.maintenance.enabled"
+      :name="config.app.name"
+      :message="config.maintenance.message"
+      :busy="refreshing"
+      :failed="refreshError !== null"
+      @retry="requestRefresh"
+    />
+    <template v-else-if="state.status === 'ready'">
+      <h1 class="sr-only">{{ config?.app.name }}</h1>
+      <PreferencesShell
+        v-if="config && manifest && content"
+        :config="config"
+        :manifest="manifest"
+        :content="content"
+        :refreshing="refreshing"
+        :refresh-error="refreshError !== null"
+        @refresh="requestRefresh"
+      />
+    </template>
+    <div v-else class="state-panel" role="status">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <p>Loading…</p>
+    </div>
   </main>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+button {
+  margin-top: 1rem;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
 }
+button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+</style>
 
-.logo {
+<style scoped>
+.startup-error .state-panel {
+  margin-top: 20vh;
+}
+.startup-error button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+}
+.loading-spinner {
   display: block;
-  margin: 0 auto 2rem;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
 }
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
   }
 }
 </style>

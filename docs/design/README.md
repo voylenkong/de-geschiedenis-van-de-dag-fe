@@ -1,0 +1,61 @@
+# History of the Day — design references
+
+This is the consolidated guide to the frontend design references. Five main screens
+and five state references are editable SVG at a reference viewport of 390 × 844 CSS px.
+Open them directly in a browser; CSS media queries preview dark mode. They are the
+agreed visual references under section 4.7 of [REQUIREMENTS.md](../../REQUIREMENTS.md),
+not production UI or fixed application dimensions. Historical text, dates, credits,
+images and selected answers are examples, not published content.
+
+## Implementation notes
+
+Use the requirements for behaviour and [DESIGN_SYSTEM.md](reference/DESIGN_SYSTEM.md) for
+application mappings. Build responsive Vue components, not SVG screenshots. Read
+SVG source for layout and labels. Use the manifest, configuration and preferences;
+do not hardcode sample languages, dates, stories or selections. All A0–B2 levels
+are mandatory contract values. Display actual story images and complete clickable
+source titles and credits. Respect Telegram theme and safe areas.
+
+Settings and Stories are the main sections; Reader and Quiz use back navigation.
+Archive is inside Stories: arrows, Calendar and Back to today. Refresh operates
+only at the top of Stories, atomically loading configuration, manifest and required
+stories; failure preserves the previous dataset. It is unavailable in Reader/Quiz.
+
+## References
+- [Language settings](reference/screens/01-language-settings.svg) — first launch and preferences.
+- [Stories feed](reference/screens/02-stories-feed.svg) — personalized feed.
+- [Story Reader](reference/screens/03-story-reader.svg) — scrollable; About and Sources initially collapsed.
+- [Quiz](reference/screens/04-quiz.svg) — selected answer example, without correctness feedback.
+- [Quiz result](reference/screens/05-quiz-result.svg) — score and correct answers.
+- [States](reference/states/) — loading, empty, error, refreshing and maintenance.
+
+## Agreed behaviour
+
+- First launch has no preselected language; selecting one assigns A1. At least one
+  active language is required before Save. If all saved selections are disabled,
+  open Settings while preserving preferences.
+- Quiz shows correctness only in Result. Next requires an answer; Back preserves
+  answers. Confirmed unfinished exit and Try again reset the attempt.
+- Maintenance blocks other screens with a plain-text message and Retry.
+- Archive uses the same feed layout; Back to today works even if today is empty.
+- Source panels expand to complete clickable titles. Image attribution stays
+  visible regardless of the sources flag; an image failure uses a placeholder.
+
+These are agreed Q-01–Q-14 decisions, not pending proposals. SVG examples do not
+override them. Archive, Quiz, refresh and maintenance are implemented in the local
+MVP; target Telegram verification remains separate. The SVG files themselves were
+not changed during documentation reconciliation.
+
+## Reference scope and implementation status
+
+The obsolete JPEG reference was removed at the user's request; it is not an
+alternative requirement. The design system documents application colours, safe
+areas, responsive layout and accessibility, including explicit mappings from the
+older SVG colour tokens. Reader font sizes come from administrative configuration
+and saved preferences rather than fixed SVG text sizes.
+
+Archive, Quiz/Result, refresh and maintenance were implemented in iterations 07–10
+and covered by the [local MVP acceptance](../LOCAL_MVP_ACCEPTANCE.md). That record
+does not establish physical Telegram operation or publication of the frontend.
+This documentation merge changes explanations and links, not SVG artwork or
+product decisions. All design guidance is now in this README and the design system.

@@ -1,0 +1,78 @@
+name: Validate and publish frontend
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_CONTENT_BASE_URL: ${{ vars.VITE_CONTENT_BASE_URL }}
+      PAGES_BASE_PATH: /${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Enable tracked hook for the fresh clone, preserving existing settings
+        run: |
+          if git config --local --get core.hooksPath; then
+            echo 'Keeping existing hook configuration'
+          else
+            git config --local core.hooksPath .githooks
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - name: Require an explicitly configured content URL
+        run: test -n "$VITE_CONTENT_BASE_URL"
+      - run: npm ci
+      - name: Lint without rewriting source
+        run: |
+          ./node_modules/.bin/oxlint .
+          ./node_modules/.bin/eslint .
+      - name: Run unit tests without requiring external checkouts
+        run: npm run test:unit -- --run
+      - name: Type-check and build for the project Pages path
+        run: npm run build
+      - name: Check public paths and deployment contents
+        run: node scripts/verify-frontend-build.mjs dist "$PAGES_BASE_PATH" "$VITE_CONTENT_BASE_URL"
+      - name: Upload only the verified frontend
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          name: frontend-pages
+          path: dist
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: frontend-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check existing Pages configuration
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Deploy the verified frontend
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: frontend-pages
