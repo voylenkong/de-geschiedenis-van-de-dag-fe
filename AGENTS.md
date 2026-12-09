@@ -4,7 +4,7 @@
 
 These instructions apply to the frontend repository. [REQUIREMENTS.md](REQUIREMENTS.md) defines product behaviour; this file defines how agents work. Follow applicable nested instructions as well.
 
-Q-01–Q-14 are agreed. Read their current decisions rather than reopening them. Section 13 tracks technical checks T-01–T-04. Use [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [docs/README.md](docs/README.md) for iteration status and evidence: the local MVP and independent frontend/content publications have recorded acceptance. The implementation plan was intentionally left unchanged during iteration 14 at the user's request; consult its publication report for that outcome. Physical Telegram verification must not be inferred from web acceptance.
+Q-01–Q-14 are agreed. Read their current decisions rather than reopening them. Section 13 tracks technical checks T-01–T-04. Use [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [docs/README.md](docs/README.md) for iteration status and evidence: the local MVP and independent frontend/content publications have recorded acceptance. Physical Telegram verification must not be inferred from web acceptance.
 
 The Content Repository and the authoring Skill are separate projects. Their validation, generation and publication tools belong there. Do not copy their responsibilities or content into this repository.
 
@@ -106,7 +106,7 @@ Historical accuracy, image rights and external source availability are authoring
 
 ## 7. Preferences and navigation
 
-- The target contract uses CloudStorage inside Telegram and localStorage outside it, without automatic fallback on failure. The current local MVP implements localStorage only; the CloudStorage adapter belongs to the planned Telegram integration. Do not describe it as implemented or use localStorage as an implicit substitute when adding that integration.
+- The preference service selects CloudStorage inside Telegram and localStorage outside it, without automatic fallback. Keep cloud API failures distinct from corrupt saved data. Client code is implemented and SDK-tested; consult the Telegram integration report before claiming real-client acceptance.
 - Persist selected languages, each language's level and font choice. Do not persist the active date, screen, story, quiz attempt or results.
 - A storage read failure offers Retry without overwriting data. Corrupt or unknown preferences require explicit Reset settings.
 - A write failure retains the user's current choices and offers another save attempt; do not report success.
@@ -168,6 +168,7 @@ For documentation-only changes, verify accuracy, referenced paths and Markdown r
 - Make minimal coherent changes within the task. Avoid unrelated refactoring and preserve existing user work.
 - Do not create future files or dependencies in advance.
 - Do not change requirements to fit existing code. Record an agreed product change explicitly.
+- When implementing an iteration, update its status and verified acceptance checkboxes in IMPLEMENTATION_PLAN.md, with links to evidence. Apply task-specific restrictions only within their stated scope.
 - README must describe real commands, environment settings and limitations. Do not describe unverified integrations as working.
 - Keep documentation prose in English; preserve original-language story titles. Historical reports remain historical evidence: record new checks separately rather than silently rewriting their results as current facts.
 - Do not commit, push or publish unless included in the user's instructions.

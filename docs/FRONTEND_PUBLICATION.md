@@ -172,8 +172,9 @@ were not modified in iteration 14.
 Iteration 14 is complete for web publication (AC-01/14/18/19 and the frontend URL
 part of T-02). Physical Telegram, CloudStorage and native gestures remain T-04 and
 iterations 15–16. The previously recorded editorial content issue remains outside
-this deployment. IMPLEMENTATION_PLAN.md was left byte-for-byte unchanged at the
-user's request; its iteration 14 checkboxes have not been edited.
+this deployment. Iteration 14 is also marked complete in IMPLEMENTATION_PLAN.md.
+The user clarified that leaving the plan unchanged applied only to the earlier
+structural audit; completed implementation iterations must be recorded in it.
 
 ## Sources
 

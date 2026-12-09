@@ -10,7 +10,7 @@ Iteration 14 web publication and public browser acceptance completed on 9 Decemb
 
 The local web MVP implements:
 
-- Settings with user-selected languages, a separate A0–B2 level for each language, and localStorage persistence with explicit error recovery.
+- Settings with user-selected languages, a separate A0–B2 level for each language, and preference storage with explicit error recovery.
 - Today's Stories feed and an archive with arrows, a date picker and Back to today.
 - Reader with level-specific content, adjustable text size, description, sources and image attribution.
 - A three-question Quiz and result screen, exit confirmation, retry and preservation of the originating archive date.
@@ -18,7 +18,7 @@ The local web MVP implements:
 - Feature flags, maintenance mode with Retry, local-day rollover and resume handling without interrupting Reader or Quiz.
 - Light/dark browser themes and Telegram appearance/safe-area adaptation, checked with SDK mocks.
 
-Frontend and content are published independently through GitHub Actions and Pages. The frontend workflow builds and validates master, then deploys only its verified dist artifact through the frontend-pages environment. CloudStorage is not implemented: the current preferences store uses localStorage. Physical Telegram launch, CloudStorage behaviour and native gesture interactions remain separate integration work. The requirement to use CloudStorage inside Telegram must not be mistaken for an implemented storage adapter.
+Frontend and content are published independently through GitHub Actions and Pages. The frontend workflow builds and validates master, then deploys only its verified dist artifact through the frontend-pages environment. Iteration 15 implements CloudStorage inside Telegram and localStorage outside it, without automatic fallback. SDK-controlled tests cover launch, storage failures and theme updates; bot configuration and real Telegram acceptance are still pending. See [Telegram setup and checks](docs/TELEGRAM_INTEGRATION.md).
 
 See the [documentation index](docs/README.md), [product requirements](REQUIREMENTS.md), [agent instructions](AGENTS.md) and local [implementation plan](IMPLEMENTATION_PLAN.md). The implementation plan is currently ignored by Git; it may be absent from a fresh clone.
 
@@ -195,7 +195,7 @@ Configuration, manifest and story JSON use request `cache: 'no-store'`; validate
 
 Ordinary loading isolates individual story failures and offers Retry. Refresh prepares a complete candidate configuration, manifest, feed and cache before applying them together; a required request failure retains the previous snapshot. Missing stories produce an empty state, while image errors use a placeholder. Image attribution remains visible even when historical sources are disabled.
 
-Preferences are stored under `history-of-the-day.preferences`. Only languages, per-language levels and font choice are persisted. Dates, active screens, stories, attempts and results remain in memory. Storage failures offer explicit recovery; corrupt or unsupported saved preferences require Reset settings rather than silent replacement.
+Browser preferences are stored under `history-of-the-day.preferences`; Telegram CloudStorage uses `history-of-the-day-preferences`, because cloud keys do not allow dots. The storage system is selected once and never changed on failure. Only languages, per-language levels and font choice are persisted. Dates, active screens, stories, attempts and results remain in memory. Storage failures offer explicit recovery; corrupt or unsupported saved preferences require Reset settings rather than silent replacement.
 
 Archive dates survive navigation through Reader and Quiz. Local-day rollover and resume update a today context while retaining an archive context and avoiding interruptions to Reader, Quiz or Result. Feature flags and maintenance changes apply at startup or a successful data refresh, not through forced updates while reading.
 
@@ -203,6 +203,7 @@ Archive dates survive navigation through Reader and Quiz. Local-day rollover and
 
 - [Project consistency review](docs/PROJECT_REVIEW.md): local checks on 9 December 2026, temporary-test discovery correction and observations about the unchanged implementation plan.
 - [Frontend publication](docs/FRONTEND_PUBLICATION.md): iteration 14 workflow, Pages build settings and deployment acceptance status.
+- [Telegram integration](docs/TELEGRAM_INTEGRATION.md): iteration 15 implementation, BotFather setup and outstanding real-client acceptance.
 - [Local MVP acceptance](docs/LOCAL_MVP_ACCEPTANCE.md): historical iteration 11 checks with synthetic content, including browser flows and controlled lifecycle/error scenarios.
 - [Skill compatibility](docs/SKILL_COMPATIBILITY.md): historical iteration 12 evidence; later corpus checks are linked separately.
 - [Content publication](docs/CONTENT_PUBLICATION.md): iteration 13 Actions/Pages acceptance, rejected invalid publication, catalogue changes, restoration and CDN limitations.

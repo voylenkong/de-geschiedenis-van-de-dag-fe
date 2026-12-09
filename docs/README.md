@@ -17,6 +17,7 @@ These reports describe specific snapshots, not a new test run of the current cod
 | [Skill compatibility](SKILL_COMPATIBILITY.md) | Historical iteration 12 audit of five Dutch editions and the schema then in use |
 | [Content publication](CONTENT_PUBLICATION.md) | Iteration 13 outcome, cloud acceptance links and CDN limitations |
 | [Frontend publication](FRONTEND_PUBLICATION.md) | Iteration 14 workflow, deployment configuration and acceptance status |
+| [Telegram integration](TELEGRAM_INTEGRATION.md) | Iteration 15 client implementation, BotFather setup and pending real-client checks |
 
 Current Content Repository reports are maintained separately:
 

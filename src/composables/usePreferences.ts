@@ -9,16 +9,17 @@ import {
 import type { ReadyFeedItem } from './useStories'
 import { createQuizState } from './useQuiz'
 import {
-  createLocalPreferencesStore,
+  createPreferencesStore,
   PreferencesDataError,
   type PreferencesStore,
 } from '@/services/preferences'
 import { parsePreferences } from '@/utils/validation'
 import { isCalendarDate, localDate } from '@/utils/dates'
+import { BOOTSTRAP_POLICY } from '@/services/http'
 
 type Phase = 'idle' | 'loading' | 'ready' | 'read-error' | 'invalid'
 export function createPreferencesState(
-  store: PreferencesStore = createLocalPreferencesStore(),
+  store?: PreferencesStore,
   now: () => Date = () => new Date(),
 ) {
   const phase = ref<Phase>('idle')
@@ -31,6 +32,11 @@ export function createPreferencesState(
   const fontSize = ref<Preferences['fontSize'] | null>(null)
   const fontError = shallowRef<unknown>(null)
   const config = shallowRef<AppConfig | null>(null)
+  const storage =
+    store ??
+    createPreferencesStore(
+      () => config.value?.network.requestTimeoutMs ?? BOOTSTRAP_POLICY.requestTimeoutMs,
+    )
   const manifest = shallowRef<Manifest | null>(null)
   const saved = shallowRef<Preferences | null>(null)
   // An empty draft is allowed before first Save; persisted preferences are validated.
@@ -249,7 +255,7 @@ export function createPreferencesState(
     resetError.value = null
     pendingRead = (async () => {
       try {
-        const preferences = await store.read()
+        const preferences = await storage.read()
         saved.value = preferences
         draft.value = preferences ? clone(preferences) : emptyDraft()
         fontSize.value = draft.value.fontSize
@@ -318,7 +324,7 @@ export function createPreferencesState(
     operation.value = 'saving'
     writeError.value = null
     try {
-      await store.write(next)
+      await storage.write(next)
       saved.value = next
       draft.value = clone(next)
       fontSize.value = next.fontSize
@@ -350,7 +356,7 @@ export function createPreferencesState(
     const next = parsePreferences({ ...saved.value, fontSize: choice })
     operation.value = 'font-saving'
     try {
-      await store.write(next)
+      await storage.write(next)
       saved.value = next
     } catch (error) {
       fontError.value = error
@@ -366,7 +372,7 @@ export function createPreferencesState(
     operation.value = 'resetting'
     resetError.value = null
     try {
-      await store.reset()
+      await storage.reset()
       saved.value = null
       draft.value = emptyDraft()
       fontSize.value = draft.value.fontSize

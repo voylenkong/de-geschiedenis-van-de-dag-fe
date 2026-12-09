@@ -5,9 +5,27 @@ interface Insets {
   bottom?: number
   left?: number
 }
-export interface TelegramAppearance {
+export type CloudCallback = (error: unknown, value?: unknown) => void
+export interface TelegramCloudStorage {
+  getKeys(callback: CloudCallback): unknown
+  getItem(key: string, callback: CloudCallback): unknown
+  setItem(key: string, value: string, callback: CloudCallback): unknown
+  removeItem(key: string, callback: CloudCallback): unknown
+}
+export interface TelegramWebApp {
   platform?: string
   initData?: string
+  ready?: () => void
+  isVersionAtLeast?: (version: string) => boolean
+  CloudStorage?: TelegramCloudStorage
+  colorScheme?: 'light' | 'dark'
+  themeParams?: Record<string, string | undefined>
+  safeAreaInset?: Insets
+  contentSafeAreaInset?: Insets
+  onEvent?: (event: TelegramVisualEvent, callback: () => void) => void
+  offEvent?: (event: TelegramVisualEvent, callback: () => void) => void
+}
+export interface TelegramAppearance extends TelegramWebApp {
   colorScheme: 'light' | 'dark'
   themeParams: Record<string, string | undefined>
   safeAreaInset?: Insets
@@ -17,23 +35,40 @@ export interface TelegramAppearance {
 }
 declare global {
   interface Window {
-    Telegram?: { WebApp?: TelegramAppearance }
+    Telegram?: { WebApp?: TelegramWebApp }
   }
 }
 
-// Appearance only: launch data is never authentication and is not read as user identity.
+// Launch hints select client integration; they are never authentication or user identity.
+export function isTelegramEnvironment(): boolean {
+  const app = window.Telegram?.WebApp
+  const parameters = new URLSearchParams(window.location.hash.slice(1))
+  return Boolean(
+    (typeof app?.initData === 'string' && app.initData.length > 0) ||
+    (typeof app?.platform === 'string' && app.platform !== '' && app.platform !== 'unknown') ||
+    parameters.has('tgWebAppData') ||
+    parameters.has('tgWebAppPlatform'),
+  )
+}
+function hasAppearance(app: TelegramWebApp): app is TelegramAppearance {
+  return (
+    (app.colorScheme === 'light' || app.colorScheme === 'dark') &&
+    typeof app.onEvent === 'function' &&
+    typeof app.offEvent === 'function' &&
+    typeof app.themeParams === 'object' &&
+    app.themeParams !== null &&
+    !Array.isArray(app.themeParams)
+  )
+}
 export function telegramAppearance(): TelegramAppearance | undefined {
   const app = window.Telegram?.WebApp
-  if (
-    !app ||
-    (!app.initData && (!app.platform || app.platform === 'unknown')) ||
-    !['light', 'dark'].includes(app.colorScheme) ||
-    typeof app.onEvent !== 'function' ||
-    typeof app.offEvent !== 'function' ||
-    !app.themeParams
-  )
-    return
-  return app
+  return isTelegramEnvironment() && app && hasAppearance(app) ? app : undefined
+}
+export function initializeTelegram(): void {
+  if (!isTelegramEnvironment()) return
+  const app = window.Telegram?.WebApp
+  if (!app || typeof app.ready !== 'function') throw new Error('Telegram SDK is unavailable')
+  app.ready()
 }
 export function applyTelegramAppearance(
   app: TelegramAppearance,

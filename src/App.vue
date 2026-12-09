@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, watch } from 'vue'
+import { onMounted, onUnmounted, shallowRef, watch } from 'vue'
+import { initializeTelegram } from '@/services/telegram'
 import { useConfig } from '@/composables/useConfig'
 import PreferencesShell from '@/components/PreferencesShell.vue'
 import MaintenanceView from '@/components/MaintenanceView.vue'
@@ -11,6 +12,17 @@ import { useDayRollover } from '@/composables/useDayRollover'
 
 const configuration = useConfig()
 const { state, config, manifest, content, load } = configuration
+const launchError = shallowRef<unknown>(null)
+async function start() {
+  launchError.value = null
+  try {
+    initializeTelegram()
+  } catch (error) {
+    launchError.value = error instanceof Error ? error : new Error('Telegram initialization failed')
+    return
+  }
+  await load()
+}
 const preferences = usePreferences()
 const updates = createRefreshState(configuration, preferences, useStories())
 useDayRollover(preferences, updates)
@@ -19,7 +31,7 @@ function requestRefresh() {
   return refreshError.value === null ? refresh() : updates.retry()
 }
 onUnmounted(cancel)
-onMounted(load)
+onMounted(start)
 useTheme(() => config.value?.appearance.theme)
 watch(
   () => config.value?.app.name,
@@ -30,13 +42,23 @@ watch(
 </script>
 
 <template>
-  <main class="startup" :aria-busy="state.status === 'idle' || state.status === 'loading'">
-    <div v-if="state.status === 'error'" class="startup-error">
+  <main
+    class="startup"
+    :aria-busy="!launchError && (state.status === 'idle' || state.status === 'loading')"
+  >
+    <div v-if="launchError" class="startup-error">
+      <h1 class="page-title">Unable to start in Telegram</h1>
+      <div class="state-panel">
+        <p role="alert">Update Telegram or reopen the Mini App, then try again.</p>
+        <button type="button" @click="start">Retry</button>
+      </div>
+    </div>
+    <div v-else-if="state.status === 'error'" class="startup-error">
       <h1 class="page-title">Unable to load the app</h1>
       <div class="state-panel">
         <span class="state-symbol" aria-hidden="true">!</span>
         <p role="alert">Check your connection and try again.</p>
-        <button type="button" @click="load">Retry</button>
+        <button type="button" @click="start">Retry</button>
       </div>
     </div>
     <MaintenanceView
