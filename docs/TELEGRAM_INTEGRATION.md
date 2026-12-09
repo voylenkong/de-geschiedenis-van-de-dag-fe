@@ -88,7 +88,24 @@ Record the Telegram client/platform/version and results after bot setup:
 - Verify API failure recovery in a suitable controlled client environment. Do not
   reset a real user's preferences just to manufacture corrupt data for acceptance.
 
-Cloud deployment and real-client evidence will be added when actually verified.
+## Published client — 9 December 2026
+
+Commit [1f3e563](https://github.com/voylenkong/de-geschiedenis-van-de-dag-fe/commit/1f3e563344843c58b750a5685060c435a513b168)
+passed the mandatory staged secret check and the configured hook, then was pushed
+to master. [Workflow 48315644754](https://github.com/voylenkong/de-geschiedenis-van-de-dag-fe/actions/runs/48315644754)
+completed build and deployment successfully. Its `frontend-pages` artifact,
+ID 16291178804, was downloaded and compared with all four public files by SHA-256
+and MIME. Local and CI builds matched. The JavaScript is `assets/index-CF2pqX-R.js`,
+SHA-256 `dfc8ab9107b4eef1d77e5caeee09dd850875776798b11d0c9cb55ed945d53a86`.
+
+A fresh isolated Chrome context at 390 × 844 opened the actual public site with
+the real SDK script: empty Settings, English/A1 Save, today's feed and reload
+restored the browser preference record. There were no console errors, horizontal
+overflow or registered Service Workers. This confirms ordinary web behaviour;
+it is not native Telegram/CloudStorage acceptance. Temporary tooling and artifacts
+remain under ignored logs, outside the published application.
+
+Real-client evidence remains pending BotFather setup and testing in Telegram.
 Native gestures and the final iOS/Android matrix remain iteration 16/T-04.
 
 ## References
