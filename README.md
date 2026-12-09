@@ -227,3 +227,17 @@ git config --local core.hooksPath .githooks
 ```
 
 Inspect and preserve any existing hook configuration and checks when integrating it. Bash is required to run the scanner. Commits, pushes and publication are performed only when requested.
+
+## Dependency maintenance
+
+[Dependabot](.github/dependabot.yml) checks npm and GitHub Actions every Monday at
+09:00 Europe/Amsterdam. npm runtime and development minor/patch updates are grouped
+separately; Actions minor/patch updates form another group. Major updates remain
+individual PRs. Ordinary version updates are limited to two npm PRs and one Actions
+PR at a time. GitHub applies a separate limit to security-update PRs.
+
+Dependabot alerts and automated security fixes are enabled in repository settings.
+Security fixes are handled separately from the weekly version-update groups.
+Automerge is disabled: review and merge updates manually after the existing PR
+checks pass. PR checks do not deploy; merging into master triggers the normal
+frontend publication workflow.
