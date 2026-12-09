@@ -4,7 +4,7 @@
 
 These instructions apply to the frontend repository. [REQUIREMENTS.md](REQUIREMENTS.md) defines product behaviour; this file defines how agents work. Follow applicable nested instructions as well.
 
-Q-01–Q-14 are agreed. Read their current decisions rather than reopening them. Section 13 tracks technical checks T-01–T-04. Use [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [docs/README.md](docs/README.md) for iteration status and evidence: the local MVP and content publication have recorded acceptance, while frontend publication and physical Telegram verification must not be inferred from those results.
+Q-01–Q-14 are agreed. Read their current decisions rather than reopening them. Section 13 tracks technical checks T-01–T-04. Use [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [docs/README.md](docs/README.md) for iteration status and evidence: the local MVP and independent frontend/content publications have recorded acceptance. The implementation plan was intentionally left unchanged during iteration 14 at the user's request; consult its publication report for that outcome. Physical Telegram verification must not be inferred from web acceptance.
 
 The Content Repository and the authoring Skill are separate projects. Their validation, generation and publication tools belong there. Do not copy their responsibilities or content into this repository.
 

@@ -2,10 +2,10 @@
 
 ## Deployment configuration
 
-The frontend repository is `voylenkong/de-geschiedenis-van-de-dag-fe`; its current
-default branch is `master`. The intended project Pages URL is
-`https://voylenkong.github.io/de-geschiedenis-van-de-dag-fe/`.
-An intended URL is not evidence that the site is already published.
+The public frontend repository is `voylenkong/de-geschiedenis-van-de-dag-fe`; its
+default branch is `master`. The application is published at
+[History of the Day](https://voylenkong.github.io/de-geschiedenis-van-de-dag-fe/).
+Cloud and browser acceptance completed on 9 December 2026 as recorded below.
 
 The workflow is [.github/workflows/publish.yml](../.github/workflows/publish.yml).
 It runs on pull requests and pushes to master, and on manual dispatch. The build
@@ -104,11 +104,76 @@ for this repository." The user subsequently explicitly approved making this
 frontend repository and its Git history public. Visibility was changed to public,
 Pages was enabled with HTTPS and build_type workflow, and the frontend-pages
 environment was restricted to deployments from master. The existing content URL
-variable was retained. The initial workflow deployment is still pending below.
+variable was retained. The initial workflow deployment succeeded.
 
-Cloud deployment, exact artifact comparison and browser acceptance are recorded
-below only after they have actually completed. The implementation plan remains
-unchanged at the user's request; incomplete acceptance must not be checked off.
+## Cloud acceptance — completed 9 December 2026
+
+- Application commit: [6f25c4c](https://github.com/voylenkong/de-geschiedenis-van-de-dag-fe/commit/6f25c4cb3fdf396d5fe3ef900db76bdd8b1ee45f).
+- Workflow: [48292005709](https://github.com/voylenkong/de-geschiedenis-van-de-dag-fe/actions/runs/48292005709), build and deploy both succeeded.
+- Runner used Node.js 24.15.0. Cloud logs confirm 273 tests passed and the two
+  external-corpus tests were skipped deliberately; lint, type checking, build
+  and artifact verification passed. npm ci reported zero vulnerabilities in that run.
+- Artifact `frontend-pages`, ID 16279620734, was downloaded from this exact run.
+  Every public file matched its artifact bytes and MIME over HTTPS. The local
+  production build also matched these four files. No cache-busting query was used.
+- `.env`, `.env.local`, `.git/config`, `src/main.ts`, `package.json`, the secret
+  scanner, frontend `manifest.json` and frontend `config/app.json` returned 404.
+  Application content is served by the separate content site.
+
+| Public file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| index.html | 631 | `7d11d08442e3d6b1d967e50a4592e0fcc470cd5a94f179d10a8663f55a7aac48` |
+| favicon.ico | 4286 | `db74ab0b78338c1f778f8398c45f4103c99aea0e845a3118a7750b4eeafd3445` |
+| assets/index-BHab5Yrf.css | 21691 | `58736857ce224a8db1de76b82cb09088e299fb4753f2ea1af252b0eeb83f6a45` |
+| assets/index-CE4KhixX.js | 115061 | `8a1c6bf0e158a640382fadb5de0335183248d73656ad2445b02beb9d11d12a98` |
+
+Pages returned `Cache-Control: max-age=600`. These observations establish this
+snapshot at the checked edge, not instantaneous global CDN propagation.
+
+### Published browser scenario
+
+An isolated Chrome context opened the public URL with empty storage. Checks used
+390 × 844 light, 320 × 740 dark and 1440 × 1000 light viewports.
+
+1. First launch showed Settings with no languages selected and Save disabled.
+2. English and Nederlands initially received A1; nl was changed to B2 before Save.
+   The feed showed en=A1 and nl=B2 with real HTTPS stories and images.
+3. Archive navigation opened 8 December. Reader displayed its English A1 story,
+   About, full sources and image credit. Large was saved.
+4. Quiz required an answer before Next. Opening and cancelling the exit dialog
+   retained the selected answer. Completing the quiz showed 3/3 with correct
+   answers; Back to stories preserved the 8 December archive date.
+5. Refresh returned to today and fetched configuration, manifest and required
+   story JSON from the independent content site. Reload reopened Stories on today
+   with en=A1, nl=B2 and Large preserved. Storage contained only preferences,
+   not the archive date, quiz attempt or result.
+
+Both story images loaded. No console errors or horizontal overflow were observed;
+no Service Worker was registered. Screenshots and temporary tooling remain in
+ignored logs rather than the public artifact. User browser storage was not changed.
+
+### Content/configuration refresh without a frontend rebuild
+
+In that isolated public-site tab only, a temporary fetch wrapper supplied a copy
+of the real config/manifest representing an older snapshot: a different app name
+and no 9 December editions. Refresh applied that copy and showed empty today.
+The wrapper was then removed. A second refresh fetched the actual Pages JSON,
+restored the real app name and displayed both 9 December stories. The application
+JavaScript URL and bytes remained unchanged, and the final reload used ordinary
+fetch with no wrapper.
+
+This verifies the deployed client's update behaviour against real published
+content. It is a controlled browser test, not a second content deployment or a
+claim that a new public story was authored during this acceptance. Actual
+independent content publication/catalogue changes were checked in
+[iteration 13](CONTENT_PUBLICATION.md). Content source files and public content
+were not modified in iteration 14.
+
+Iteration 14 is complete for web publication (AC-01/14/18/19 and the frontend URL
+part of T-02). Physical Telegram, CloudStorage and native gestures remain T-04 and
+iterations 15–16. The previously recorded editorial content issue remains outside
+this deployment. IMPLEMENTATION_PLAN.md was left byte-for-byte unchanged at the
+user's request; its iteration 14 checkboxes have not been edited.
 
 ## Sources
 

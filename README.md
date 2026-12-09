@@ -4,7 +4,9 @@ A Vue application for reading daily historical stories in selected languages and
 
 ## Project status
 
-Documentation reviewed on 9 December 2026. Iteration 14 deployment configuration is prepared; public frontend acceptance is not yet complete. See the [publication guide and evidence](docs/FRONTEND_PUBLICATION.md).
+Published application: [History of the Day](https://voylenkong.github.io/de-geschiedenis-van-de-dag-fe/).
+
+Iteration 14 web publication and public browser acceptance completed on 9 December 2026. See the [publication guide and evidence](docs/FRONTEND_PUBLICATION.md).
 
 The local web MVP implements:
 
@@ -16,7 +18,7 @@ The local web MVP implements:
 - Feature flags, maintenance mode with Retry, local-day rollover and resume handling without interrupting Reader or Quiz.
 - Light/dark browser themes and Telegram appearance/safe-area adaptation, checked with SDK mocks.
 
-The Content Repository has been independently published through GitHub Actions and Pages. The frontend now has a Pages workflow awaiting cloud deployment and acceptance. CloudStorage is not implemented: the current preferences store uses localStorage. Physical Telegram launch, CloudStorage behaviour and native gesture interactions remain separate integration work. The requirement to use CloudStorage inside Telegram must not be mistaken for an implemented storage adapter.
+Frontend and content are published independently through GitHub Actions and Pages. The frontend workflow builds and validates master, then deploys only its verified dist artifact through the frontend-pages environment. CloudStorage is not implemented: the current preferences store uses localStorage. Physical Telegram launch, CloudStorage behaviour and native gesture interactions remain separate integration work. The requirement to use CloudStorage inside Telegram must not be mistaken for an implemented storage adapter.
 
 See the [documentation index](docs/README.md), [product requirements](REQUIREMENTS.md), [agent instructions](AGENTS.md) and local [implementation plan](IMPLEMENTATION_PLAN.md). The implementation plan is currently ignored by Git; it may be absent from a fresh clone.
 
@@ -205,7 +207,7 @@ Archive dates survive navigation through Reader and Quiz. Local-day rollover and
 - [Skill compatibility](docs/SKILL_COMPATIBILITY.md): historical iteration 12 evidence; later corpus checks are linked separately.
 - [Content publication](docs/CONTENT_PUBLICATION.md): iteration 13 Actions/Pages acceptance, rejected invalid publication, catalogue changes, restoration and CDN limitations.
 
-T-01 is complete for the recorded corpora, not all future content. Content portions of T-02/T-03 are complete for their documented snapshots. Frontend publication and its public URL belong to iteration 14. T-04 covers physical Telegram, CloudStorage and native iOS/Android gesture interactions; SDK-mock appearance tests do not close it.
+T-01 is complete for the recorded corpora, not all future content. Content portions of T-02/T-03 are complete for their documented snapshots. Iteration 14 established the frontend public URL and verified its artifact bytes, paths and browser flows. T-04 covers physical Telegram, CloudStorage and native iOS/Android gesture interactions; SDK-mock appearance tests do not close it.
 
 ## Git hooks and commits
 

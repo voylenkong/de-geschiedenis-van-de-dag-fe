@@ -1,9 +1,8 @@
 # Frontend documentation
 
-Documentation updated on 9 December 2026. Recorded project state before iteration 14:
-the local MVP and iterations 12–13 are complete within their documented checks.
-Content has been published independently; iteration 14 frontend deployment
-configuration is now prepared, with cloud acceptance still pending.
+Documentation updated on 9 December 2026. The local MVP and iterations 12–14
+are complete within their documented checks. Frontend and content have been
+published independently, including public web acceptance of the frontend.
 Physical Telegram and CloudStorage checks remain T-04.
 
 [REQUIREMENTS.md](../REQUIREMENTS.md) defines product behaviour;
@@ -12,7 +11,7 @@ These reports describe specific snapshots, not a new test run of the current cod
 
 | Document | Purpose and evidence scope |
 | --- | --- |
-| [Project review](PROJECT_REVIEW.md) | Current local consistency checks, corrected test discovery and implementation-plan observations |
+| [Project review](PROJECT_REVIEW.md) | Local consistency checks before iteration 14, corrected test discovery and implementation-plan observations |
 | [Design](design/README.md) | Consolidated guide to the current SVG references and web/Telegram adaptation |
 | [Local MVP acceptance](LOCAL_MVP_ACCEPTANCE.md) | Historical iteration 11 report using synthetic content |
 | [Skill compatibility](SKILL_COMPATIBILITY.md) | Historical iteration 12 audit of five Dutch editions and the schema then in use |

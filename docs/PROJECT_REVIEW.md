@@ -4,6 +4,9 @@ This review covers the current local frontend working tree, its configuration,
 documentation and integration with available local content. It does not publish
 either repository or replace earlier acceptance reports.
 
+It was completed before iteration 14 publication. See [frontend publication](FRONTEND_PUBLICATION.md)
+for the subsequent cloud deployment and public browser acceptance.
+
 ## Corrections
 
 - Vitest was discovering temporary Content Repository test copies under the
