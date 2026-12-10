@@ -421,3 +421,15 @@ Reader и Quiz не прерываются. При возврате в сего�
 Отменённые подходы: истории внутри frontend через import.meta.glob, пересборка Vue при каждой истории, обнаружение каталогов через GitHub REST API, ручные списки дат и языков, refresh через window.location.reload(). Используются отдельный Content Repository, HTTP, генерируемый manifest и обновление состояния.
 
 Технические проверки и предложенная организация кода не расширяют согласованный объём продукта.
+
+### Settings cancellation (10 December 2026)
+
+When saved preferences include at least one currently active language, Settings
+shows Cancel below Save. Cancel discards unsaved language and level changes,
+clears any failed-save error, and returns to Stories without writing preferences.
+The current archive date is preserved using the existing date reconciliation rules.
+Leaving Settings through the Stories tab has the same discard behaviour. Cancel
+is unavailable while saving and hidden during first-time setup or when all saved
+languages are unavailable; these cases still require a valid selection and Save.
+The updated `docs/design/reference/screens/01-language-settings.svg` illustrates
+editing existing preferences, not initial preselection.

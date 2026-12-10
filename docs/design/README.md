@@ -34,6 +34,11 @@ stories; failure preserves the previous dataset. It is unavailable in Reader/Qui
 - First launch has no preselected language; selecting one assigns A1. At least one
   active language is required before Save. If all saved selections are disabled,
   open Settings while preserving preferences.
+- When editing usable saved preferences, Cancel below Save discards the draft and
+  returns to Stories without writing, preserving the archive context. The Stories
+  tab also discards edits. Cancel is hidden during required setup and disabled
+  while saving. The language-settings SVG shows the editing state with the current
+  initial language set, alphabetic ordering and application colour tokens.
 - Quiz shows correctness only in Result. Next requires an answer; Back preserves
   answers. Confirmed unfinished exit and Try again reset the attempt.
 - Maintenance blocks other screens with a plain-text message and Retry.
@@ -44,7 +49,8 @@ stories; failure preserves the previous dataset. It is unavailable in Reader/Qui
 These are agreed Q-01–Q-14 decisions, not pending proposals. SVG examples do not
 override them. Archive, Quiz, refresh and maintenance are implemented in the local
 MVP; target Telegram verification remains separate. The SVG files themselves were
-not changed during documentation reconciliation.
+not changed during documentation reconciliation; the language-settings reference
+was subsequently redrawn on 10 December 2026 for the implemented Cancel action.
 
 ## Reference scope and implementation status
 

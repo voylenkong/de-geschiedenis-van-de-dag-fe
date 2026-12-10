@@ -72,7 +72,7 @@ describe('reader navigation and font persistence', () => {
     }
     expect(storage.setItem).toHaveBeenCalledTimes(3)
   })
-  it('font persistence does not accidentally save unsaved language edits', async () => {
+  it('font persistence keeps saved languages after Settings edits are discarded', async () => {
     const { state } = await setup()
     state.openSettings()
     state.setLevel('en', 'B1')
@@ -80,7 +80,7 @@ describe('reader navigation and font persistence', () => {
     state.openStory(item())
     await state.changeFontSize('large')
     expect(state.saved.value?.languages.en).toBe('A0')
-    expect(state.draft.value?.languages.en).toBe('B1')
+    expect(state.draft.value?.languages.en).toBe('A0')
     expect(state.draft.value?.fontSize).toBe('large')
   })
   it('failed font saving preserves the chosen size and old stored data, then Retry saves it', async () => {

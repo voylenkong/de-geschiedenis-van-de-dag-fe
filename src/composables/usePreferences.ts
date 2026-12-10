@@ -84,6 +84,13 @@ export function createPreferencesState(
       !busy.value &&
       languages.value.some((language) => draft.value?.languages[language.code] !== undefined),
   )
+  const canCancelSettings = computed(
+    () =>
+      phase.value === 'ready' &&
+      screen.value === 'settings' &&
+      !busy.value &&
+      hasSavedActiveLanguage.value,
+  )
   const allSelectedUnavailable = computed(
     () => saved.value !== null && !hasSavedActiveLanguage.value,
   )
@@ -134,6 +141,10 @@ export function createPreferencesState(
     )
       return
     reconcileDate()
+    if (screen.value === 'settings' && saved.value) {
+      draft.value = clone(saved.value)
+      writeError.value = null
+    }
     quiz.reset()
     quizExitRequested.value = false
     selectedStory.value = null
@@ -432,6 +443,7 @@ export function createPreferencesState(
     languages,
     busy,
     canSave,
+    canCancelSettings,
     hasSavedActiveLanguage,
     allSelectedUnavailable,
     initialize,

@@ -40,6 +40,25 @@ function render(
   return { storage, state, wrapper }
 }
 describe('Settings UI', () => {
+  it('Cancel discards edits without saving and restores them on reopening', async () => {
+    const { wrapper, storage } = render(JSON.stringify(preferences()))
+    await flushPromises()
+    await wrapper.get('.bottom-nav button:last-child').trigger('click')
+    await wrapper.get('input[name="level-en"][value="B1"]').setValue(true)
+    await wrapper.get('#language-nl').setValue(false)
+    const cancel = wrapper.findAll('button').find((button) => button.text() === 'Cancel')
+    expect(cancel).toBeDefined()
+    await cancel!.trigger('click')
+    await flushPromises()
+    expect(wrapper.find('#stories-heading').exists()).toBe(true)
+    expect(storage.setItem).not.toHaveBeenCalled()
+    await wrapper.get('.bottom-nav button:last-child').trigger('click')
+    expect(wrapper.get<HTMLInputElement>('input[name="level-en"]:checked').element.value).toBe(
+      preferences().languages.en,
+    )
+    expect(wrapper.get<HTMLInputElement>('#language-nl').element.checked).toBe(true)
+    wrapper.unmount()
+  })
   it('first launch has no preselection, alphabetic languages, five levels and required selection', async () => {
     const { wrapper, storage } = render()
     expect(wrapper.text()).toContain('Loading settings')
@@ -48,6 +67,7 @@ describe('Settings UI', () => {
       wrapper.findAll('input[type="checkbox"]').map((input) => input.attributes('value')),
     ).toEqual(['en', 'nl'])
     expect(wrapper.findAll('input:checked')).toHaveLength(0)
+    expect(wrapper.findAll('button').some((button) => button.text() === 'Cancel')).toBe(false)
     expect(wrapper.get('button[type="submit"]').attributes('disabled')).toBeDefined()
     await wrapper.get('#language-en').setValue(true)
     expect(wrapper.get<HTMLInputElement>('input[name="level-en"]:checked').element.value).toBe('A1')

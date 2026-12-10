@@ -50,6 +50,7 @@ const {
   languages,
   busy,
   canSave,
+  canCancelSettings,
   hasSavedActiveLanguage,
   allSelectedUnavailable,
   writeError,
@@ -101,6 +102,12 @@ watch(
 
 function toggleLanguage(code: string, event: Event) {
   if (event.target instanceof HTMLInputElement) selectLanguage(code, event.target.checked)
+}
+async function leaveSettings() {
+  openStories()
+  await nextTick()
+  if (screen.value === 'stories')
+    shell.value?.querySelector<HTMLElement>('#stories-heading')?.focus()
 }
 async function returnToStories() {
   const item = selectedStory.value
@@ -229,9 +236,19 @@ async function returnToStories() {
         <p v-if="writeError" role="alert">
           Your settings could not be saved. Your choices are still here. Please try again.
         </p>
-        <button type="submit" :disabled="!canSave">
-          {{ operation === 'saving' ? 'Saving…' : writeError ? 'Retry' : 'Save' }}
-        </button>
+        <div class="settings-actions">
+          <button type="submit" :disabled="!canSave">
+            {{ operation === 'saving' ? 'Saving…' : writeError ? 'Retry' : 'Save' }}
+          </button>
+          <button
+            v-if="hasSavedActiveLanguage"
+            type="button"
+            :disabled="!canCancelSettings"
+            @click="leaveSettings"
+          >
+            Cancel
+          </button>
+        </div>
       </form>
       <section v-else ref="storiesSurface" aria-labelledby="stories-heading">
         <h2 id="stories-heading" class="page-title" tabindex="-1">Today's stories</h2>
@@ -293,7 +310,7 @@ async function returnToStories() {
           type="button"
           :aria-current="screen === 'stories' ? 'page' : undefined"
           :disabled="busy || !hasSavedActiveLanguage"
-          @click="openStories"
+          @click="leaveSettings"
         >
           <span>Stories</span>
         </button>
@@ -424,7 +441,7 @@ select {
   color: var(--color-text);
   background: var(--color-background-soft);
 }
-form > button[type='submit'] {
+.settings-actions button[type='submit'] {
   background: var(--color-accent);
   color: var(--color-on-accent);
   border-color: transparent;
@@ -505,11 +522,15 @@ fieldset {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
-form > button[type='submit'] {
+.settings-actions {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+.settings-actions button {
   width: 100%;
   min-height: 48px;
   border-radius: 12px;
-  margin-top: auto;
 }
 .bottom-nav button {
   font-size: 15px;

@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-label="Language settings"><title>Language settings</title><style>svg{font-family:system-ui,-apple-system,sans-serif;--bg:#f1f3f5;--surface:#fff;--text:#17212b;--muted:#64748b;--line:#dce2e8;--accent:#2481cc;--on:#fff;--soft:#e6f2fc;--good:#16834d;--bad:#b54848} @media(prefers-color-scheme:dark){svg{--bg:#17212b;--surface:#232e3c;--text:#f1f5f9;--muted:#a9bacb;--line:#38495b;--accent:#58a9e8;--on:#102233;--soft:#29465e;--good:#79d6a2;--bad:#ff9b9b}} text{fill:var(--text)} .muted{fill:var(--muted)} .accent{fill:var(--accent)} .on{fill:var(--on)} .good{fill:var(--good)} .bad{fill:var(--bad)} .bg{fill:var(--bg)} .surface{fill:var(--surface)} .soft{fill:var(--soft)} .primary{fill:var(--accent)} .outline{fill:var(--surface);stroke:var(--line)}</style><rect x="0" y="0" width="390" height="844" rx="0" class="bg"/><rect x="0" y="0" width="390" height="68" rx="0" class="surface"/><text x="20" y="42" font-size="23" font-weight="700" text-anchor="start" class="">Settings</text><text x="370" y="40" font-size="15" font-weight="600" text-anchor="end" class="accent"></text><text x="20" y="100" font-size="19" font-weight="600" text-anchor="start" class="">Choose your languages</text><text x="20" y="126" font-size="14" font-weight="400" text-anchor="start" class="muted">Select one level for each language.</text><rect x="20" y="150" width="350" height="112" rx="12" class="surface"/><text x="36" y="182" font-size="21" font-weight="400" text-anchor="start" class="accent">☑</text><text x="68" y="181" font-size="17" font-weight="600" text-anchor="start" class="">Nederlands</text><rect x="32" y="208" width="58" height="36" rx="8" class="outline"/><text x="61" y="231" font-size="14" font-weight="600" text-anchor="middle" class="">A0</text><rect x="98" y="208" width="58" height="36" rx="8" class="primary"/><text x="127" y="231" font-size="14" font-weight="600" text-anchor="middle" class="on">A1</text><rect x="164" y="208" width="58" height="36" rx="8" class="outline"/><text x="193" y="231" font-size="14" font-weight="600" text-anchor="middle" class="">A2</text><rect x="230" y="208" width="58" height="36" rx="8" class="outline"/><text x="259" y="231" font-size="14" font-weight="600" text-anchor="middle" class="">B1</text><rect x="296" y="208" width="58" height="36" rx="8" class="outline"/><text x="325" y="231" font-size="14" font-weight="600" text-anchor="middle" class="">B2</text><rect x="20" y="280" width="350" height="112" rx="12" class="surface"/><text x="36" y="312" font-size="21" font-weight="400" text-anchor="start" class="accent">☑</text><text x="68" y="311" font-size="17" font-weight="600" text-anchor="start" class="">English</text><rect x="32" y="338" width="58" height="36" rx="8" class="outline"/><text x="61" y="361" font-size="14" font-weight="600" text-anchor="middle" class="">A0</text><rect x="98" y="338" width="58" height="36" rx="8" class="outline"/><text x="127" y="361" font-size="14" font-weight="600" text-anchor="middle" class="">A1</text><rect x="164" y="338" width="58" height="36" rx="8" class="outline"/><text x="193" y="361" font-size="14" font-weight="600" text-anchor="middle" class="">A2</text><rect x="230" y="338" width="58" height="36" rx="8" class="outline"/><text x="259" y="361" font-size="14" font-weight="600" text-anchor="middle" class="">B1</text><rect x="296" y="338" width="58" height="36" rx="8" class="primary"/><text x="325" y="361" font-size="14" font-weight="600" text-anchor="middle" class="on">B2</text><rect x="20" y="410" width="350" height="62" rx="12" class="surface"/><text x="36" y="442" font-size="21" font-weight="400" text-anchor="start" class="muted">☐</text><text x="68" y="441" font-size="17" font-weight="600" text-anchor="start" class="">Ελληνικά</text><rect x="20" y="696" width="350" height="48" rx="12" class="primary"/><text x="195" y="726" font-size="16" font-weight="600" text-anchor="middle" class="on">Save</text><rect x="0" y="770" width="390" height="74" rx="0" class="surface"/><text x="98" y="812" font-size="15" font-weight="600" text-anchor="middle" class="muted">Stories</text><text x="292" y="812" font-size="15" font-weight="600" text-anchor="middle" class="accent">Settings</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title description">
+  <title id="title">Language settings with Save and Cancel</title>
+  <desc id="description">Editing existing preferences. English B2 and Nederlands A1 are selected, sorted alphabetically. Save persists changes. Cancel returns to Stories without saving. Cancel is hidden during required setup and disabled while saving. No Telegram chrome is drawn.</desc>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --bg:#f1f3f5; --surface:#fff; --text:#17212b; --muted:#64748b; --line:#dce2e8; --accent:#176cad; --on:#fff; }
+    @media(prefers-color-scheme:dark) { svg { --bg:#17212b; --surface:#232e3c; --text:#f1f5f9; --muted:#a9bacb; --line:#38495b; --accent:#58a9e8; --on:#17212b; } }
+    text { fill:var(--text); } .muted { fill:var(--muted); } .accent { fill:var(--accent); } .on { fill:var(--on); } .bg { fill:var(--bg); } .surface { fill:var(--surface); } .primary { fill:var(--accent); } .outline { fill:var(--bg); stroke:var(--line); } .check { fill:none; stroke:var(--on); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  </style>
+  <rect x="0" y="0" width="390" height="844" rx="0" class="bg"/>
+  <text x="20" y="50" font-size="32" font-weight="700" text-anchor="start" class="">Settings</text>
+  <text x="20" y="96" font-size="19" font-weight="600" text-anchor="start" class="">Choose your languages</text>
+  <text x="20" y="128" font-size="16" font-weight="400" text-anchor="start" class="muted">Choose at least one language.</text>
+  <text x="20" y="152" font-size="16" font-weight="400" text-anchor="start" class="muted">Select one level for each.</text>
+  <rect x="20" y="180" width="350" height="140" rx="12" class="surface"/>
+  <rect x="36" y="204" width="20" height="20" rx="4" class="primary"/>
+  <path d="M40 214 l4 4 8 -9" class="check"/>
+  <text x="68" y="220" font-size="17" font-weight="600" text-anchor="start" class="">English</text>
+  <rect x="32" y="252" width="58.8" height="44" rx="8" class="outline"/>
+  <text x="61.4" y="280" font-size="14" font-weight="600" text-anchor="middle" class="">A0</text>
+  <rect x="98.8" y="252" width="58.8" height="44" rx="8" class="outline"/>
+  <text x="128.2" y="280" font-size="14" font-weight="600" text-anchor="middle" class="">A1</text>
+  <rect x="165.6" y="252" width="58.8" height="44" rx="8" class="outline"/>
+  <text x="195" y="280" font-size="14" font-weight="600" text-anchor="middle" class="">A2</text>
+  <rect x="232.39999999999998" y="252" width="58.8" height="44" rx="8" class="outline"/>
+  <text x="261.79999999999995" y="280" font-size="14" font-weight="600" text-anchor="middle" class="">B1</text>
+  <rect x="299.2" y="252" width="58.8" height="44" rx="8" class="primary"/>
+  <text x="328.59999999999997" y="280" font-size="14" font-weight="600" text-anchor="middle" class="on">B2</text>
+  <rect x="20" y="336" width="350" height="140" rx="12" class="surface"/>
+  <rect x="36" y="360" width="20" height="20" rx="4" class="primary"/>
+  <path d="M40 370 l4 4 8 -9" class="check"/>
+  <text x="68" y="376" font-size="17" font-weight="600" text-anchor="start" class="">Nederlands</text>
+  <rect x="32" y="408" width="58.8" height="44" rx="8" class="outline"/>
+  <text x="61.4" y="436" font-size="14" font-weight="600" text-anchor="middle" class="">A0</text>
+  <rect x="98.8" y="408" width="58.8" height="44" rx="8" class="primary"/>
+  <text x="128.2" y="436" font-size="14" font-weight="600" text-anchor="middle" class="on">A1</text>
+  <rect x="165.6" y="408" width="58.8" height="44" rx="8" class="outline"/>
+  <text x="195" y="436" font-size="14" font-weight="600" text-anchor="middle" class="">A2</text>
+  <rect x="232.39999999999998" y="408" width="58.8" height="44" rx="8" class="outline"/>
+  <text x="261.79999999999995" y="436" font-size="14" font-weight="600" text-anchor="middle" class="">B1</text>
+  <rect x="299.2" y="408" width="58.8" height="44" rx="8" class="outline"/>
+  <text x="328.59999999999997" y="436" font-size="14" font-weight="600" text-anchor="middle" class="">B2</text>
+  <rect x="20" y="636" width="350" height="48" rx="12" class="primary"/>
+  <text x="195" y="666" font-size="16" font-weight="600" text-anchor="middle" class="on">Save</text>
+  <rect x="20" y="692" width="350" height="48" rx="12" class="outline"/>
+  <text x="195" y="722" font-size="16" font-weight="400" text-anchor="middle" class="">Cancel</text>
+  <rect x="0" y="770" width="390" height="74" rx="0" class="surface"/>
+  <path d="M0 770 H390" stroke="var(--line)"/>
+  <text x="98" y="812" font-size="15" font-weight="600" text-anchor="middle" class="muted">Stories</text>
+  <text x="292" y="812" font-size="15" font-weight="600" text-anchor="middle" class="accent">Settings</text>
+</svg>

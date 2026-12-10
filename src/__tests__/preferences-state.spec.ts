@@ -16,6 +16,62 @@ function setup(raw: string | null = null) {
   return { storage, state: createPreferencesState(store, () => today) }
 }
 describe('preference application state', () => {
+  it('discards failed and unsaved edits when leaving Settings without writing or losing archive context', async () => {
+    const { state, storage } = setup(JSON.stringify(preferences()))
+    await state.initialize(config(), manifest())
+    const date = state.availableDates.value.find((date) => date < localDate(today))
+    if (!date) throw new Error('Archive fixture required')
+    state.selectDate(date)
+    state.openSettings()
+    state.selectLanguage('nl', false)
+    state.setLevel('en', 'B1')
+    storage.setItem.mockImplementationOnce(() => {
+      throw new Error('Full')
+    })
+    await state.save()
+    expect(state.writeError.value).toBeTruthy()
+    expect(state.canCancelSettings.value).toBe(true)
+    state.openStories()
+    expect(state.screen.value).toBe('stories')
+    expect(state.activeDate.value).toBe(date)
+    expect(state.draft.value).toEqual(preferences())
+    expect(state.saved.value).toEqual(preferences())
+    expect(state.writeError.value).toBeNull()
+    expect(storage.setItem).toHaveBeenCalledTimes(1)
+    state.openSettings()
+    expect(state.draft.value).toEqual(preferences())
+  })
+  it('cannot cancel required setup or escape while a save is pending', async () => {
+    const { state } = setup()
+    await state.initialize(config(), manifest())
+    expect(state.canCancelSettings.value).toBe(false)
+    state.selectLanguage('en', true)
+    state.openStories()
+    expect(state.screen.value).toBe('settings')
+    const write = vi.fn<PreferencesStore['write']>()
+    let finish!: () => void
+    write.mockImplementation(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve
+        }),
+    )
+    const editing = createPreferencesState({
+      read: async () => preferences(),
+      write,
+      reset: async () => {},
+    })
+    await editing.initialize(config(), manifest())
+    editing.openSettings()
+    editing.setLevel('en', 'B1')
+    const pending = editing.save()
+    expect(editing.canCancelSettings.value).toBe(false)
+    editing.openStories()
+    expect(editing.screen.value).toBe('settings')
+    finish()
+    await pending
+    expect(editing.saved.value?.languages.en).toBe('B1')
+  })
   it('starts without selected languages, uses config default font and requires an active language', async () => {
     const { state, storage } = setup()
     const settings = config()
@@ -223,7 +279,7 @@ describe('preference application state', () => {
     await write
     expect(state.screen.value).toBe('stories')
   })
-  it('Stories uses saved preferences while unsaved form changes remain separate', async () => {
+  it('Stories uses saved preferences and discards unsaved form changes', async () => {
     const { state, storage } = setup(JSON.stringify(preferences()))
     await state.initialize(config(), manifest())
     state.openSettings()
@@ -231,7 +287,7 @@ describe('preference application state', () => {
     state.openStories()
     expect(state.saved.value?.languages.en).toBe('A0')
     state.openSettings()
-    expect(state.draft.value?.languages.en).toBe('B1')
+    expect(state.draft.value?.languages.en).toBe('A0')
     expect(storage.setItem).not.toHaveBeenCalled()
   })
   it('shares one application state across consumers', () => {
