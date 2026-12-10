@@ -31,7 +31,7 @@ describe('reader navigation and font persistence', () => {
   it('opens a selected loaded story, returns to the same date and never persists navigation', async () => {
     const { state, storage } = await setup()
     const original = storage.values.get(PREFERENCES_KEY)
-    state.openStory(item())
+    await state.openStory(item())
     expect(state.screen.value).toBe('story')
     expect(state.selectedStory.value?.level).toBe('A0')
     state.closeStory()
@@ -48,13 +48,13 @@ describe('reader navigation and font persistence', () => {
       { ...item(), language: 'fr' },
       { ...item(), level: 'B2' as const },
     ]) {
-      state.openStory(invalid)
+      await state.openStory(invalid)
       expect(state.screen.value).toBe('stories')
     }
   })
   it('preserves reading on a manifest change, then returns to Settings if no selections remain active', async () => {
     const { state } = await setup()
-    state.openStory(item())
+    await state.openStory(item())
     await state.initialize(config(), { ...manifest(), languages: [] })
     expect(state.screen.value).toBe('story')
     state.closeStory()
@@ -62,7 +62,7 @@ describe('reader navigation and font persistence', () => {
   })
   it('persists all three font options without leaving Reader or changing languages', async () => {
     const { state, storage } = await setup()
-    state.openStory(item())
+    await state.openStory(item())
     for (const size of ['large', 'small', 'medium'] as const) {
       await state.changeFontSize(size)
       expect(state.fontSize.value).toBe(size)
@@ -77,7 +77,7 @@ describe('reader navigation and font persistence', () => {
     state.openSettings()
     state.setLevel('en', 'B1')
     state.openStories()
-    state.openStory(item())
+    await state.openStory(item())
     await state.changeFontSize('large')
     expect(state.saved.value?.languages.en).toBe('A0')
     expect(state.draft.value?.languages.en).toBe('A0')
@@ -85,7 +85,7 @@ describe('reader navigation and font persistence', () => {
   })
   it('failed font saving preserves the chosen size and old stored data, then Retry saves it', async () => {
     const { state, storage } = await setup()
-    state.openStory(item())
+    await state.openStory(item())
     storage.setItem.mockImplementationOnce(() => {
       throw new Error('Full')
     })
@@ -109,7 +109,7 @@ describe('reader navigation and font persistence', () => {
   })
   it('hiding font controls keeps the saved choice and rejects new changes', async () => {
     const { state, storage } = await setup()
-    state.openStory(item())
+    await state.openStory(item())
     await state.changeFontSize('large')
     const next = config()
     next.features.fontSizeControl = false
@@ -121,7 +121,7 @@ describe('reader navigation and font persistence', () => {
   })
   it('invalid or unchanged font choices do not write to storage', async () => {
     const { state, storage } = await setup()
-    state.openStory(item())
+    await state.openStory(item())
     await state.changeFontSize('huge')
     await state.changeFontSize('medium')
     expect(storage.setItem).not.toHaveBeenCalled()

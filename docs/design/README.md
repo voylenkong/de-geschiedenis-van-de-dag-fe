@@ -28,6 +28,12 @@ configuration, manifest and required stories; failure preserves the previous
 dataset and shows Retry above the cards. Refresh is unavailable in Reader/Quiz.
 
 ## References
+
+Implemented flow: [persistent single-attempt quiz](proposals/one-attempt-quiz/README.md),
+including first-attempt, saved-result, completed-Reader and save-error screens.
+Completed quiz scores now persist per language/date/level; unfinished attempts do
+not count. The linked flow screens supplement the current screen references.
+
 - [Language settings](reference/screens/01-language-settings.svg) — first launch and preferences.
 - [Stories feed](reference/screens/02-stories-feed.svg) — personalized feed.
 - [Story Reader](reference/screens/03-story-reader.svg) — scrollable; About and Sources initially collapsed.
@@ -55,8 +61,9 @@ title. The buttons obey the font-size feature flag; image attribution stays visi
   tab also discards edits. Cancel is hidden during required setup and disabled
   while saving. The language-settings SVG shows the editing state with the current
   initial language set, alphabetic ordering and application colour tokens.
-- Quiz shows correctness only in Result. Next requires an answer; Back preserves
-  answers. Confirmed unfinished exit and Try again reset the attempt.
+- Quiz shows correctness only in Result. Next requires an answer; no previous-question Back
+  button is shown. The Story header action still confirms an unfinished exit. Confirmed unfinished exit resets the attempt. Result offers only Back to stories;
+  there is no Try again or direct restart action.
 - Maintenance blocks other screens with a plain-text message and Retry.
 - Archive uses the same feed layout; Back to today works even if today is empty.
 - Source panels expand to complete clickable titles. Image attribution stays
@@ -81,3 +88,13 @@ and covered by the [local MVP acceptance](../LOCAL_MVP_ACCEPTANCE.md). That reco
 does not establish physical Telegram operation or publication of the frontend.
 This documentation merge changes explanations and links, not SVG artwork or
 product decisions. All design guidance is now in this README and the design system.
+
+Reader's Back to stories label matches the Settings and Stories screen headings:
+23px, weight 700, line height 1.3 and the normal theme heading colour.
+
+Quiz uses the shared 23px, weight-700 heading style and theme heading colour for
+its Story exit label. Next is the sole bottom action and spans the width.
+
+Quiz result uses the shared screen heading style (23px, weight 700, theme heading
+colour) and only Back to stories below the score and answers. Try again and its
+restart action have been removed. Reopening a completed language/date/level shows the saved score instead of Start.

@@ -16,11 +16,13 @@ import {
 import { parsePreferences } from '@/utils/validation'
 import { isCalendarDate, localDate } from '@/utils/dates'
 import { BOOTSTRAP_POLICY } from '@/services/http'
+import { createQuizResultsStore, type QuizResultsStore } from '@/services/quizResults'
 
 type Phase = 'idle' | 'loading' | 'ready' | 'read-error' | 'invalid'
 export function createPreferencesState(
   store?: PreferencesStore,
   now: () => Date = () => new Date(),
+  resultsStore?: QuizResultsStore,
 ) {
   const phase = ref<Phase>('idle')
   const operation = ref<'idle' | 'saving' | 'resetting' | 'font-saving' | 'refreshing'>('idle')
@@ -29,6 +31,12 @@ export function createPreferencesState(
   const quizExitRequested = ref(false)
   const reading = computed(() => ['story', 'quiz', 'result'].includes(screen.value))
   const selectedStory = shallowRef<DeepReadonly<ReadyFeedItem> | null>(null)
+  const savedQuizScore = ref<number | null>(null)
+  const quizResultLoading = ref(false)
+  const quizResultError = shallowRef<unknown>(null)
+  const quizResultSaving = ref(false)
+  const quizSaveError = shallowRef<unknown>(null)
+  let resultReadId = 0
   const fontSize = ref<Preferences['fontSize'] | null>(null)
   const fontError = shallowRef<unknown>(null)
   const config = shallowRef<AppConfig | null>(null)
@@ -37,6 +45,14 @@ export function createPreferencesState(
     createPreferencesStore(
       () => config.value?.network.requestTimeoutMs ?? BOOTSTRAP_POLICY.requestTimeoutMs,
     )
+  const results =
+    resultsStore ??
+    createQuizResultsStore(
+      () => config.value?.network.requestTimeoutMs ?? BOOTSTRAP_POLICY.requestTimeoutMs,
+    )
+  const pendingQuizResult = computed(
+    () => screen.value === 'result' && savedQuizScore.value === null,
+  )
   const manifest = shallowRef<Manifest | null>(null)
   const saved = shallowRef<Preferences | null>(null)
   // An empty draft is allowed before first Save; persisted preferences are validated.
@@ -137,6 +153,7 @@ export function createPreferencesState(
       phase.value !== 'ready' ||
       busy.value ||
       screen.value === 'quiz' ||
+      pendingQuizResult.value ||
       !hasSavedActiveLanguage.value
     )
       return
@@ -185,14 +202,19 @@ export function createPreferencesState(
     if (snapshotDay.value === today.value) activeDate.value = today.value
   }
   function openSettings() {
-    if (phase.value === 'ready' && !busy.value && screen.value !== 'quiz') {
+    if (
+      phase.value === 'ready' &&
+      !busy.value &&
+      screen.value !== 'quiz' &&
+      !pendingQuizResult.value
+    ) {
       quiz.reset()
       quizExitRequested.value = false
       selectedStory.value = null
       screen.value = 'settings'
     }
   }
-  function openStory(item: DeepReadonly<ReadyFeedItem>) {
+  async function openStory(item: DeepReadonly<ReadyFeedItem>) {
     if (
       phase.value !== 'ready' ||
       busy.value ||
@@ -206,9 +228,27 @@ export function createPreferencesState(
       return
     selectedStory.value = item
     screen.value = 'story'
+    await loadQuizResult()
+  }
+  async function loadQuizResult() {
+    const item = selectedStory.value
+    if (!item || screen.value !== 'story') return
+    const request = ++resultReadId
+    savedQuizScore.value = null
+    quizResultError.value = null
+    quizResultLoading.value = true
+    quizSaveError.value = null
+    try {
+      const score = await results.read(item)
+      if (request === resultReadId && selectedStory.value === item) savedQuizScore.value = score
+    } catch (error) {
+      if (request === resultReadId && selectedStory.value === item) quizResultError.value = error
+    } finally {
+      if (request === resultReadId) quizResultLoading.value = false
+    }
   }
   function closeStory() {
-    if (busy.value || screen.value === 'quiz') return
+    if (busy.value || screen.value === 'quiz' || pendingQuizResult.value) return
     quiz.reset()
     quizExitRequested.value = false
     selectedStory.value = null
@@ -220,6 +260,9 @@ export function createPreferencesState(
       screen.value !== 'story' ||
       busy.value ||
       !selectedStory.value ||
+      quizResultLoading.value ||
+      quizResultError.value !== null ||
+      savedQuizScore.value !== null ||
       !config.value?.features.quiz
     )
       return
@@ -229,7 +272,30 @@ export function createPreferencesState(
   function nextQuiz() {
     if (screen.value !== 'quiz' || quizExitRequested.value) return
     quiz.next()
-    if (quiz.completed.value) screen.value = 'result'
+    if (quiz.completed.value) {
+      screen.value = 'result'
+      void saveQuizResult()
+    }
+  }
+  async function saveQuizResult() {
+    const item = selectedStory.value
+    if (
+      screen.value !== 'result' ||
+      !item ||
+      quiz.score.value === null ||
+      quizResultSaving.value ||
+      savedQuizScore.value !== null
+    )
+      return
+    quizResultSaving.value = true
+    quizSaveError.value = null
+    try {
+      savedQuizScore.value = await results.write(item, quiz.score.value)
+    } catch (error) {
+      quizSaveError.value = error
+    } finally {
+      quizResultSaving.value = false
+    }
   }
   function chooseAnswer(value: number) {
     if (screen.value === 'quiz' && !quizExitRequested.value) quiz.choose(value)
@@ -250,11 +316,6 @@ export function createPreferencesState(
     quiz.reset()
     quizExitRequested.value = false
     screen.value = 'story'
-  }
-  function retryQuiz() {
-    if (screen.value !== 'result' || !selectedStory.value) return
-    quiz.start(selectedStory.value.story.levels[selectedStory.value.level].quiz)
-    screen.value = 'quiz'
   }
   function load(): Promise<void> {
     if (screen.value === 'quiz') return Promise.resolve()
@@ -405,6 +466,13 @@ export function createPreferencesState(
   }
 
   return {
+    savedQuizScore: readonly(savedQuizScore),
+    quizResultLoading: readonly(quizResultLoading),
+    quizResultError: readonly(quizResultError),
+    quizResultSaving: readonly(quizResultSaving),
+    quizSaveError: readonly(quizSaveError),
+    loadQuizResult,
+    saveQuizResult,
     observeDay,
     viewingToday: readonly(viewingToday),
     snapshotDay: readonly(snapshotDay),
@@ -423,7 +491,6 @@ export function createPreferencesState(
     requestQuizExit,
     cancelQuizExit,
     confirmQuizExit,
-    retryQuiz,
     phase: readonly(phase),
     operation: readonly(operation),
     screen: readonly(screen),

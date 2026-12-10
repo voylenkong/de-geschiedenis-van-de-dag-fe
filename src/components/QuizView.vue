@@ -8,7 +8,7 @@ const props = defineProps<{
   answers: readonly (number | null)[]
   canNext: boolean
 }>()
-const emit = defineEmits<{ choose: [answer: number]; next: []; back: []; exit: [] }>()
+const emit = defineEmits<{ choose: [answer: number]; next: []; exit: [] }>()
 const questions = computed(() => props.item.story.levels[props.item.level].quiz)
 const question = computed(() => questions.value[props.index])
 const heading = ref<HTMLHeadingElement | null>(null)
@@ -58,8 +58,7 @@ onUnmounted(() => window.removeEventListener('beforeunload', warnBeforeUnload))
       </label>
     </fieldset>
     <div class="quiz-actions">
-      <button type="button" class="secondary" @click="emit('back')">Back</button
-      ><button type="button" class="primary next" :disabled="!canNext" @click="emit('next')">
+      <button type="button" class="primary next" :disabled="!canNext" @click="emit('next')">
         Next
       </button>
     </div>
@@ -100,8 +99,11 @@ button.exit {
   padding: 0;
   gap: 4px;
   background: transparent;
-  color: var(--color-accent);
-  font-size: 21px;
+  color: var(--color-heading);
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 progress {
   width: 100%;
@@ -166,7 +168,7 @@ fieldset {
 }
 .quiz-actions {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr;
   gap: 12px;
   margin-top: auto;
   padding-top: 16px;
@@ -174,10 +176,5 @@ fieldset {
 .primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
-}
-.secondary {
-  background: var(--color-background);
-  color: var(--color-accent);
-  border: 1px solid var(--color-border);
 }
 </style>

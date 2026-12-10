@@ -221,7 +221,7 @@ describe('atomic refresh', () => {
     t.preferences.openStories()
     const item = t.stories.items.value[0]!
     if (item.status !== 'ready') throw new Error('Not ready')
-    t.preferences.openStory(item)
+    await t.preferences.openStory(item)
     await t.refresh.refresh()
     t.preferences.startQuiz()
     await t.refresh.refresh()

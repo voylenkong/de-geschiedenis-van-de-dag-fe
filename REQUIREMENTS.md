@@ -57,7 +57,7 @@ Skill отвечает за события, тексты, викторины, и
 
 Варианты шрифта `small`, `medium`, `large` постоянны, удалить их нельзя. Исходные размеры — 14, 16, 20 px, по умолчанию `medium`. При изменении величин администратором сохранённый вариант применяется к новому размеру. Уровни A0–B2 также постоянны; сценарий удаления уровня и замены предпочтения не применяется.
 
-Активная дата, текущий экран, открытая история и результаты викторины между сессиями не сохраняются.
+Active date, screen and open story are not restored. Completed quiz scores persist separately; unfinished answers remain session-only.
 
 ### 4.2. Запуск и общая навигация
 
@@ -107,10 +107,10 @@ Reader показывает язык, уровень, заголовок выб�
 - Правильность и правильные ответы показываются только на экране результата.
 - Back возвращает к предыдущему вопросу с сохранением ответов.
 - Выход из незавершённой викторины требует подтверждения; подтверждённый выход сбрасывает ответы.
-- Результат показывает число правильных ответов из трёх и правильные ответы, предлагает Try again и Back to stories.
-- Try again начинает заново с пустыми ответами.
+- The result screen has only Back to stories; no Try again or direct result-to-quiz restart.
+- The result screen has only Back to stories; no Try again or direct result-to-quiz restart.
 
-Состояние и результат хранятся только в памяти сессии, без постоянной истории и дополнительной системы баллов.
+Unfinished attempts remain in session memory; completed scores persist per language/date/level. No extra points system is introduced.
 
 ### 4.7. Согласованный визуальный дизайн — набор SVG
 
@@ -400,12 +400,12 @@ Reader и Quiz не прерываются. При возврате в сего�
 | AC-21 | Карточка содержит изображение, язык, уровень, заголовок уровня и дату |
 | AC-22 | Архив в Stories; стрелки пропускают пустые даты, календарь допускает даты с историями выбранных активных языков до сегодня включительно; Back to today допускает пустую ленту |
 | AC-23 | Reader показывает description, полные источники с внешними ссылками и доступную атрибуцию |
-| AC-24 | Один вопрос за раз, номер/прогресс; результат содержит число правильных из трёх, ответы, повтор и возврат |
+| AC-24 | One question at a time; result shows score and correct answers; saved completion prevents a second attempt for that language/date/level and replaces Start quiz in Reader |
 | AC-25 | Pull to refresh только наверху Stories, с индикатором, недоступен в Reader/Quiz |
 | AC-26 | Начальные языки nl/en без предвыбора; минимум один активный обязателен, при выборе уровень A1 |
 | AC-27 | Если все выбранные языки отключены, открыт Settings с сохранением прежних предпочтений |
 | AC-28 | Языки и карточки сортируются по названию, изменение уровня действует и в архиве |
-| AC-29 | Next без ответа недоступна; Back сохраняет ответы; правильность видна только в результате; подтверждённый выход и Try again сбрасывают ответы |
+- The result screen has only Back to stories; no Try again or direct result-to-quiz restart.
 | AC-30 | UI английский; тема следует правилам Telegram/auto/light/dark без пользовательского переключателя |
 | AC-31 | Config проверяется по разделу 7; все уровни и варианты шрифта постоянны, hideFutureStories отсутствует |
 | AC-32 | Флаги скрывают соответствующие элементы, обслуживание блокирует остальные экраны и показывает сообщение с Retry |
@@ -434,7 +434,7 @@ Reader и Quiz не прерываются. При возврате в сего�
 
 ## 14. Ограничения объёма
 
-В MVP не входят собственный backend, база данных, административная панель, офлайн-кеш, фоновый polling, Service Worker, баннер новой версии и бот как основной интерфейс. Общие уведомления канала отложены. Дата, экран, открытая история и результаты не сохраняются между сессиями.
+В MVP не входят собственный backend, база данных, административная панель, офлайн-кеш, фоновый polling, Service Worker, баннер новой версии и бот как основной интерфейс. Общие уведомления канала отложены. Date, screen and open story are not persisted; completed quiz scores are stored separately.
 
 Отменённые подходы: истории внутри frontend через import.meta.glob, пересборка Vue при каждой истории, обнаружение каталогов через GitHub REST API, ручные списки дат и языков, refresh через window.location.reload(). Используются отдельный Content Repository, HTTP, генерируемый manifest и обновление состояния.
 
@@ -470,3 +470,46 @@ feature flag. Saving feedback, a failed-save message and Retry appear below the
 title. Configurable sizes and preference persistence are unchanged; a failed write
 retains the selected size for Retry. The updated 03-story-reader.svg illustrates
 this arrangement. Attribution stays beside the image.
+
+Reader's Back to stories label uses the same typography and colour as the Settings
+and Stories screen headings: 23px, weight 700, line height 1.3, normal theme heading
+colour (not the accent colour). It remains a back-navigation button.
+
+### Quiz header and actions (10 December 2026)
+
+The Story exit label matches Settings/Stories headings and Reader Back: 23px,
+weight 700, line height 1.3, normal theme heading colour. The bottom Back button
+is removed; Next spans the action row. The Story header action still requests
+confirmation before abandoning an unfinished quiz. Question progress, answer
+selection, result feedback and archive context are unchanged.
+
+### Quiz result actions (10 December 2026)
+
+Quiz result uses the shared screen heading style: 23px, weight 700, line height
+1.3 and normal theme heading colour. Keep score and correct-answer feedback.
+Remove Try again and its result-to-quiz restart action; Back to stories is the
+only result action and preserves the originating archive date. Reader allows a new attempt only for a language/date/level without a completed result.
+
+### Persistent single-attempt quizzes (10 December 2026)
+
+One completed attempt is allowed per language code, story date and level. Finishing
+the third question computes the score and writes a separate schemaVersion 1 record
+with integer score 0..3, keyed as history-quiz-<language>-<date>-<level>. Only score
+is persisted; unfinished answers and result-detail presentation remain session data.
+CloudStorage is used inside Telegram, localStorage outside it, without fallback.
+Read the result on opening Reader; while loading or on read/validation failure,
+Start is unavailable. Retry re-reads without overwriting corrupt/unknown records.
+If a result exists, show Quiz completed and Your result: N / 3 instead of Start.
+This applies after app relaunch too. Changing the level, language or date uses a
+different key; changing content under the same key does not reset completion.
+An unfinished exit still confirms and resets the attempt without storing a result.
+On completion, show saving status. On failure retain score/answers and offer Retry
+saving; disable return navigation until persistence succeeds. Never claim a failed
+write succeeded. Existing scores are not overwritten on an ordinary repeated write.
+Preference Reset does not delete quiz scores. No result-retention eviction is added.
+Storage read, quota or write failures remain explicit; no silent clearing occurs.
+
+This is a client storage guarantee, not server-enforced identity or cross-session
+locking: clearing storage, another browser or concurrent sessions can bypass it.
+Closing before a failed save is retried can lose that unsaved result. Strict
+per-person enforcement and durable unsaved-attempt recovery remain outside scope.

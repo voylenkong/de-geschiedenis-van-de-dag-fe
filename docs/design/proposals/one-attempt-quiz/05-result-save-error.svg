@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-label="Quiz result">
+<title>Quiz result: saving failed</title>
+<desc>Proposed persistent single-attempt flow. Shared 23px bold theme-colour heading. Score and correct answers remain. Back to stories is the only result action; no Try again or restart.</desc>
+<style>svg{font-family:system-ui,-apple-system,sans-serif;--bg:#f1f3f5;--surface:#fff;--text:#17212b;--muted:#64748b;--line:#dce2e8;--accent:#176cad;--on:#fff;--soft:#e6f2fc;--good:#16834d;--bad:#b54848} @media(prefers-color-scheme:dark){svg{--bg:#17212b;--surface:#232e3c;--text:#f1f5f9;--muted:#a9bacb;--line:#38495b;--accent:#58a9e8;--on:#17212b;--soft:#29465e;--good:#79d6a2;--bad:#ff9b9b}} text{fill:var(--text)} .muted{fill:var(--muted)} .accent{fill:var(--accent)} .on{fill:var(--on)} .good{fill:var(--good)} .bad{fill:var(--bad)} .bg{fill:var(--bg)} .surface{fill:var(--surface)} .soft{fill:var(--soft)} .primary{fill:var(--accent)} .outline{fill:var(--surface);stroke:var(--line)}</style>
+<rect x="0" y="0" width="390" height="844" rx="0" class="bg"/>
+<rect x="0" y="0" width="390" height="68" rx="0" class="surface"/>
+<text x="20" y="42" font-size="23" font-weight="700" text-anchor="start" class="">Quiz result</text>
+<text x="370" y="40" font-size="15" font-weight="600" text-anchor="end" class="accent">
+</text>
+<text x="195" y="155" font-size="54" font-weight="700" text-anchor="middle" class="accent">2 / 3</text>
+<text x="195" y="215" font-size="13" text-anchor="middle" class="muted">Result not saved</text>
+<text x="195" y="190" font-size="17" font-weight="400" text-anchor="middle" class="muted">Correct answers</text>
+<rect x="20" y="235" width="350" height="94" rx="12" class="surface"/>
+<text x="36" y="265" font-size="22" font-weight="700" text-anchor="start" class="good">✓</text>
+<text x="68" y="265" font-size="16" font-weight="600" text-anchor="start" class="">Question 1</text>
+<text x="68" y="295" font-size="14" font-weight="400" text-anchor="start" class="muted">In een kasteel</text>
+<rect x="20" y="343" width="350" height="94" rx="12" class="surface"/>
+<text x="36" y="373" font-size="22" font-weight="700" text-anchor="start" class="bad">✗</text>
+<text x="68" y="373" font-size="16" font-weight="600" text-anchor="start" class="">Question 2</text>
+<text x="68" y="403" font-size="14" font-weight="400" text-anchor="start" class="muted">Correct: De deur is open</text>
+<rect x="20" y="451" width="350" height="94" rx="12" class="surface"/>
+<text x="36" y="481" font-size="22" font-weight="700" text-anchor="start" class="good">✓</text>
+<text x="68" y="481" font-size="16" font-weight="600" text-anchor="start" class="">Question 3</text>
+<text x="68" y="511" font-size="14" font-weight="400" text-anchor="start" class="muted">Hij kan niet naar buiten</text>
+<rect x="20" y="583" width="350" height="123" rx="12" class="surface"/>
+<text x="36" y="611" font-size="15" font-weight="600">Could not save your result</text>
+<text x="36" y="637" font-size="14" class="muted">Your answers are still here.</text>
+<text x="36" y="661" font-size="14" class="muted">Retry saving to finish this attempt.</text>
+<rect x="20" y="736" width="350" height="48" rx="12" class="primary"/>
+<text x="195" y="766" font-size="16" font-weight="600" text-anchor="middle" class="on">Retry saving</text>
+</svg>

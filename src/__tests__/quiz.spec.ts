@@ -1,4 +1,4 @@
-﻿import { describe, expect, it, vi, beforeAll } from 'vitest'
+import { describe, expect, it, vi, beforeAll } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createQuizState } from '@/composables/useQuiz'
 import { createPreferencesState } from '@/composables/usePreferences'
@@ -6,6 +6,7 @@ import { createStoriesState, type ReadyFeedItem } from '@/composables/useStories
 import { createLocalPreferencesStore, PREFERENCES_KEY } from '@/services/preferences'
 import { config, manifest } from './fixtures'
 import { selectedStory, selectedPreferences, storyClient } from './stories-fixtures'
+import { createLocalQuizResultsStore, quizResultKey } from '@/services/quizResults'
 import { memoryStorage } from './preferences-fixtures'
 import QuizView from '@/components/QuizView.vue'
 import QuizResult from '@/components/QuizResult.vue'
@@ -56,10 +57,11 @@ async function setup() {
   const state = createPreferencesState(
     createLocalPreferencesStore(() => storage),
     () => new Date(2026, 11, 7, 12),
+    createLocalQuizResultsStore(() => storage),
   )
   await state.initialize(config(), manifest())
   state.selectDate('2026-12-04')
-  state.openStory(item())
+  await state.openStory(item())
   return { state, storage }
 }
 function complete(state: ReturnType<typeof createPreferencesState>) {
@@ -143,31 +145,34 @@ describe('quiz navigation and persistence', () => {
     expect(state.quiz.answers.value).toEqual([null, null, null])
     expect(storage.setItem).not.toHaveBeenCalled()
   })
-  it('result/retry and return preserve archive and never persist attempts', async () => {
+  it('completed result persists separately and return preserves archive', async () => {
     const { state, storage } = await setup()
     const original = storage.values.get(PREFERENCES_KEY)
     state.startQuiz()
     complete(state)
+    await flushPromises()
     expect(state.screen.value).toBe('result')
     expect(state.quiz.score.value).toBe(3)
-    state.retryQuiz()
-    expect(state.screen.value).toBe('quiz')
-    expect(state.quiz.answers.value).toEqual([null, null, null])
-    complete(state)
     state.closeStory()
     expect(state.screen.value).toBe('stories')
     expect(state.activeDate.value).toBe('2026-12-04')
     expect(state.quiz.answers.value).toEqual([])
     expect(storage.values.get(PREFERENCES_KEY)).toBe(original)
-    expect(storage.setItem).not.toHaveBeenCalled()
+    expect(JSON.parse(storage.values.get(quizResultKey(item())) ?? '').score).toBe(3)
     const next = createPreferencesState(
       createLocalPreferencesStore(() => storage),
       () => new Date(2026, 11, 7, 12),
+      createLocalQuizResultsStore(() => storage),
     )
     await next.initialize(config(), manifest())
     expect(next.screen.value).toBe('stories')
     expect(next.activeDate.value).toBe('2026-12-07')
     expect(next.quiz.answers.value).toEqual([])
+    next.selectDate('2026-12-04')
+    await next.openStory(item())
+    expect(next.savedQuizScore.value).toBe(3)
+    next.startQuiz()
+    expect(next.screen.value).toBe('story')
   })
   it('does not interrupt quiz on manifest/config changes; returning reconciles archive availability', async () => {
     const { state } = await setup()
@@ -181,6 +186,7 @@ describe('quiz navigation and persistence', () => {
     expect(state.selectedStory.value?.date).toBe('2026-12-04')
     complete(state)
     expect(state.screen.value).toBe('result')
+    await flushPromises()
     state.closeStory()
     expect(state.screen.value).toBe('settings')
   })
@@ -211,10 +217,10 @@ describe('quiz components', () => {
     expect(document.activeElement?.id).toBe('question-heading')
     expect(wrapper.get<HTMLInputElement>('input:checked').element.value).toBe('1')
     await wrapper.get('.next').trigger('click')
-    await wrapper.get('.secondary').trigger('click')
+    expect(wrapper.find('.secondary').exists()).toBe(false)
     await wrapper.get('.exit').trigger('click')
     expect(wrapper.emitted('next')).toHaveLength(1)
-    expect(wrapper.emitted('back')).toHaveLength(1)
+    expect(wrapper.emitted('back')).toBeUndefined()
     expect(wrapper.emitted('exit')).toHaveLength(1)
     const blocked = new Event('beforeunload', { cancelable: true })
     window.dispatchEvent(blocked)
@@ -224,17 +230,20 @@ describe('quiz components', () => {
     window.dispatchEvent(free)
     expect(free.defaultPrevented).toBe(false)
   })
-  it('result shows full correct answers and non-color feedback plus retry and return actions', async () => {
-    const wrapper = mount(QuizResult, { props: { item: item(), answers: [0, 0, 2], score: 2 } })
+  it('result shows full correct answers and non-color feedback and only a return action', async () => {
+    const wrapper = mount(QuizResult, {
+      props: { item: item(), answers: [0, 0, 2], score: 2, saved: true },
+    })
     expect(wrapper.get('.number').text()).toBe('2 / 3')
     expect(wrapper.findAll('li')).toHaveLength(3)
     expect(wrapper.text()).toContain('Blue')
     expect(wrapper.text()).toContain('Table')
     expect(wrapper.text()).toContain('Box')
     expect(wrapper.text()).toContain('Incorrect')
-    await wrapper.get('.primary').trigger('click')
-    await wrapper.get('button:last-child').trigger('click')
-    expect(wrapper.emitted('retry')).toHaveLength(1)
+    expect(wrapper.findAll('button')).toHaveLength(1)
+    expect(wrapper.text()).not.toContain('Try again')
+    await wrapper.get('button').trigger('click')
+    expect(wrapper.emitted('retry')).toBeUndefined()
     expect(wrapper.emitted('stories')).toHaveLength(1)
     wrapper.unmount()
   })
@@ -270,7 +279,7 @@ describe('quiz components', () => {
   })
 })
 describe('complete archive quiz flow', () => {
-  it('cancels/exits, retries, returns to original archive with focus and performs no HTTP/storage writes', async () => {
+  it('cancels/exits and returns to original archive with focus and does not change preferences or refetch content', async () => {
     const { state, storage } = await setup()
     state.closeStory()
     binding.state = state
@@ -300,20 +309,20 @@ describe('complete archive quiz flow', () => {
       await wrapper.get('input[value="' + answer + '"]').setValue(true)
       await wrapper.get('.next').trigger('click')
     }
+    await flushPromises()
     expect(wrapper.get('.number').text()).toBe('3 / 3')
-    await wrapper.get('.result-actions .primary').trigger('click')
-    expect(wrapper.find('input:checked').exists()).toBe(false)
-    for (const answer of [0, 1, 2]) {
-      await wrapper.get('input[value="' + answer + '"]').setValue(true)
-      await wrapper.get('.next').trigger('click')
-    }
+    expect(wrapper.findAll('.result-actions button')).toHaveLength(1)
     const calls = content.loadStory.mock.calls.length
     await wrapper.get('.result-actions button:last-child').trigger('click')
     await flushPromises()
     expect(state.activeDate.value).toBe('2026-12-04')
     expect(document.activeElement?.id).toBe('read-story-en-2026-12-04')
     expect(content.loadStory.mock.calls.length).toBe(calls)
-    expect(storage.setItem).not.toHaveBeenCalled()
+    await wrapper.get('[aria-label="Read en story A0"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.start-quiz').exists()).toBe(false)
+    expect(wrapper.get('.saved-quiz-result').text()).toContain('Your result: 3 / 3')
+    expect(storage.setItem).toHaveBeenCalledTimes(1)
     wrapper.unmount()
   })
 })

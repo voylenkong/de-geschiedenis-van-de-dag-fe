@@ -72,7 +72,7 @@ describe('archive state', () => {
     const test = setup()
     await test.initialize()
     test.state.selectDate('2026-12-04')
-    test.state.openStory({
+    await test.state.openStory({
       status: 'ready',
       language: 'en',
       name: 'English',
@@ -107,7 +107,7 @@ describe('archive state', () => {
     test.state.selectLanguage('en', true)
     await test.state.save()
     test.state.selectDate('2026-12-04')
-    test.state.openStory({
+    await test.state.openStory({
       status: 'ready',
       language: 'en',
       name: 'English',

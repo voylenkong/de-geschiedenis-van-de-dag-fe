@@ -46,7 +46,7 @@ Content is static HTTP data maintained independently of the frontend build. Ther
 
 Do not restore rejected approaches: stories bundled through `import.meta.glob`, GitHub REST directory discovery, manual language/date lists, rebuilding Vue for every story, or refresh through `window.location.reload()`.
 
-Do not add an offline cache, Service Worker, background content polling, update banner, persistent quiz-result history or a bot as the primary interface. Channel-wide notifications remain deferred. Local or mocked checks do not prove operation in physical Telegram.
+Do not add an offline cache, Service Worker, background content polling, update banner or a bot as the primary interface. Channel-wide notifications remain deferred. Local or mocked checks do not prove operation in physical Telegram.
 
 ## 4. Configuration and environment
 
@@ -107,7 +107,7 @@ Historical accuracy, image rights and external source availability are authoring
 ## 7. Preferences and navigation
 
 - The preference service selects CloudStorage inside Telegram and localStorage outside it, without automatic fallback. Keep cloud API failures distinct from corrupt saved data. Client code is implemented and SDK-tested; consult the Telegram integration report before claiming real-client acceptance.
-- Persist selected languages, each language's level and font choice. Do not persist the active date, screen, story, quiz attempt or results.
+- Persist selected languages, each language's level and font choice. Persist completed quiz scores separately per language/date/level. Do not persist the active date, screen, open story or unfinished attempt.
 - A storage read failure offers Retry without overwriting data. Corrupt or unknown preferences require explicit Reset settings.
 - A write failure retains the user's current choices and offers another save attempt; do not report success.
 - Disabling a language preserves its preferences. Re-enabling it restores the previous selection and level.
@@ -117,7 +117,7 @@ Historical accuracy, image rights and external source availability are authoring
 - Archive arrows skip empty dates for selected active languages. The date picker permits only their available dates up to today. Back to today works even when today is empty. Level changes also apply to archive content.
 - Reader displays the selected level, description in About this story, expandable historical sources with full external links, and available image attribution. Historical sources obey their feature flag; image attribution remains visible.
 - Quiz shows one question at a time with its number and progress. Answers may change before Next; Next is disabled without an answer. Back preserves answers. Reveal correctness only on the result screen, with the score out of three and correct answers.
-- Leaving an unfinished quiz requires confirmation and resets the attempt. Try again starts with empty answers. Preserve the originating archive date when returning to Stories.
+- Leaving an unfinished quiz requires confirmation and resets the attempt. Completed quizzes cannot be repeated for that language/date/level; Reader shows the saved score. Read failures block Start with Retry, and write failures retain the result with Retry saving. Preserve the originating archive date when returning to Stories.
 - UI text is English. Do not add localisation, theme controls or screens based on illustrative configuration examples.
 
 ## 8. Design and accessibility

@@ -5,8 +5,11 @@ const props = defineProps<{
   item: DeepReadonly<ReadyFeedItem>
   answers: readonly (number | null)[]
   score: number
+  saving?: boolean
+  saveFailed?: boolean
+  saved?: boolean
 }>()
-const emit = defineEmits<{ retry: []; stories: [] }>()
+const emit = defineEmits<{ stories: []; retrySave: [] }>()
 const questions = computed(() => props.item.story.levels[props.item.level].quiz)
 const heading = ref<HTMLHeadingElement | null>(null)
 onMounted(() => heading.value?.focus())
@@ -43,8 +46,19 @@ onMounted(() => heading.value?.focus())
       </li>
     </ol>
     <div class="result-actions">
-      <button type="button" class="primary" @click="emit('retry')">Try again</button
-      ><button type="button" @click="emit('stories')">Back to stories</button>
+      <p v-if="saving" role="status">Saving your result…</p>
+      <div v-else-if="saveFailed" role="alert">
+        <p>Could not save your result. Your answers are still here.</p>
+        <button type="button" @click="emit('retrySave')">Retry saving</button>
+      </div>
+      <p v-else-if="saved" role="status">Result saved</p>
+      <button
+        type="button"
+        :disabled="saving || saveFailed || saved === false"
+        @click="emit('stories')"
+      >
+        Back to stories
+      </button>
     </div>
   </section>
 </template>
@@ -116,10 +130,5 @@ button {
   font-weight: 600;
   color: var(--color-accent);
   background: var(--color-background);
-}
-.primary {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  border-color: transparent;
 }
 </style>

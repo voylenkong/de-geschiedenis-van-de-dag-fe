@@ -13,7 +13,7 @@ The local web MVP implements:
 - Settings with user-selected languages, a separate A0–B2 level for each language, and preference storage with explicit error recovery.
 - Today's Stories feed and an archive with arrows, a date picker and Back to today.
 - Reader with level-specific content, adjustable text size, description, sources and image attribution.
-- A three-question Quiz and result screen, exit confirmation, retry and preservation of the originating archive date.
+- A three-question Quiz and result screen, exit confirmation, one completed attempt per language/date/level, saved scores and preservation of the originating archive date.
 - Atomic refresh of configuration, manifest and feed, retaining the previous snapshot on failure.
 - Feature flags, maintenance mode with Retry, local-day rollover and resume handling without interrupting Reader or Quiz.
 - Light/dark browser themes and Telegram appearance/safe-area adaptation, checked with SDK mocks.
@@ -195,7 +195,7 @@ Configuration, manifest and story JSON use request `cache: 'no-store'`; validate
 
 Ordinary loading isolates individual story failures and offers Retry. Refresh prepares a complete candidate configuration, manifest, feed and cache before applying them together; a required request failure retains the previous snapshot. Missing stories produce an empty state, while image errors use a placeholder. Image attribution remains visible even when historical sources are disabled.
 
-Browser preferences are stored under `history-of-the-day.preferences`; Telegram CloudStorage uses `history-of-the-day-preferences`, because cloud keys do not allow dots. The storage system is selected once and never changed on failure. Only languages, per-language levels and font choice are persisted. Dates, active screens, stories, attempts and results remain in memory. Storage failures offer explicit recovery; corrupt or unsupported saved preferences require Reset settings rather than silent replacement.
+Browser preferences are stored under `history-of-the-day.preferences`; Telegram CloudStorage uses `history-of-the-day-preferences`, because cloud keys do not allow dots. The storage system is selected once and never changed on failure. Languages, per-language levels and font choice are persisted as preferences. Completed quiz scores are stored separately per language/date/level, using schema version 1 records under `history-quiz-<language>-<date>-<level>` in the same selected storage system. Reader reads that key before permitting a quiz; saved scores replace Start quiz. Unfinished attempts remain in memory and can be restarted. Dates, active screens and open stories are not restored. Quiz read errors block Start and offer Retry; result write errors retain answers and offer Retry saving before returning to Stories. Unknown/corrupt quiz records are preserved and block a new attempt; preference Reset does not delete results. Storage failures offer explicit recovery; corrupt or unsupported saved preferences require Reset settings rather than silent replacement.
 
 Archive dates survive navigation through Reader and Quiz. Local-day rollover and resume update a today context while retaining an archive context and avoiding interruptions to Reader, Quiz or Result. Feature flags and maintenance changes apply at startup or a successful data refresh, not through forced updates while reading.
 
@@ -241,3 +241,9 @@ Security fixes are handled separately from the weekly version-update groups.
 Automerge is disabled: review and merge updates manually after the existing PR
 checks pass. PR checks do not deploy; merging into master triggers the normal
 frontend publication workflow.
+
+Quiz completion is remembered while the selected browser or Telegram storage retains
+the record. This client-only application cannot enforce a per-person limit after
+storage clearing or across concurrent sessions. A forced close before a failed
+result write is retried can lose that unsaved result. Storage quota failures are
+reported; results are not silently evicted or moved to another storage backend.

@@ -12,12 +12,16 @@ const props = defineProps<{
   fontSize: FontSize
   busy: boolean
   fontSaveFailed: boolean
+  quizScore?: number | null
+  quizResultLoading?: boolean
+  quizResultFailed?: boolean
 }>()
 const emit = defineEmits<{
   quiz: []
   back: []
   fontSize: [size: FontSize]
   retryFontSize: []
+  retryQuizResult: []
 }>()
 const level = computed(() => props.item.story.levels[props.item.level])
 const heading = ref<HTMLHeadingElement | null>(null)
@@ -101,8 +105,21 @@ function stepFontSize(direction: -1 | 1) {
         </ul>
       </details>
     </div>
+    <div v-if="config.features.quiz && quizResultLoading" role="status">Loading quiz result…</div>
+    <div v-else-if="config.features.quiz && quizResultFailed" role="alert">
+      <p>Could not load your quiz result. Retry before starting a quiz.</p>
+      <button type="button" @click="emit('retryQuizResult')">Retry quiz result</button>
+    </div>
+    <div
+      v-else-if="config.features.quiz && quizScore !== null && quizScore !== undefined"
+      class="saved-quiz-result"
+      role="status"
+    >
+      <p>Quiz completed</p>
+      <strong>Your result: {{ quizScore }} / 3</strong>
+    </div>
     <button
-      v-if="config.features.quiz"
+      v-else-if="config.features.quiz"
       type="button"
       class="start-quiz"
       :disabled="busy"
@@ -294,6 +311,15 @@ summary {
   color: var(--color-on-accent);
   font-weight: 600;
 }
+.saved-quiz-result {
+  margin-block: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--color-background);
+}
+.saved-quiz-result p {
+  color: var(--color-muted);
+}
 </style>
 
 <style scoped>
@@ -313,7 +339,11 @@ summary {
   margin: 0;
   padding: 4px 0;
   min-height: 44px;
-  font-size: 17px;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
 }
 .reader-toolbar .font-control {
   display: flex;

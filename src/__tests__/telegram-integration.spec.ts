@@ -108,7 +108,7 @@ describe('Telegram application integration (controlled SDK)', () => {
     expect(t.preferences.activeDate.value).toBe('2026-12-04')
     const item = binding.stories?.items.value[0]
     if (!item || item.status !== 'ready') throw new Error('Archive story not loaded')
-    t.preferences.openStory(item)
+    await t.preferences.openStory(item)
     t.preferences.startQuiz()
     t.preferences.chooseAnswer(0)
     expect(t.preferences.screen.value).toBe('quiz')

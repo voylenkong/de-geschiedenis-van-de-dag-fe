@@ -24,17 +24,22 @@ const emit = defineEmits<{ refresh: [] }>()
 const storiesSurface = ref<HTMLElement | null>(null)
 const shell = ref<HTMLElement | null>(null)
 const {
+  savedQuizScore,
+  quizResultLoading,
+  quizResultError,
+  quizResultSaving,
+  quizSaveError,
+  loadQuizResult,
+  saveQuizResult,
   quiz,
   quizExitRequested,
   reading,
   startQuiz,
   nextQuiz,
   chooseAnswer,
-  backQuiz,
   requestQuizExit,
   cancelQuizExit,
   confirmQuizExit,
-  retryQuiz,
   phase,
   operation,
   screen,
@@ -161,6 +166,10 @@ async function returnToStories() {
         :font-size="fontSize ?? config.appearance.defaultFontSize"
         :busy="busy"
         :font-save-failed="fontError !== null"
+        :quiz-score="savedQuizScore"
+        :quiz-result-loading="quizResultLoading"
+        :quiz-result-failed="quizResultError !== null"
+        @retry-quiz-result="loadQuizResult"
         @quiz="startQuiz"
         @back="returnToStories"
         @font-size="changeFontSize"
@@ -174,7 +183,6 @@ async function returnToStories() {
         :can-next="quiz.canNext.value"
         @choose="chooseAnswer"
         @next="nextQuiz"
-        @back="backQuiz"
         @exit="requestQuizExit"
       />
       <QuizResult
@@ -182,7 +190,10 @@ async function returnToStories() {
         :item="selectedStory"
         :answers="quiz.answers.value"
         :score="quiz.score.value"
-        @retry="retryQuiz"
+        :saving="quizResultSaving"
+        :save-failed="quizSaveError !== null"
+        :saved="savedQuizScore !== null"
+        @retry-save="saveQuizResult"
         @stories="returnToStories"
       />
       <form
