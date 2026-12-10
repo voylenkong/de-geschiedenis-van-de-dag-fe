@@ -21,7 +21,7 @@ acceptance evidence. Languages, dates, stories, answers and credits are examples
 - [Reader, completed quiz](reference/screens/06-story-reader-quiz-completed.svg):
   Quiz completed / Your result: N / 3 replaces Start quiz.
 - [Expanded feed image credit](reference/states/feed-image-credit-expanded.svg): full
-  attribution inside a feed card, external source link and Show less.
+  attribution inside a feed card; the expanded text links to the source.
 - [Loading](reference/states/loading.svg), [empty](reference/states/empty-feed.svg),
   [refreshing](reference/states/pull-to-refresh.svg),
   [startup error](reference/states/error.svg) and
@@ -62,13 +62,13 @@ a divider, no outer border or fill, 44px touch targets and visible keyboard focu
 Disable at size limits and while saving. Font save errors and Retry appear below
 the title. Controls can wrap below Back; there is no dropdown or visible Text size label.
 
-Long Stories feed image credits initially clamp to two lines. Clicking credit text or
-Read full credit expands it; Show less collapses it. A separate Source link stays
-available while collapsed, and expanded attribution uses its original link. Short
-feed credits have no disclosure. Reader credits always display in full, without
-clamping or disclosure controls. Credits without URLs can expand too. Image errors and
-the sources flag never hide supplied attribution. Feed credit buttons remain
-above the card-wide Reader link so disclosure does not open the story.
+Long feed image credits initially clamp to two lines. First click expands the
+credit without navigation; the full text then becomes the source link, so a
+second click opens the source. No separate Source, Read full credit or Show less
+controls are shown. Expanded credits without URLs are plain text. Short credits
+link directly when available. Reader credits always display in full. Image errors
+and the sources flag never hide supplied attribution. Feed credits sit above the
+card-wide Reader link so disclosure does not open the story.
 About this story and historical Sources & credits start collapsed.
 
 Quiz shows one question at a time; Next requires an answer and does not reveal

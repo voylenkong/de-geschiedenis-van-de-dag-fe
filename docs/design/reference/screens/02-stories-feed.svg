@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="996" viewBox="0 0 390 996" role="img" aria-labelledby="title description">
   <title id="title">Stories feed with date picker and bottom refresh action</title>
-  <desc id="description">Today's stories. Previous and next date arrows flank a date button that opens the calendar. No separate Calendar button or repeated card dates. English and Nederlands cards are sorted alphabetically. Refresh stories is a secondary action after the last card, above the fixed Stories and Settings navigation. Pull to refresh remains available at the top. In the archive, Back to today remains available below the date controls.</desc>
+  <desc id="description">Today's stories. Previous and next date arrows flank a date button that opens the calendar. No separate Calendar button or repeated card dates. First credit click expands; the expanded text links to the source. English and Nederlands cards are sorted alphabetically. Refresh stories is a secondary action after the last card, above the fixed Stories and Settings navigation. Pull to refresh remains available at the top. In the archive, Back to today remains available below the date controls.</desc>
   <style>
     svg { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; --bg:#f1f3f5; --surface:#fff; --text:#17212b; --muted:#64748b; --line:#dce2e8; --accent:#176cad; --on:#fff; --soft:#e6f2fc; }
     @media(prefers-color-scheme:dark) { svg { --bg:#17212b; --surface:#232e3c; --text:#f1f5f9; --muted:#a9bacb; --line:#38495b; --accent:#58a9e8; --on:#17212b; --soft:#29465e; } }
@@ -17,14 +17,14 @@
   <rect x="20" y="148" width="350" height="320" rx="12" class="surface"/>
   <rect x="30" y="158" width="330" height="142" rx="12" class="soft"/>
   <text x="195" y="234" font-size="13" font-weight="400" text-anchor="middle" class="muted">Historical image &#183; placeholder</text>
-  <g aria-label="Collapsed feed image credit"><text x="36" y="318" font-size="12" class="muted">Image author and full historical collection</text><text x="36" y="335" font-size="12" class="muted">licence and attribution details continue&#8230;</text><text x="36" y="366" font-size="12" class="muted">Source</text><text x="104" y="366" font-size="12" class="accent">Read full credit</text></g><text x="36" y="402" font-size="13" font-weight="600" text-anchor="start" class="accent">English &#183; B2</text>
+  <g aria-label="Collapsed feed image credit"><text x="36" y="318" font-size="12" class="muted">Image author and full historical collection</text><text x="36" y="335" font-size="12" class="muted">licence and attribution details continue&#8230;</text></g><text x="36" y="402" font-size="13" font-weight="600" text-anchor="start" class="accent">English &#183; B2</text>
   <text x="36" y="431" font-size="19" font-weight="700" text-anchor="start" class="">A story for today</text>
   <text x="36" y="453" font-size="13" font-weight="400" text-anchor="start" class="muted">3 questions</text>
   <path d="M337 448 h12 m-5 -5 5 5 -5 5" class="icon"/>
   <rect x="20" y="484" width="350" height="320" rx="12" class="surface"/>
   <rect x="30" y="494" width="330" height="142" rx="12" class="soft"/>
   <text x="195" y="570" font-size="13" font-weight="400" text-anchor="middle" class="muted">Historical image &#183; placeholder</text>
-  <g aria-label="Collapsed feed image credit"><text x="36" y="654" font-size="12" class="muted">Image author and full historical collection</text><text x="36" y="671" font-size="12" class="muted">licence and attribution details continue&#8230;</text><text x="36" y="702" font-size="12" class="muted">Source</text><text x="104" y="702" font-size="12" class="accent">Read full credit</text></g><text x="36" y="738" font-size="13" font-weight="600" text-anchor="start" class="accent">Nederlands &#183; A1</text>
+  <g aria-label="Collapsed feed image credit"><text x="36" y="654" font-size="12" class="muted">Image author and full historical collection</text><text x="36" y="671" font-size="12" class="muted">licence and attribution details continue&#8230;</text></g><text x="36" y="738" font-size="13" font-weight="600" text-anchor="start" class="accent">Nederlands &#183; A1</text>
   <text x="36" y="767" font-size="19" font-weight="700" text-anchor="start" class="">Een deur zonder werk</text>
   <text x="36" y="789" font-size="13" font-weight="400" text-anchor="start" class="muted">3 questions</text>
   <path d="M337 784 h12 m-5 -5 5 5 -5 5" class="icon"/>

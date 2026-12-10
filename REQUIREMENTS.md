@@ -120,17 +120,18 @@ About this story contains description. About and Sources & credits start collaps
 Historical sources expand to complete clickable titles and external links.
 The sources flag hides historical sources only, never supplied image attribution.
 
-Stories feed image credits initially show at most two lines, with the overflowing end
-clipped. When the credit exceeds two lines, clicking its text or Read full credit
-expands the complete attribution; Show less collapses it. Disclosure uses native
-keyboard-accessible buttons with expanded-state semantics. If a URL is supplied,
-a separate Source link stays directly available while collapsed; expanded text
-retains its original external link. Credits without URLs can expand too. Short
-credits have no disclosure control. Recalculate for width/content changes and
-reset expansion for a new image or credit. Image errors and sources=false never
-remove attribution. Reader credits are always shown in full, without clamping
-or expand/collapse controls. Feed disclosure controls sit above the card-wide
-Reader link hit area so clicking the credit expands it instead of opening Reader.
+Stories feed image credits initially show at most two lines, with the overflowing
+end clipped. The first click on an overflowing credit expands its text without
+opening the source or Reader. After expansion, the full credit text is the external
+source link when a URL exists; a second click opens it in a new tab. Do not display
+separate Source, Read full credit or Show less controls. Without a URL, expanded
+text is plain text. Short credits link directly when a URL exists. Expansion uses
+a native keyboard-accessible button; after expansion focus moves to the source
+link (or plain text container). Recalculate overflow for width/content changes;
+reset expansion for a new image or credit. Reader attribution always displays in
+full, with its source link, without disclosure. Image errors and sources=false
+never remove supplied attribution. Feed credits stay above the full-card Reader
+hit area so interacting with them does not open the story.
 
 When Quiz is enabled, Reader first loads the result for this language/date/level.
 Show loading status or an error with Retry while unavailable; do not offer Start

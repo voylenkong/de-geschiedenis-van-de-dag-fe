@@ -22,7 +22,8 @@ accent text. Earlier SVG tokens #2481cc/#102233 are obsolete.
 Reader uses matching accent typography for language/level/date, then a full-width
 title. Its A-minus/A-plus controls sit at the top-right beside Back, with muted
 labels and a divider, no outer border or fill. Long feed-card credits clamp to two lines and
-expand on request without hiding the external Source link. Reader attribution
+expand on first click; expanded text links to its source on the next click.
+There are no separate Source, Read full credit or Show less controls. Reader attribution
 always displays in full, without clamping or disclosure. Quiz has no bottom
 Back; Result has no Try again or saved-success label. Completed Reader replaces
 Start quiz with a saved-score panel. See the [design guide](../README.md) for the

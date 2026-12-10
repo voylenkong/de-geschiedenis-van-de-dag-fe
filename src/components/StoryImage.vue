@@ -18,7 +18,10 @@ let observer: ResizeObserver | undefined
 async function expandCredit() {
   expanded.value = true
   await nextTick()
-  caption.value?.querySelector<HTMLButtonElement>('.credit-more')?.focus()
+  const target =
+    caption.value?.querySelector<HTMLElement>('.credit-text a') ??
+    caption.value?.querySelector<HTMLElement>('.credit-text')
+  target?.focus()
 }
 function measureCredit() {
   const element = measurement.value
@@ -93,29 +96,17 @@ watch(
         >
           <span class="credit-text clamped">{{ credit.text }}</span>
         </button>
-        <div v-else class="credit-text" :class="{ clamped: collapseCredit && !expanded }">
+        <div
+          v-else
+          class="credit-text"
+          tabindex="-1"
+          :class="{ clamped: collapseCredit && !expanded }"
+        >
           <a v-if="credit.url" :href="credit.url" target="_blank" rel="noopener noreferrer">{{
             credit.text
           }}</a>
           <span v-else>{{ credit.text }}</span>
         </div>
-        <template v-if="collapseCredit && overflowing">
-          <a
-            v-if="credit.url && !expanded"
-            :href="credit.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Source</a
-          >
-          <button
-            type="button"
-            class="credit-more"
-            :aria-expanded="expanded"
-            @click="expanded = !expanded"
-          >
-            {{ expanded ? 'Show less' : 'Read full credit' }}
-          </button>
-        </template>
       </div>
     </figcaption>
   </figure>
@@ -192,19 +183,6 @@ a {
   font: inherit;
   line-height: inherit;
   text-align: start;
-  cursor: pointer;
-}
-.credit-more {
-  position: relative;
-  z-index: 3;
-  margin-left: 8px;
-  padding: 4px 8px;
-  min-height: 44px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--color-accent);
-  font: inherit;
   cursor: pointer;
 }
 </style>
