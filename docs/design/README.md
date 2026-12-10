@@ -1,107 +1,95 @@
-# History of the Day — design references
+# History of the Day - design references
 
-This is the consolidated guide to the frontend design references. Five main screens
-plus a completed-quiz Reader variant and five state references are editable SVG
-at a reference viewport of 390 × 844 CSS px.
-Open them directly in a browser; CSS media queries preview dark mode. They are the
-agreed visual references under section 4.7 of [REQUIREMENTS.md](../../REQUIREMENTS.md),
-not production UI or fixed application dimensions. Historical text, dates, credits,
-images and selected answers are examples, not published content.
+Current references reconciled with the application on 10 December 2026.
+[REQUIREMENTS.md](../../REQUIREMENTS.md) defines behaviour;
+[DESIGN_SYSTEM.md](reference/DESIGN_SYSTEM.md) defines visual tokens and adaptations.
+SVGs are editable illustrations, not application components or pixel-perfect
+acceptance evidence. Languages, dates, stories, answers and credits are examples.
 
-## Implementation notes
+## Screens and states
 
-Use the requirements for behaviour and [DESIGN_SYSTEM.md](reference/DESIGN_SYSTEM.md) for
-application mappings. Build responsive Vue components, not SVG screenshots. Read
-SVG source for layout and labels. Use the manifest, configuration and preferences;
-do not hardcode sample languages, dates, stories or selections. All A0–B2 levels
-are mandatory contract values. Display actual story images and complete clickable
-source titles and credits. Respect Telegram theme and safe areas.
+- [Settings](reference/screens/01-language-settings.svg): editing saved preferences,
+  with Save and Cancel. First launch has no preselection or Cancel.
+- [Stories](reference/screens/02-stories-feed.svg): date opens the calendar; cards
+  omit repeated dates; Refresh stories follows the feed.
+- [Reader, first attempt](reference/screens/03-story-reader.svg): top size controls,
+  matching language/level/date metadata and full image attribution without disclosure.
+- [Quiz](reference/screens/04-quiz.svg): current question and progress, Story exit,
+  Next only at the bottom, no previous-question Back button.
+- [Result](reference/screens/05-quiz-result.svg): score and correct answers;
+  Back to stories only, without Try again or Result saved text.
+- [Reader, completed quiz](reference/screens/06-story-reader-quiz-completed.svg):
+  Quiz completed / Your result: N / 3 replaces Start quiz.
+- [Expanded feed image credit](reference/states/feed-image-credit-expanded.svg): full
+  attribution inside a feed card, external source link and Show less.
+- [Loading](reference/states/loading.svg), [empty](reference/states/empty-feed.svg),
+  [refreshing](reference/states/pull-to-refresh.svg),
+  [startup error](reference/states/error.svg) and
+  [maintenance](reference/states/maintenance.svg).
+- [Single-attempt flow and save-error screen](proposals/one-attempt-quiz/README.md).
+  The directory name is retained for existing links; this flow is implemented.
 
-Settings and Stories are the main sections; Reader and Quiz use back navigation.
-Archive is inside Stories: arrows flank a date button that opens the calendar,
-with Back to today for archive dates. Inside the calendar, a single month/year
-picker replaces extra month arrows. The outer arrows still navigate available
-story dates. Cards do not repeat the shared date; they
-show the quiz count when enabled and a forward arrow. A secondary Refresh stories
-button follows the feed in normal scroll flow above the fixed navigation. Pull to
-refresh operates only at the top of Stories. Both controls atomically load
-configuration, manifest and required stories; failure preserves the previous
-dataset and shows Retry above the cards. Refresh is unavailable in Reader/Quiz.
+Main reference viewport is 390 x 844 CSS px. Scrollable Reader drawings use taller
+canvases to show the full attribution and content without overlap; they do not
+prescribe a fixed application height. SVG media queries preview dark mode. Telegram
+uses its actual theme and safe areas, without an imitation Telegram header.
 
-## References
+## Current behaviour
 
-Implemented flow: [persistent single-attempt quiz](proposals/one-attempt-quiz/README.md),
-including first-attempt, saved-result, completed-Reader and save-error screens.
-Completed quiz scores now persist per language/date/level; unfinished attempts do
-not count. The linked flow screens supplement the current screen references.
+Settings languages and Stories cards are sorted by language name. Initial choices
+are empty; selecting a language assigns A1. At least one active language is required
+before Save. All A0-B2 levels are always supported. Cancel is available only with
+usable saved preferences, disabled while saving, discards edits and returns to
+Stories without writing. Leaving via the Stories tab also discards edits.
+Disabled languages retain preferences; if none of the saved languages are active,
+Settings requires a valid selection and Save.
 
-- [Language settings](reference/screens/01-language-settings.svg) — first launch and preferences.
-- [Stories feed](reference/screens/02-stories-feed.svg) — personalized feed.
-- [Story Reader](reference/screens/03-story-reader.svg) — scrollable; About and Sources initially collapsed.
-- [Quiz](reference/screens/04-quiz.svg) — selected answer example, without correctness feedback.
-- [Quiz result](reference/screens/05-quiz-result.svg) — score and correct answers.
-- [Reader with completed quiz](reference/screens/06-story-reader-quiz-completed.svg) —
-  saved score replaces Start quiz; no repeat-attempt action.
-- [States](reference/states/) — loading, empty, error, refreshing and maintenance.
+Archive arrows skip empty dates for selected active languages. The date/calendar
+icon is one button; the opened calendar has one month/year picker and no extra
+month arrows. Back to today returns even to an empty day. Refresh stories is a
+secondary action after cards or loading/empty/error states, above the fixed main
+navigation. Pull to refresh only starts at the top. Both use the same atomic
+refresh, update to today and preserve previous data on failure. The indicator and
+error Retry stay above cards. Feature flags hide their respective controls.
 
-Reader puts language, level and date together in one metadata line, separated by
-middle dots, using the same accent colour, font size and weight throughout. The
-full-width title and image follow. Back and right-aligned A-minus/A-plus buttons
-share the top toolbar. Size buttons use muted
-labels and a subtle centre divider, without an outer border or filled background.
-The controls may wrap below Back on narrow screens. They step through
-Small/Medium/Large with configured sizes, accessible labels, 44px touch targets,
-size limits and busy-state locking. Saving feedback and Retry appear below the
-title. The buttons obey the font-size feature flag; image attribution stays visible.
+Reader shows Back to stories and light A-minus/A-plus controls in the top toolbar.
+Back, Settings/Stories headings, Quiz Story exit and Result heading share 23px,
+weight 700, line height 1.3 and normal theme heading colour. Metadata uses one
+language/level/date line with middle-dot separators, all accent-coloured 14px,
+weight 600. The level-specific title is full width below it, followed by the image.
+A-minus/A-plus step through configured Small/Medium/Large sizes, with muted labels,
+a divider, no outer border or fill, 44px touch targets and visible keyboard focus.
+Disable at size limits and while saving. Font save errors and Retry appear below
+the title. Controls can wrap below Back; there is no dropdown or visible Text size label.
 
-## Agreed behaviour
+Long Stories feed image credits initially clamp to two lines. Clicking credit text or
+Read full credit expands it; Show less collapses it. A separate Source link stays
+available while collapsed, and expanded attribution uses its original link. Short
+feed credits have no disclosure. Reader credits always display in full, without
+clamping or disclosure controls. Credits without URLs can expand too. Image errors and
+the sources flag never hide supplied attribution. Feed credit buttons remain
+above the card-wide Reader link so disclosure does not open the story.
+About this story and historical Sources & credits start collapsed.
 
-- First launch has no preselected language; selecting one assigns A1. At least one
-  active language is required before Save. If all saved selections are disabled,
-  open Settings while preserving preferences.
-- When editing usable saved preferences, Cancel below Save discards the draft and
-  returns to Stories without writing, preserving the archive context. The Stories
-  tab also discards edits. Cancel is hidden during required setup and disabled
-  while saving. The language-settings SVG shows the editing state with the current
-  initial language set, alphabetic ordering and application colour tokens.
-- Quiz shows correctness only in Result. Next requires an answer; no previous-question Back
-  button is shown. The Story header action still confirms an unfinished exit. Confirmed unfinished exit resets the attempt. Result offers only Back to stories;
-  there is no Try again or direct restart action.
-- Maintenance blocks other screens with a plain-text message and Retry.
-- Archive uses the same feed layout; Back to today works even if today is empty.
-- Source panels expand to complete clickable titles. Image attribution stays
-  visible regardless of the sources flag; an image failure uses a placeholder.
+Quiz shows one question at a time; Next requires an answer and does not reveal
+correctness early. Story requests confirmation before abandoning an unfinished
+attempt. Confirmed exit resets answers; restarting an unfinished attempt is allowed.
+Only completion counts, once per language/date/level. Scores persist separately
+in CloudStorage inside Telegram and localStorage outside it, without fallback.
+Reader checks stored results before showing Start. Read errors offer Retry and
+block Start. A saved score replaces Start, including after relaunch. Other levels
+have independent results. Result displays questions, correctness and correct
+answers, with no repeat action. Saving disables Back to stories; save errors retain
+answers and offer Retry saving. After success Back is enabled, without a success
+message. Scores persist; unfinished answers and result-detail presentation do not.
+Cleared storage, other browsers or concurrent sessions can bypass a client-only
+limit; a forced close before a failed save is retried may lose that unsaved result.
 
-These are agreed Q-01–Q-14 decisions, not pending proposals. SVG examples do not
-override them. Archive, Quiz, refresh and maintenance are implemented in the local
-MVP; target Telegram verification remains separate. The SVG files themselves were
-not changed during documentation reconciliation; the language-settings reference
-was subsequently redrawn on 10 December 2026 for the implemented Cancel action.
+## Verification scope
 
-## Reference scope and implementation status
-
-The obsolete JPEG reference was removed at the user's request; it is not an
-alternative requirement. The design system documents application colours, safe
-areas, responsive layout and accessibility, including explicit mappings from the
-older SVG colour tokens. Reader font sizes come from administrative configuration
-and saved preferences rather than fixed SVG text sizes.
-
-Archive, Quiz/Result, refresh and maintenance were implemented in iterations 07–10
-and covered by the [local MVP acceptance](../LOCAL_MVP_ACCEPTANCE.md). That record
-does not establish physical Telegram operation or publication of the frontend.
-This documentation merge changes explanations and links, not SVG artwork or
-product decisions. All design guidance is now in this README and the design system.
-
-Reader's Back to stories label matches the Settings and Stories screen headings:
-23px, weight 700, line height 1.3 and the normal theme heading colour.
-
-Quiz uses the shared 23px, weight-700 heading style and theme heading colour for
-its Story exit label. Next is the sole bottom action and spans the width.
-
-Quiz result uses the shared screen heading style (23px, weight 700, theme heading
-colour) and only Back to stories below the score and answers. Try again and its
-restart action have been removed. Reopening a completed language/date/level shows the saved score instead of Start.
-
-Reader image credits collapse to two lines when long. Click the text or Read full
-credit to expand; Show less collapses it. Keep a separate Source link accessible
-while collapsed. Short credits need no disclosure; feed-card attribution is unchanged.
+These descriptions follow the current components and storage contracts. Historical
+[local MVP acceptance](../LOCAL_MVP_ACCEPTANCE.md),
+[publication](../FRONTEND_PUBLICATION.md) and
+[Telegram integration](../TELEGRAM_INTEGRATION.md) describe their dated snapshots;
+they do not establish fresh visual or native-client acceptance of later changes.
+This reconciliation changes documentation and illustrations only.

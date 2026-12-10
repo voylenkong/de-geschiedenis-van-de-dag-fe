@@ -7,7 +7,7 @@
     text { fill:var(--text); } .muted { fill:var(--muted); } .accent { fill:var(--accent); } .on { fill:var(--on); } .bg { fill:var(--bg); } .surface { fill:var(--surface); } .primary { fill:var(--accent); } .outline { fill:var(--bg); stroke:var(--line); } .check { fill:none; stroke:var(--on); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   </style>
   <rect x="0" y="0" width="390" height="844" rx="0" class="bg"/>
-  <text x="20" y="50" font-size="32" font-weight="700" text-anchor="start" class="">Settings</text>
+  <text x="20" y="50" font-size="23" font-weight="700" text-anchor="start" class="">Settings</text>
   <text x="20" y="96" font-size="19" font-weight="600" text-anchor="start" class="">Choose your languages</text>
   <text x="20" y="128" font-size="16" font-weight="400" text-anchor="start" class="muted">Choose at least one language.</text>
   <text x="20" y="152" font-size="16" font-weight="400" text-anchor="start" class="muted">Select one level for each.</text>

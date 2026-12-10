@@ -1,4 +1,4 @@
-# Persistent single-attempt quiz — screen proposal
+# Persistent single-attempt quiz - implemented screen flow
 
 Requested on 10 December 2026. These editable SVGs illustrate the implemented flow. Local storage and SDK-mock
 checks do not replace physical Telegram acceptance.
@@ -11,12 +11,14 @@ checks do not replace physical Telegram acceptance.
 4. [Reader, completed](04-reader-completed.svg): a non-interactive “Quiz completed /
    Your result: 2 / 3” panel replaces Start quiz, including after reopening the app.
 5. [Save error](05-result-save-error.svg): answers remain visible; Retry saving
-   retries persistence, never starts a new quiz. No false “saved” confirmation.
+   retries persistence, never starts a new quiz. Back to stories remains visible but
+   disabled until persistence succeeds; no save-success message is shown.
 
 Normal flow: Reader → Quiz → saved Result → Stories → Reader with saved score.
 The saved result disables a repeat attempt. Neither completed screen offers Try again.
 The score and contents are illustrative. All screens use the existing light/dark
-theme tokens and a 390 × 844 reference viewport; mobile layouts remain responsive.
+theme tokens and a 390px reference width. Reader canvases are taller to illustrate
+scrollable content; mobile layouts remain responsive.
 
 ## Implementation decisions (10 December 2026)
 

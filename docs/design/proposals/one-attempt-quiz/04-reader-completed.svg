@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-label="Story reader">
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="920" viewBox="0 0 390 920" role="img" aria-label="Reader with completed quiz">
 <title>Reader: completed quiz</title>
-<desc>Proposed completed state after returning or reopening the app. A non-interactive saved-result panel replaces Start quiz. No repeat attempt action. Example result is two correct answers out of three.</desc>
+<desc>Current Reader completed-attempt state. Shared 23px Back heading and top-right A-minus/A-plus controls. Matching 14px accent language/level/date metadata. Attribution displays in full with its supplied link; no clamping or disclosure. A non-interactive saved score replaces Start quiz; no repeat action. Taller canvas represents scrollable content.</desc>
 <style>svg{font-family:system-ui,-apple-system,sans-serif;--bg:#f1f3f5;--surface:#fff;--text:#17212b;--muted:#64748b;--line:#dce2e8;--accent:#176cad;--on:#fff;--soft:#e6f2fc;--good:#16834d;--bad:#b54848} @media(prefers-color-scheme:dark){svg{--bg:#17212b;--surface:#232e3c;--text:#f1f5f9;--muted:#a9bacb;--line:#38495b;--accent:#58a9e8;--on:#17212b;--soft:#29465e;--good:#79d6a2;--bad:#ff9b9b}} text{fill:var(--text)} .muted{fill:var(--muted)} .accent{fill:var(--accent)} .on{fill:var(--on)} .good{fill:var(--good)} .bad{fill:var(--bad)} .bg{fill:var(--bg)} .surface{fill:var(--surface)} .soft{fill:var(--soft)} .primary{fill:var(--accent)} .outline{fill:var(--surface);stroke:var(--line)}</style>
-<rect x="0" y="0" width="390" height="844" rx="0" class="bg"/>
+<rect x="0" y="0" width="390" height="920" rx="0" class="bg"/>
 <rect x="0" y="0" width="390" height="68" rx="0" class="surface"/>
 <text x="20" y="42" font-size="23" font-weight="700" text-anchor="start" class="">‹ Back to stories</text>
-<text x="20" y="100" font-size="13" font-weight="600" class="accent">Nederlands &#183; A1<tspan class="accent" font-size="13" font-weight="600"> &#183; 4 December 2026</tspan>
-</text>
+<text x="20" y="100" font-size="14" font-weight="600" class="accent">Nederlands &#183; A1 &#183; 4 December 2026</text>
 <text x="20" y="127" font-size="25" font-weight="700" text-anchor="start" class="">Een deur zonder werk</text>
 <g aria-label="Text size">
 <title>Decrease or increase text size</title>
@@ -18,23 +17,22 @@
 </g>
 <rect x="20" y="168" width="350" height="155" rx="12" class="soft"/>
 <text x="195.0" y="250.5" font-size="13" font-weight="400" text-anchor="middle" class="muted">Historical image · placeholder</text>
-<text x="20" y="343" font-size="12" font-weight="400" text-anchor="start" class="accent">Image credit · source link</text>
-<rect x="20" y="360" width="350" height="150" rx="12" class="surface"/>
-<text x="34" y="389" font-size="17" font-weight="400" text-anchor="start" class="">Een man zit in een kasteel.</text>
-<text x="34" y="416" font-size="17" font-weight="400" text-anchor="start" class="">De deur is open. Maar hij kan</text>
-<text x="34" y="443" font-size="17" font-weight="400" text-anchor="start" class="">niet naar buiten.</text>
-<text x="34" y="480" font-size="17" font-weight="400" text-anchor="start" class="muted">…</text>
-<rect x="20" y="522" width="350" height="88" rx="12" class="surface"/>
-<text x="34" y="549" font-size="16" font-weight="700" text-anchor="start" class="">Moral</text>
-<text x="34" y="578" font-size="14" font-weight="400" text-anchor="start" class="">Een open deur is niet altijd genoeg.</text>
-<rect x="20" y="622" width="350" height="42" rx="12" class="surface"/>
-<text x="34" y="648" font-size="15" font-weight="600" text-anchor="start" class="">›  About this story</text>
-<rect x="20" y="674" width="350" height="42" rx="12" class="surface"/>
-<text x="34" y="700" font-size="15" font-weight="600" text-anchor="start" class="">›  Sources &amp; credits</text>
-<g aria-label="Saved quiz result: 2 out of 3">
-<rect x="20" y="736" width="350" height="76" rx="12" class="surface"/>
-<text x="36" y="763" font-size="14" font-weight="600" class="muted">Quiz completed</text>
-<text x="36" y="793" font-size="21" font-weight="700">Your result: 2 / 3</text>
-<text x="354" y="791" font-size="13" text-anchor="end" class="muted">Saved</text>
+<g aria-label="Full image attribution"><a href="https://example.com/image-credit" target="_blank"><text x="20" y="343" font-size="12" class="muted">Image author, historical collection and licence</text><text x="20" y="360" font-size="12" class="muted">attribution details that continue beyond this</text><text x="20" y="377" font-size="12" class="muted">preview, including the complete original credit.</text><text x="20" y="394" font-size="12" class="muted">Full source and licence attribution remain linked.</text></a></g>
+<rect x="20" y="424" width="350" height="150" rx="12" class="surface"/>
+<text x="34" y="453" font-size="17" font-weight="400" text-anchor="start" class="">Een man zit in een kasteel.</text>
+<text x="34" y="480" font-size="17" font-weight="400" text-anchor="start" class="">De deur is open. Maar hij kan</text>
+<text x="34" y="507" font-size="17" font-weight="400" text-anchor="start" class="">niet naar buiten.</text>
+<text x="34" y="544" font-size="17" font-weight="400" text-anchor="start" class="muted">…</text>
+<rect x="20" y="586" width="350" height="88" rx="12" class="surface"/>
+<text x="34" y="613" font-size="16" font-weight="700" text-anchor="start" class="">Moral</text>
+<text x="34" y="642" font-size="14" font-weight="400" text-anchor="start" class="">Een open deur is niet altijd genoeg.</text>
+<rect x="20" y="686" width="350" height="42" rx="12" class="surface"/>
+<text x="34" y="712" font-size="15" font-weight="600" text-anchor="start" class="">›  About this story</text>
+<rect x="20" y="738" width="350" height="42" rx="12" class="surface"/>
+<text x="34" y="764" font-size="15" font-weight="600" text-anchor="start" class="">›  Sources &amp; credits</text>
+<g aria-label="Completed quiz result">
+<rect x="20" y="808" width="350" height="76" rx="12" class="surface"/>
+<text x="36" y="836" font-size="14" class="muted">Quiz completed</text>
+<text x="36" y="867" font-size="16" font-weight="700">Your result: 2 / 3</text>
 </g>
 </svg>

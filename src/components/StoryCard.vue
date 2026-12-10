@@ -10,7 +10,12 @@ const emit = defineEmits<{ open: [item: DeepReadonly<ReadyFeedItem>] }>()
 
 <template>
   <article :aria-labelledby="'story-title-' + item.language + '-' + item.date" class="story-card">
-    <StoryImage :url="item.imageUrl" :title="item.story.title" :credit="item.story.imageCredit" />
+    <StoryImage
+      :url="item.imageUrl"
+      :title="item.story.title"
+      :credit="item.story.imageCredit"
+      collapse-credit
+    />
     <div class="card-content">
       <p class="metadata">
         <span>{{ item.name }} · {{ item.level }}</span>

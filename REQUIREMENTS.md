@@ -1,6 +1,6 @@
 # History of the Day — требования к MVP
 
-Дата обновления: 9 декабря 2026 года.
+Дата обновления: 10 декабря 2026 года.
 
 ## 1. Статус документа
 
@@ -59,11 +59,21 @@ Skill отвечает за события, тексты, викторины, и
 
 Active date, screen and open story are not restored. Completed quiz scores persist separately; unfinished answers remain session-only.
 
+When saved preferences include at least one currently active language, Settings
+shows Cancel below Save. Cancel discards unsaved language and level changes,
+clears any failed-save error, and returns to Stories without writing preferences.
+The current archive date is preserved using the existing date reconciliation rules.
+Leaving Settings through the Stories tab has the same discard behaviour. Cancel
+is unavailable while saving and hidden during first-time setup or when all saved
+languages are unavailable; these cases still require a valid selection and Save.
+The updated `docs/design/reference/screens/01-language-settings.svg` illustrates
+editing existing preferences, not initial preselection.
+
 ### 4.2. Запуск и общая навигация
 
 При запуске загружаются конфигурация, весь manifest и настройки, данные проверяются, определяется локальная дата. Истории запрашиваются только для нужной даты и выбранных активных языков; весь архив заранее не загружается. Для каждого языка используется выбранный уровень.
 
-Интерфейс прежде всего мобильный. Главные разделы Stories и Settings; пять основных экранов: Settings, Stories, Story Reader, Quiz, Quiz Result. Переходы: Settings → Save → Stories; Stories ↔ Settings; Stories → Reader → Quiz → Result. Из Reader и Result можно вернуться к Stories; из Result — повторить Quiz. Основной визуальный референс и правила адаптации зафиксированы в разделе 4.7; он имеет приоритет над реконструированными текстовыми макетами.
+Интерфейс прежде всего мобильный. Главные разделы Stories и Settings; пять основных экранов: Settings, Stories, Story Reader, Quiz, Quiz Result. Переходы: Settings → Save → Stories; Stories ↔ Settings; Stories → Reader → Quiz → Result. Из Reader и Result можно вернуться к Stories; completed results cannot be restarted. Основной визуальный референс и правила адаптации зафиксированы в разделе 4.7; он имеет приоритет над реконструированными текстовыми макетами.
 
 ### 4.3. Язык интерфейса и тема — Q-04
 
@@ -91,26 +101,81 @@ Active date, screen and open story are not restored. Completed quiz scores persi
 
 Файлы и manifest могут публиковаться заранее. Скрытие будущих дат — ограничение интерфейса, а не конфиденциальности: файлы публичны.
 
-### 4.5. Reader и атрибуция — Q-09
+### 4.5. Reader and attribution - Q-09
 
-Reader показывает язык, уровень, заголовок выбранного уровня, дату, изображение, текст и мораль. `description` находится в About this story. Sources & credits — раскрываемый блок с полными названиями источников и кликабельными ссылками, открываемыми внешне.
+Reader displays language, level and date in one metadata line, separated by middle
+dots, using identical accent colour, 14px type and weight 600. The full-width
+level-specific title follows, then the image, text and moral. Back to stories and
+compact A-minus/A-plus controls share the top toolbar. Back matches the Settings
+and Stories headings: 23px, weight 700, line height 1.3, normal theme heading colour.
 
-Флаг `sources` скрывает только исторические источники. Подпись `imageCredit` у изображения и заданная ссылка на автора или лицензию отображаются всегда при наличии, независимо от флага.
+A-minus and A-plus step through the configured Small/Medium/Large choices, with
+muted labels, a subtle divider, no outer border or fill, minimum 44px touch targets
+and visible keyboard focus. Disable at the corresponding size limit and while
+saving. The font-size feature flag hides controls but preserves the saved font.
+Font saving feedback and Retry appear below the title. Controls may wrap below
+Back on narrow screens. There is no dropdown or visible Text size label.
 
-Размер шрифта регулируется при включённой функции; Start quiz доступна при включённой викторине. Pull to refresh в Reader недоступен.
+About this story contains description. About and Sources & credits start collapsed.
+Historical sources expand to complete clickable titles and external links.
+The sources flag hides historical sources only, never supplied image attribution.
 
-### 4.6. Викторина — Q-03
+Stories feed image credits initially show at most two lines, with the overflowing end
+clipped. When the credit exceeds two lines, clicking its text or Read full credit
+expands the complete attribution; Show less collapses it. Disclosure uses native
+keyboard-accessible buttons with expanded-state semantics. If a URL is supplied,
+a separate Source link stays directly available while collapsed; expanded text
+retains its original external link. Credits without URLs can expand too. Short
+credits have no disclosure control. Recalculate for width/content changes and
+reset expansion for a new image or credit. Image errors and sources=false never
+remove attribution. Reader credits are always shown in full, without clamping
+or expand/collapse controls. Feed disclosure controls sit above the card-wide
+Reader link hit area so clicking the credit expands it instead of opening Reader.
 
-Для выбранного уровня предусмотрены три вопроса, четыре варианта на вопрос и один правильный ответ. Показывается один вопрос за раз, номер из трёх и прогресс.
+When Quiz is enabled, Reader first loads the result for this language/date/level.
+Show loading status or an error with Retry while unavailable; do not offer Start
+until the read succeeds with no completed result. Otherwise replace Start with a
+non-interactive Quiz completed / Your result: N / 3 panel. Pull to refresh is not
+available in Reader.
 
-- Ответ можно менять до нажатия Next; без выбора Next недоступна.
-- Правильность и правильные ответы показываются только на экране результата.
-- Back возвращает к предыдущему вопросу с сохранением ответов.
-- Выход из незавершённой викторины требует подтверждения; подтверждённый выход сбрасывает ответы.
-- The result screen has only Back to stories; no Try again or direct result-to-quiz restart.
-- The result screen has only Back to stories; no Try again or direct result-to-quiz restart.
+### 4.6. Quiz and persistent results - Q-03
 
-Unfinished attempts remain in session memory; completed scores persist per language/date/level. No extra points system is introduced.
+Each level has three questions with four options and one correct answer each.
+Show one question at a time, its number and progress. Answers may change before
+Next; Next is disabled without an answer. Reveal correctness only on Result.
+The Story exit label matches the shared 23px bold theme heading style. Next spans
+the bottom action row; there is no previous-question Back button. The Story header
+action confirms unfinished exit; confirmation clears answers, cancellation keeps them.
+
+Result shows the score out of three, each question, correctness marks and the full
+correct answer. Its heading uses the same shared screen-heading style. There is
+no Try again or direct result-to-quiz restart. Back to stories is the only normal
+result action and retains the originating archive date. During saving, show Saving
+your result and disable Back to stories. A failed save keeps the score and answers,
+shows the error and Retry saving, and keeps Back to stories disabled. After success,
+enable Back to stories without a Result saved message.
+
+One completed attempt is allowed per language code, story date and level. Finishing
+the third question computes the score and writes a separate schemaVersion 1 record
+with integer score 0..3, keyed as `history-quiz-<language>-<date>-<level>`. Only score
+is persisted; unfinished answers and result-detail presentation remain session data.
+CloudStorage is used inside Telegram, localStorage outside it, without fallback.
+Read the result on opening Reader; while loading or on read/validation failure,
+Start is unavailable. Retry re-reads without overwriting corrupt/unknown records.
+If a result exists, show Quiz completed and Your result: N / 3 instead of Start.
+This applies after app relaunch too. Changing the level, language or date uses a
+different key; changing content under the same key does not reset completion.
+An unfinished exit still confirms and resets the attempt without storing a result.
+On completion, show saving status. On failure retain score/answers and offer Retry
+saving; disable return navigation until persistence succeeds. Never claim a failed
+write succeeded. Existing scores are not overwritten on an ordinary repeated write.
+Preference Reset does not delete quiz scores. No result-retention eviction is added.
+Storage read, quota or write failures remain explicit; no silent clearing occurs.
+
+This is a client storage guarantee, not server-enforced identity or cross-session
+locking: clearing storage, another browser or concurrent sessions can bypass it.
+Closing before a failed save is retried can lose that unsaved result. Strict
+per-person enforcement and durable unsaved-attempt recovery remain outside scope.
 
 ### 4.7. Согласованный визуальный дизайн — набор SVG
 
@@ -131,11 +196,14 @@ Unfinished attempts remain in session memory; completed scores persist per langu
   its indicator and failed-refresh Retry remain visible above the cards. The
   button supports keyboard and desktop users without requiring a touch gesture.
 - Нижняя Stories / Settings закреплена, с текстовыми подписями и активным акцентом. Контент и Save доступны выше панели с безопасными отступами. В Reader — Back to stories без нижней навигации.
-- Reader: компактный заголовок, метаданные, полное изображение, доступный выбор Small/Medium/Large, отдельные поверхности для текста и морали; About this story и Sources & credits изначально свёрнуты и раскрываются. Атрибуция изображения остаётся видимой независимо от sources.
+- Reader follows section 4.5: matching language/level/date metadata, top-right A-minus/A-plus, full-width title, collapsible long image credits and the saved-score state.
 - Loading, empty и error используют общую палитру и понятные статусы/Retry. Управление клавиатурой, видимый фокус и области нажатия минимум 44px обязательны, в том числе для уровней, показанных в SVG меньше этого размера.
 - На широком web — центрированная колонка максимум 640px. В Telegram цвета и безопасные отступы клиента имеют приоритет; нативная верхняя панель не имитируется. В web сохраняются auto/light/dark без пользовательского переключателя.
 
-Обновление относится к итерации 06a. Архивные стрелки, Calendar и Back to today вводятся в 07 вместе с действующей навигацией, Quiz/Result/Start quiz — в 08, refresh — в 09, maintenance — в 10. Их макеты уже сохранены для реализации. Устаревшие пометки в исходном README макетов о нерешённых языках/feedback/maintenance не открывают заново Q-01–Q-14. Примеры языков, дат и контента не становятся данными приложения. Физическая проверка Telegram остаётся T-04.
+The original design was integrated in iterations 06a and 07-10. Later approved
+updates include Settings Cancel, the simplified feed/calendar, persistent quiz
+results and expandable credits. Current SVG references reflect those updates;
+illustrative content is not a production fixture or physical Telegram evidence.
 
 ## 5. Организация Content Repository
 
@@ -350,7 +418,7 @@ Reader и Quiz не прерываются. При возврате в сего�
 
 ### 10.2. Изменение схем
 
-В MVP поддерживается `schemaVersion: 1`. Конфигурация, manifest, истории и настройки имеют независимые версии. Неизвестная версия внешних данных отклоняется: при запуске показываются ошибка и Retry, при обновлении сохраняются предыдущие корректные данные. Для настроек неизвестной версии доступен явный Reset settings.
+В MVP поддерживается `schemaVersion: 1`. Configuration, manifest, stories, preferences and quiz-result records have independent versions. Неизвестная версия внешних данных отклоняется: при запуске показываются ошибка и Retry, при обновлении сохраняются предыдущие корректные данные. Для настроек неизвестной версии доступен явный Reset settings.
 
 Совместимое расширение, например необязательное поле, которое старый клиент может игнорировать, допускается без повышения версии. Изменение обязательных полей, их типов или смысла требует новой версии.
 
@@ -439,89 +507,3 @@ Reader и Quiz не прерываются. При возврате в сего�
 Отменённые подходы: истории внутри frontend через import.meta.glob, пересборка Vue при каждой истории, обнаружение каталогов через GitHub REST API, ручные списки дат и языков, refresh через window.location.reload(). Используются отдельный Content Repository, HTTP, генерируемый manifest и обновление состояния.
 
 Технические проверки и предложенная организация кода не расширяют согласованный объём продукта.
-
-### Settings cancellation (10 December 2026)
-
-When saved preferences include at least one currently active language, Settings
-shows Cancel below Save. Cancel discards unsaved language and level changes,
-clears any failed-save error, and returns to Stories without writing preferences.
-The current archive date is preserved using the existing date reconciliation rules.
-Leaving Settings through the Stories tab has the same discard behaviour. Cancel
-is unavailable while saving and hidden during first-time setup or when all saved
-languages are unavailable; these cases still require a valid selection and Save.
-The updated `docs/design/reference/screens/01-language-settings.svg` illustrates
-editing existing preferences, not initial preselection.
-
-### Reader metadata and text-size placement (10 December 2026)
-
-Reader shows language name, selected level and formatted date together in one
-metadata line, separated by middle dots (for example, Nederlands · A1 ·
-4 December 2026). All three use the same accent colour, font size and font weight.
-The full-width title follows, then the image. Back to stories stays in the top
-toolbar, with A-minus/A-plus controls aligned right beside it.
-The size controls use muted text and a subtle centre divider, without an outer
-border, filled background, dropdown or visible Text size label. A-minus decreases
-one step (Large to Medium to Small); A-plus increases one step (Small to Medium to
-Large). Use accessible labels Decrease text size and Increase text size, grouped
-as Text size. Disable the relevant button at each limit and both while saving.
-Each has a minimum 44px touch target and keyboard focus styling. Controls may wrap
-below Back on narrow screens and obey the font-size
-feature flag. Saving feedback, a failed-save message and Retry appear below the
-title. Configurable sizes and preference persistence are unchanged; a failed write
-retains the selected size for Retry. The updated 03-story-reader.svg illustrates
-this arrangement. Attribution stays beside the image.
-
-Reader's Back to stories label uses the same typography and colour as the Settings
-and Stories screen headings: 23px, weight 700, line height 1.3, normal theme heading
-colour (not the accent colour). It remains a back-navigation button.
-
-### Quiz header and actions (10 December 2026)
-
-The Story exit label matches Settings/Stories headings and Reader Back: 23px,
-weight 700, line height 1.3, normal theme heading colour. The bottom Back button
-is removed; Next spans the action row. The Story header action still requests
-confirmation before abandoning an unfinished quiz. Question progress, answer
-selection, result feedback and archive context are unchanged.
-
-### Quiz result actions (10 December 2026)
-
-Quiz result uses the shared screen heading style: 23px, weight 700, line height
-1.3 and normal theme heading colour. Keep score and correct-answer feedback.
-Remove Try again and its result-to-quiz restart action; Back to stories is the
-only result action and preserves the originating archive date. Reader allows a new attempt only for a language/date/level without a completed result.
-
-### Persistent single-attempt quizzes (10 December 2026)
-
-One completed attempt is allowed per language code, story date and level. Finishing
-the third question computes the score and writes a separate schemaVersion 1 record
-with integer score 0..3, keyed as history-quiz-<language>-<date>-<level>. Only score
-is persisted; unfinished answers and result-detail presentation remain session data.
-CloudStorage is used inside Telegram, localStorage outside it, without fallback.
-Read the result on opening Reader; while loading or on read/validation failure,
-Start is unavailable. Retry re-reads without overwriting corrupt/unknown records.
-If a result exists, show Quiz completed and Your result: N / 3 instead of Start.
-This applies after app relaunch too. Changing the level, language or date uses a
-different key; changing content under the same key does not reset completion.
-An unfinished exit still confirms and resets the attempt without storing a result.
-On completion, show saving status. On failure retain score/answers and offer Retry
-saving; disable return navigation until persistence succeeds. Never claim a failed
-write succeeded. Existing scores are not overwritten on an ordinary repeated write.
-Preference Reset does not delete quiz scores. No result-retention eviction is added.
-Storage read, quota or write failures remain explicit; no silent clearing occurs.
-
-This is a client storage guarantee, not server-enforced identity or cross-session
-locking: clearing storage, another browser or concurrent sessions can bypass it.
-Closing before a failed save is retried can lose that unsaved result. Strict
-per-person enforcement and durable unsaved-attempt recovery remain outside scope.
-
-### Reader image-credit disclosure (10 December 2026)
-
-Reader image credits initially show at most two lines, with the overflowing end
-clipped. When the credit exceeds two lines, clicking its text or Read full credit
-expands the complete attribution; Show less collapses it. Disclosure uses native
-keyboard-accessible buttons with expanded-state semantics. If a URL is supplied,
-a separate Source link stays directly available while collapsed; expanded text
-retains its original external link. Credits without URLs can expand too. Short
-credits have no disclosure control. Recalculate for width/content changes and
-reset expansion for a new image or credit. Image errors and sources=false never
-remove attribution. Feed-card credits retain their existing presentation.

@@ -15,19 +15,18 @@ Mobile first, English UI, Telegram-inspired neutral surfaces. Reference viewport
 | Success | #16834d | #79d6a2 |
 | Error | #b54848 | #ff9b9b |
 
-The table describes web fallback colours, as agreed in section 4.7 of
-[REQUIREMENTS.md](../../../REQUIREMENTS.md) and mapped in
-[base.css](../../../src/assets/base.css). Original SVGs retain #2481cc for the light
-accent and #102233 for dark accent text. The application uses #176cad for white-text
-contrast and #17212b for dark accent text. These explicit mappings supersede those
-SVG tokens. The language-settings SVG was updated on 10 December 2026 to use the
-application tokens and show the implemented Save/Cancel editing state. The Stories
-feed SVG also uses these tokens, with a date-picker trigger, no repeated card
-dates and a secondary refresh action below the feed.
-The Reader SVG uses application tokens too: language/level above the title, a
-muted date underneath, and language/level/date separated by middle dots in matching accent typography, with
-A-minus/A-plus buttons at the top-right beside Back, followed by the full-width title,
-with muted labels and a subtle centre divider, without an outer border or fill.
+The table matches [base.css](../../../src/assets/base.css). All current SVGs use
+these application tokens, including #176cad for light accent and #17212b for dark
+accent text. Earlier SVG tokens #2481cc/#102233 are obsolete.
+
+Reader uses matching accent typography for language/level/date, then a full-width
+title. Its A-minus/A-plus controls sit at the top-right beside Back, with muted
+labels and a divider, no outer border or fill. Long feed-card credits clamp to two lines and
+expand on request without hiding the external Source link. Reader attribution
+always displays in full, without clamping or disclosure. Quiz has no bottom
+Back; Result has no Try again or saved-success label. Completed Reader replaces
+Start quiz with a saved-score panel. See the [design guide](../README.md) for the
+full behaviour and current screen/state index.
 
 Telegram theme parameters take precedence when available. Outside Telegram,
 appearance.theme supports auto/light/dark; auto follows the system theme. There
