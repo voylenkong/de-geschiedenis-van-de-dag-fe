@@ -1,7 +1,8 @@
 # History of the Day — design references
 
 This is the consolidated guide to the frontend design references. Five main screens
-and five state references are editable SVG at a reference viewport of 390 × 844 CSS px.
+plus a completed-quiz Reader variant and five state references are editable SVG
+at a reference viewport of 390 × 844 CSS px.
 Open them directly in a browser; CSS media queries preview dark mode. They are the
 agreed visual references under section 4.7 of [REQUIREMENTS.md](../../REQUIREMENTS.md),
 not production UI or fixed application dimensions. Historical text, dates, credits,
@@ -39,6 +40,8 @@ not count. The linked flow screens supplement the current screen references.
 - [Story Reader](reference/screens/03-story-reader.svg) — scrollable; About and Sources initially collapsed.
 - [Quiz](reference/screens/04-quiz.svg) — selected answer example, without correctness feedback.
 - [Quiz result](reference/screens/05-quiz-result.svg) — score and correct answers.
+- [Reader with completed quiz](reference/screens/06-story-reader-quiz-completed.svg) —
+  saved score replaces Start quiz; no repeat-attempt action.
 - [States](reference/states/) — loading, empty, error, refreshing and maintenance.
 
 Reader puts language, level and date together in one metadata line, separated by
@@ -98,3 +101,7 @@ its Story exit label. Next is the sole bottom action and spans the width.
 Quiz result uses the shared screen heading style (23px, weight 700, theme heading
 colour) and only Back to stories below the score and answers. Try again and its
 restart action have been removed. Reopening a completed language/date/level shows the saved score instead of Start.
+
+Reader image credits collapse to two lines when long. Click the text or Read full
+credit to expand; Show less collapses it. Keep a separate Source link accessible
+while collapsed. Short credits need no disclosure; feed-card attribution is unchanged.

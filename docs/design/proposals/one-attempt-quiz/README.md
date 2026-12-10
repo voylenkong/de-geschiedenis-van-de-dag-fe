@@ -7,7 +7,7 @@ checks do not replace physical Telegram acceptance.
 
 1. [Reader, first attempt](01-reader-first-attempt.svg): Start quiz remains available.
 2. [Quiz, first attempt](02-quiz-first-attempt.svg): current one-question-at-a-time flow.
-3. [Saved result](03-result-saved.svg): score, correct answers, Result saved and Back to stories.
+3. [Saved result](03-result-saved.svg): score, correct answers and Back to stories; no save-success message.
 4. [Reader, completed](04-reader-completed.svg): a non-interactive “Quiz completed /
    Your result: 2 / 3” panel replaces Start quiz, including after reopening the app.
 5. [Save error](05-result-save-error.svg): answers remain visible; Retry saving

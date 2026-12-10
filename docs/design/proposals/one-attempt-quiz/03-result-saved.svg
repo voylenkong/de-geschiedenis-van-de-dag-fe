@@ -8,7 +8,6 @@
 <text x="370" y="40" font-size="15" font-weight="600" text-anchor="end" class="accent">
 </text>
 <text x="195" y="155" font-size="54" font-weight="700" text-anchor="middle" class="accent">2 / 3</text>
-<text x="195" y="215" font-size="13" text-anchor="middle" class="muted">Result saved</text>
 <text x="195" y="190" font-size="17" font-weight="400" text-anchor="middle" class="muted">Correct answers</text>
 <rect x="20" y="235" width="350" height="94" rx="12" class="surface"/>
 <text x="36" y="265" font-size="22" font-weight="700" text-anchor="start" class="good">✓</text>

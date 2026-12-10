@@ -51,7 +51,6 @@ onMounted(() => heading.value?.focus())
         <p>Could not save your result. Your answers are still here.</p>
         <button type="button" @click="emit('retrySave')">Retry saving</button>
       </div>
-      <p v-else-if="saved" role="status">Result saved</p>
       <button
         type="button"
         :disabled="saving || saveFailed || saved === false"

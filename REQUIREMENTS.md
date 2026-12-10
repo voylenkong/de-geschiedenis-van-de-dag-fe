@@ -513,3 +513,15 @@ This is a client storage guarantee, not server-enforced identity or cross-sessio
 locking: clearing storage, another browser or concurrent sessions can bypass it.
 Closing before a failed save is retried can lose that unsaved result. Strict
 per-person enforcement and durable unsaved-attempt recovery remain outside scope.
+
+### Reader image-credit disclosure (10 December 2026)
+
+Reader image credits initially show at most two lines, with the overflowing end
+clipped. When the credit exceeds two lines, clicking its text or Read full credit
+expands the complete attribution; Show less collapses it. Disclosure uses native
+keyboard-accessible buttons with expanded-state semantics. If a URL is supplied,
+a separate Source link stays directly available while collapsed; expanded text
+retains its original external link. Credits without URLs can expand too. Short
+credits have no disclosure control. Recalculate for width/content changes and
+reset expansion for a new image or credit. Image errors and sources=false never
+remove attribution. Feed-card credits retain their existing presentation.
