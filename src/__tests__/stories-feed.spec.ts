@@ -52,12 +52,14 @@ function render(content = storyClient(), catalog = manifest()) {
   }
 }
 describe('story cards and feed UI', () => {
-  it('shows compact language, level and date metadata without quiz actions', async () => {
+  it('shows language, level and quiz count without repeating the shared date', async () => {
     const { wrapper } = render()
     await flushPromises()
     expect(wrapper.get('article .metadata').text()).toBe('English · A0')
-    expect(wrapper.get('article time').text()).toBe('7 December 2026')
+    expect(wrapper.find('article time').exists()).toBe(false)
+    expect(wrapper.get('article .card-footer').text()).toBe('3 questions')
     await wrapper.setProps({ quizEnabled: false })
+    expect(wrapper.get('article .card-footer').text()).toBe('')
     expect(wrapper.find('.reading-time').exists()).toBe(false)
     expect(wrapper.find('[aria-label^="Read "]').exists()).toBe(true)
     wrapper.unmount()
@@ -111,7 +113,7 @@ describe('story cards and feed UI', () => {
     expect(english?.text()).toContain('English')
     expect(english?.get('h3').text()).toBe('en story A0')
     expect(dutch?.get('h3').text()).toBe('nl story B2')
-    expect(english?.get('time').attributes('datetime')).toBe('2026-12-07')
+    expect(english?.find('time').exists()).toBe(false)
     expect(english?.get('img').attributes('src')).toBe(
       'https://example.com/content/stories/en/2026-12-07/image.webp',
     )

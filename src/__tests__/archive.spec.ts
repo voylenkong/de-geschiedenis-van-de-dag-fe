@@ -153,7 +153,14 @@ describe('archive date controls', () => {
       },
       attachTo: document.body,
     })
-    await wrapper.get('.calendar-toggle').trigger('click')
+    const dateButton = wrapper.get('.date-controls .calendar-toggle')
+    expect(dateButton.attributes('aria-label')).toBe('Choose date, 7 December 2026')
+    expect(dateButton.get('time').attributes('datetime')).toBe('2026-12-07')
+    expect(dateButton.text()).toBe('7 December 2026')
+    expect(wrapper.findAll('.calendar-toggle')).toHaveLength(1)
+    expect(dateButton.attributes('aria-expanded')).toBe('false')
+    await dateButton.trigger('click')
+    expect(dateButton.attributes('aria-expanded')).toBe('true')
     expect(wrapper.get('[aria-label="5 December 2026"]').attributes('disabled')).toBeDefined()
     expect(wrapper.get('[aria-label="8 December 2026"]').attributes('disabled')).toBeDefined()
     expect(document.activeElement?.getAttribute('aria-label')).toBe('7 December 2026')

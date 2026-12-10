@@ -369,6 +369,12 @@ describe('refresh UI integration', () => {
     const wrapper = mount(App, { attachTo: document.body })
     await flushPromises()
     const oldText = wrapper.get('.story-card').text()
+    const refresh = wrapper.get('.refresh-button')
+    expect(refresh.text()).toBe('Refresh stories')
+    expect(
+      wrapper.get('.stories-feed').element.compareDocumentPosition(refresh.element) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
     t.context.name = 'new'
     t.context.fault = 'story'
     await wrapper.get('.refresh-button').trigger('click')
@@ -383,6 +389,7 @@ describe('refresh UI integration', () => {
     await wrapper.get('.refresh-error button').trigger('click')
     await flushPromises()
     expect(wrapper.get('.refresh-indicator').text()).toContain('Refreshing')
+    expect(wrapper.get('.refresh-button').attributes('disabled')).toBeDefined()
     expect(wrapper.get('.story-card').text()).toBe(oldText)
     expect(wrapper.get('.bottom-nav button').attributes('disabled')).toBeDefined()
     gate.resolve(jsonResponse(selectedStory('nl')))

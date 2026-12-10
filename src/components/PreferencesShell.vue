@@ -9,6 +9,7 @@ import ArchiveNavigation from '@/components/ArchiveNavigation.vue'
 import QuizView from '@/components/QuizView.vue'
 import QuizResult from '@/components/QuizResult.vue'
 import QuizExitDialog from '@/components/QuizExitDialog.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import { displayDate } from '@/utils/displayDate'
 import { usePullToRefresh } from '@/composables/usePullToRefresh'
 
@@ -266,16 +267,6 @@ async function returnToStories() {
           </div>
         </div>
         <div v-if="config.features.pullToRefresh || refreshing" class="refresh-controls">
-          <button
-            type="button"
-            v-if="config.features.pullToRefresh"
-            class="refresh-button"
-            aria-label="Refresh stories"
-            :disabled="busy || refreshing"
-            @click="emit('refresh')"
-          >
-            Refresh
-          </button>
           <p
             v-if="refreshing || pullDistance > 0"
             role="status"
@@ -304,6 +295,16 @@ async function returnToStories() {
             @open="openStory"
           />
         </div>
+        <button
+          v-if="config.features.pullToRefresh"
+          type="button"
+          class="refresh-button"
+          :disabled="busy || refreshing"
+          @click="emit('refresh')"
+        >
+          <AppIcon name="refresh" />
+          Refresh stories
+        </button>
       </section>
       <nav v-if="!reading" aria-label="Main" class="bottom-nav">
         <button
@@ -549,10 +550,14 @@ fieldset {
   margin-bottom: 12px;
 }
 .refresh-button {
-  display: block;
-  margin-left: auto;
-  min-height: 44px;
-  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  min-height: 48px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 8px;
   background: var(--color-background);

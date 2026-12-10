@@ -1,5 +1,5 @@
 <script setup lang="ts">
-type Icon = 'book' | 'settings' | 'clock' | 'arrow-right' | 'chevron-left'
+type Icon = 'book' | 'settings' | 'clock' | 'arrow-right' | 'chevron-left' | 'calendar' | 'refresh'
 defineProps<{ name: Icon }>()
 const paths: Record<Icon, string> = {
   book: 'M12 5.5C9 3.5 5 3.5 2 4.5v15c3-1 7-1 10 1 3-2 7-2 10-1v-15c-3-1-7-1-10 1Zm0 0v15',
@@ -8,6 +8,9 @@ const paths: Record<Icon, string> = {
   clock: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
   'arrow-right': 'M5 12h14m-5-5 5 5-5 5',
   'chevron-left': 'm15 5-7 7 7 7',
+  calendar:
+    'M6 4h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v5m8-5v5M4 10h16',
+  refresh: 'M20 5v6h-6m6 0a8 8 0 1 0-1 7',
 }
 </script>
 <template>

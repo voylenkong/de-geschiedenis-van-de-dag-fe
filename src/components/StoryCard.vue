@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { DeepReadonly } from 'vue'
 import StoryImage from '@/components/StoryImage.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import type { ReadyFeedItem } from '@/composables/useStories'
-import { displayDate } from '@/utils/displayDate'
 
 defineProps<{ item: DeepReadonly<ReadyFeedItem>; quizEnabled: boolean }>()
 const emit = defineEmits<{ open: [item: DeepReadonly<ReadyFeedItem>] }>()
@@ -26,7 +26,10 @@ const emit = defineEmits<{ open: [item: DeepReadonly<ReadyFeedItem>] }>()
           {{ item.story.levels[item.level].title }}
         </button>
       </h3>
-      <time :datetime="item.date">{{ displayDate(item.date) }}</time>
+      <div class="card-footer">
+        <span v-if="quizEnabled">3 questions</span>
+        <AppIcon name="arrow-right" />
+      </div>
     </div>
   </article>
 </template>
@@ -150,8 +153,8 @@ h3 {
   letter-spacing: 0;
   margin-bottom: 8px;
 }
-time {
-  color: var(--color-muted);
-  font-size: 12px;
+.card-footer > svg {
+  margin-left: auto;
+  color: var(--color-accent);
 }
 </style>

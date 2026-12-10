@@ -17,9 +17,13 @@ are mandatory contract values. Display actual story images and complete clickabl
 source titles and credits. Respect Telegram theme and safe areas.
 
 Settings and Stories are the main sections; Reader and Quiz use back navigation.
-Archive is inside Stories: arrows, Calendar and Back to today. Refresh operates
-only at the top of Stories, atomically loading configuration, manifest and required
-stories; failure preserves the previous dataset. It is unavailable in Reader/Quiz.
+Archive is inside Stories: arrows flank a date button that opens the calendar,
+with Back to today for archive dates. Cards do not repeat the shared date; they
+show the quiz count when enabled and a forward arrow. A secondary Refresh stories
+button follows the feed in normal scroll flow above the fixed navigation. Pull to
+refresh operates only at the top of Stories. Both controls atomically load
+configuration, manifest and required stories; failure preserves the previous
+dataset and shows Retry above the cards. Refresh is unavailable in Reader/Quiz.
 
 ## References
 - [Language settings](reference/screens/01-language-settings.svg) — first launch and preferences.

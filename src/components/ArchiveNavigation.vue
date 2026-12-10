@@ -79,7 +79,19 @@ function select(date: string) {
       >
         <AppIcon name="chevron-left" />
       </button>
-      <time :datetime="date" aria-live="polite">{{ displayDate(date) }}</time>
+      <button
+        ref="trigger"
+        type="button"
+        class="calendar-toggle"
+        :aria-label="'Choose date, ' + displayDate(date)"
+        aria-controls="story-calendar"
+        :aria-expanded="expanded"
+        :disabled="!dates.length"
+        @click="toggle"
+      >
+        <time :datetime="date" aria-live="polite">{{ displayDate(date) }}</time>
+        <AppIcon name="calendar" />
+      </button>
       <button
         type="button"
         aria-label="Next date"
@@ -89,17 +101,6 @@ function select(date: string) {
         <AppIcon name="chevron-left" class="next-icon" />
       </button>
     </div>
-    <button
-      ref="trigger"
-      type="button"
-      class="calendar-toggle"
-      aria-controls="story-calendar"
-      :aria-expanded="expanded"
-      :disabled="!dates.length"
-      @click="toggle"
-    >
-      Calendar
-    </button>
     <div
       v-if="expanded"
       id="story-calendar"
@@ -202,7 +203,20 @@ button:disabled {
 .next-icon {
   transform: rotate(180deg);
 }
-.calendar-toggle,
+.calendar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.calendar-toggle time {
+  font-size: clamp(13px, 4vw, 17px);
+}
+.calendar-toggle svg {
+  width: 18px;
+  height: 18px;
+}
 .back-today,
 .calendar-close {
   width: 100%;

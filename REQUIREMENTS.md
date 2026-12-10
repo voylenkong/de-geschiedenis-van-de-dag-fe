@@ -73,9 +73,14 @@ Skill отвечает за события, тексты, викторины, и
 
 ### 4.4. Лента и архив — Q-02, Q-06
 
-- Карточка содержит изображение, язык, выбранный уровень, заголовок выбранного уровня и дату.
+- Each card contains its image, language, selected level and level-specific title,
+  followed by “3 questions” when Quiz is enabled and a decorative forward arrow.
+  The shared date appears once above the feed, not on each card. Reader retains its date.
 - Показываются только выбранные активные языки; языки в Settings и карточки сортируются по названию языка по алфавиту.
-- Архив находится в Stories: стрелки дат, date picker и Back to today, без ограничения глубины.
+- Archive is inside Stories: previous/next arrows flank the shared date button.
+  The date text and small calendar icon open the date picker; there is no separate
+  Calendar button. The trigger exposes its current date and expanded state to
+  assistive technology. Back to today and unrestricted archive depth are preserved.
 - Стрелки идут назад и вперёд по датам, где есть хотя бы одна история для выбранных активных языков, пропуская пустые дни.
 - Date picker позволяет выбрать только такие даты не позже сегодняшней.
 - Back to today всегда возвращает на сегодня, даже если историй нет. Вчерашние истории автоматически не подставляются.
@@ -111,7 +116,18 @@ Reader показывает язык, уровень, заголовок выб�
 
 - Мобильная композиция: серый фон, светлые поверхности, заголовки 23–25px, отступы 20px, скругления 12px. Web-палитра следует дизайн-системе; синий primary затемнён до #176cad для контраста белого текста. Тёмная палитра: фон #17212b, поверхности #232e3c. Размеры Reader по-прежнему задаются конфигурацией.
 - Settings: Choose your languages, отдельная поверхность на язык, checkbox и пять кнопок выбора A0/A1/A2/B1/B2, выбранный уровень различим цветом и состоянием radio. Языки динамические, по алфавиту; первоначально ни один не выбран, A1 при включении. Минимум один язык обязателен. Save занимает ширину колонки и располагается внизу доступной области; длинная форма прокручивается.
-- Stories: компактный заголовок, дата по центру в отдельной поверхности, белые карточки с внутренними отступами и широким изображением около 330:142, строкой «название языка · уровень», заголовком 19px и видимой датой. Прежние ISO-код, ориентир чтения, число вопросов и стрелка карточки убраны согласно новому макету. Карточка открывает Reader; атрибуция при наличии всегда видима и её ссылка доступна отдельно.
+- Stories follows the revised `02-stories-feed.svg`: compact heading; centred date
+  button between archive arrows; padded surface cards with wide images around
+  330:142, “language name · level”, a 19px title, optional quiz count and forward
+  arrow. Cards omit repeated dates, ISO codes and reading-time estimates. Cards
+  open Reader; supplied image attribution and its separate link remain visible.
+  A secondary “Refresh stories” button with an icon follows the last card (or the
+  loading, empty or error state), in normal scroll flow above the fixed navigation.
+  It is disabled while refreshing or otherwise busy and hidden when the refresh
+  feature is disabled. It invokes the existing atomic refresh, including return
+  to today from an archive date. Pull to refresh remains available only at the top;
+  its indicator and failed-refresh Retry remain visible above the cards. The
+  button supports keyboard and desktop users without requiring a touch gesture.
 - Нижняя Stories / Settings закреплена, с текстовыми подписями и активным акцентом. Контент и Save доступны выше панели с безопасными отступами. В Reader — Back to stories без нижней навигации.
 - Reader: компактный заголовок, метаданные, полное изображение, доступный выбор Small/Medium/Large, отдельные поверхности для текста и морали; About this story и Sources & credits изначально свёрнуты и раскрываются. Атрибуция изображения остаётся видимой независимо от sources.
 - Loading, empty и error используют общую палитру и понятные статусы/Retry. Управление клавиатурой, видимый фокус и области нажатия минимум 44px обязательны, в том числе для уровней, показанных в SVG меньше этого размера.

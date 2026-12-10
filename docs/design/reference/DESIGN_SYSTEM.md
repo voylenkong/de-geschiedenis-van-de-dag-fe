@@ -21,7 +21,9 @@ The table describes web fallback colours, as agreed in section 4.7 of
 accent and #102233 for dark accent text. The application uses #176cad for white-text
 contrast and #17212b for dark accent text. These explicit mappings supersede those
 SVG tokens. The language-settings SVG was updated on 10 December 2026 to use the
-application tokens and show the implemented Save/Cancel editing state.
+application tokens and show the implemented Save/Cancel editing state. The Stories
+feed SVG also uses these tokens, with a date-picker trigger, no repeated card
+dates and a secondary refresh action below the feed.
 
 Telegram theme parameters take precedence when available. Outside Telegram,
 appearance.theme supports auto/light/dark; auto follows the system theme. There
