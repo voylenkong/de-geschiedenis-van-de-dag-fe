@@ -21,43 +21,67 @@ const emit = defineEmits<{
 }>()
 const level = computed(() => props.item.story.levels[props.item.level])
 const heading = ref<HTMLHeadingElement | null>(null)
-const fontLabels: Record<FontSize, string> = { small: 'Small', medium: 'Medium', large: 'Large' }
+const fontIndex = computed(() => FONT_SIZES.indexOf(props.fontSize))
 onMounted(() => heading.value?.focus())
-function chooseFontSize(event: Event) {
-  const target = event.target
-  if (!(target instanceof HTMLSelectElement)) return
-  const size = FONT_SIZES.find((size) => size === target.value)
+function stepFontSize(direction: -1 | 1) {
+  if (props.busy || !props.config.features.fontSizeControl) return
+  const size = FONT_SIZES[fontIndex.value + direction]
   if (size) emit('fontSize', size)
 }
 </script>
 
 <template>
   <article class="reader" aria-labelledby="reader-heading" :aria-busy="busy">
-    <button type="button" class="back" :disabled="busy" @click="emit('back')">
-      <AppIcon name="chevron-left" />Back to stories
-    </button>
-    <p class="metadata">
-      <span>{{ item.name }}</span><span>{{ item.level }}</span
-      ><time :datetime="item.date">{{ displayDate(item.date) }}</time>
-    </p>
+    <div class="reader-toolbar">
+      <button type="button" class="back" :disabled="busy" @click="emit('back')">
+        <AppIcon name="chevron-left" />Back to stories
+      </button>
+      <div
+        v-if="config.features.fontSizeControl"
+        class="font-control"
+        role="group"
+        aria-label="Text size"
+      >
+        <button
+          type="button"
+          aria-label="Decrease text size"
+          :disabled="busy || fontIndex === 0"
+          @click="stepFontSize(-1)"
+        >
+          A&#8722;
+        </button>
+        <button
+          type="button"
+          aria-label="Increase text size"
+          :disabled="busy || fontIndex === FONT_SIZES.length - 1"
+          @click="stepFontSize(1)"
+        >
+          A+
+        </button>
+      </div>
+    </div>
+    <div class="reader-metadata-row">
+      <p class="metadata">
+        <span>{{ item.name }} &#183; {{ item.level }}</span
+        ><span class="metadata-date">
+          &#183; <time :datetime="item.date">{{ displayDate(item.date) }}</time></span
+        >
+      </p>
+    </div>
     <h2 id="reader-heading" ref="heading" tabindex="-1" :lang="item.language">{{ level.title }}</h2>
+    <div v-if="config.features.fontSizeControl" class="font-feedback">
+      <p v-if="busy" role="status">Saving text size&#8230;</p>
+      <template v-if="fontSaveFailed">
+        <p role="alert">Your text size could not be saved. Please try again.</p>
+        <button type="button" :disabled="busy" @click="emit('retryFontSize')">Retry</button>
+      </template>
+    </div>
     <StoryImage
       :url="item.imageUrl"
       :title="item.story.title"
       :credit="item.story.imageCredit"
       full
     />
-    <div v-if="config.features.fontSizeControl" class="font-control">
-      <label for="reader-font-size">Text size</label>
-      <select id="reader-font-size" :value="fontSize" :disabled="busy" @change="chooseFontSize">
-        <option v-for="size in FONT_SIZES" :key="size" :value="size">{{ fontLabels[size] }}</option>
-      </select>
-      <p v-if="busy" role="status">Saving text size…</p>
-      <template v-if="fontSaveFailed">
-        <p role="alert">Your text size could not be saved. Please try again.</p>
-        <button type="button" :disabled="busy" @click="emit('retryFontSize')">Retry</button>
-      </template>
-    </div>
     <div class="reader-copy" :style="{ fontSize: config.appearance.fontSizes[fontSize] + 'px' }">
       <div class="story-text" :lang="item.language">{{ level.text }}</div>
       <section aria-labelledby="moral-heading">
@@ -269,5 +293,95 @@ summary {
   background: var(--color-accent);
   color: var(--color-on-accent);
   font-weight: 600;
+}
+</style>
+
+<style scoped>
+.reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: calc(-1 * var(--page-gutter)) calc(-1 * var(--page-gutter)) 20px;
+  padding: 8px var(--page-gutter);
+  background: var(--color-background);
+}
+.reader-toolbar .back {
+  flex: 1 1 auto;
+  width: auto;
+  margin: 0;
+  padding: 4px 0;
+  min-height: 44px;
+  font-size: 17px;
+}
+.reader-toolbar .font-control {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-width: 88px;
+  margin-left: auto;
+  flex: none;
+}
+.font-control button {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-muted);
+  background: transparent;
+}
+.font-control button + button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--color-border);
+}
+.reader-metadata-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+.reader-metadata-row .metadata {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+}
+.font-control button:disabled {
+  color: var(--color-muted);
+  opacity: 0.5;
+}
+.font-control button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.font-feedback:empty {
+  display: none;
+}
+.font-feedback {
+  margin-bottom: 16px;
+}
+h2 {
+  margin-bottom: 8px;
+}
+.metadata-date {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
 }
 </style>

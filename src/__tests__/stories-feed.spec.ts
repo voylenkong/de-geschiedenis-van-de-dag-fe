@@ -83,7 +83,7 @@ describe('story cards and feed UI', () => {
     storage.setItem.mockImplementationOnce(() => {
       throw new Error('Full')
     })
-    await wrapper.get('#reader-font-size').setValue('large')
+    await wrapper.get('[aria-label="Increase text size"]').trigger('click')
     await flushPromises()
     expect(wrapper.get('.reader-copy').attributes('style')).toContain('20px')
     expect(wrapper.get('[role="alert"]').text()).toContain('could not be saved')
@@ -101,7 +101,7 @@ describe('story cards and feed UI', () => {
     expect(content.loadStory).toHaveBeenCalledTimes(2)
     expect(document.activeElement).toBe(wrapper.get('article h3 button').element)
     await wrapper.get('article h3 button').trigger('click')
-    expect(wrapper.get<HTMLSelectElement>('#reader-font-size').element.value).toBe('large')
+    expect(wrapper.get('[aria-label="Increase text size"]').attributes('disabled')).toBeDefined()
     wrapper.unmount()
   })
   it('renders image, language, distinct selected titles/levels/date and mandatory credit', async () => {

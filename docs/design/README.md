@@ -18,7 +18,9 @@ source titles and credits. Respect Telegram theme and safe areas.
 
 Settings and Stories are the main sections; Reader and Quiz use back navigation.
 Archive is inside Stories: arrows flank a date button that opens the calendar,
-with Back to today for archive dates. Cards do not repeat the shared date; they
+with Back to today for archive dates. Inside the calendar, a single month/year
+picker replaces extra month arrows. The outer arrows still navigate available
+story dates. Cards do not repeat the shared date; they
 show the quiz count when enabled and a forward arrow. A secondary Refresh stories
 button follows the feed in normal scroll flow above the fixed navigation. Pull to
 refresh operates only at the top of Stories. Both controls atomically load
@@ -32,6 +34,16 @@ dataset and shows Retry above the cards. Refresh is unavailable in Reader/Quiz.
 - [Quiz](reference/screens/04-quiz.svg) — selected answer example, without correctness feedback.
 - [Quiz result](reference/screens/05-quiz-result.svg) — score and correct answers.
 - [States](reference/states/) — loading, empty, error, refreshing and maintenance.
+
+Reader puts language, level and date together in one metadata line, separated by
+middle dots, using the same accent colour, font size and weight throughout. The
+full-width title and image follow. Back and right-aligned A-minus/A-plus buttons
+share the top toolbar. Size buttons use muted
+labels and a subtle centre divider, without an outer border or filled background.
+The controls may wrap below Back on narrow screens. They step through
+Small/Medium/Large with configured sizes, accessible labels, 44px touch targets,
+size limits and busy-state locking. Saving feedback and Retry appear below the
+title. The buttons obey the font-size feature flag; image attribution stays visible.
 
 ## Agreed behaviour
 

@@ -40,12 +40,49 @@ function props() {
   }
 }
 describe('Reader content and controls', () => {
+  it('steps through configured sizes and disables controls at the limits and while saving', async () => {
+    const wrapper = mount(StoryReader, { props: { ...props(), fontSize: 'small' } })
+    const decrease = () => wrapper.get('[aria-label="Decrease text size"]')
+    const increase = () => wrapper.get('[aria-label="Increase text size"]')
+    expect(decrease().attributes('disabled')).toBeDefined()
+    await increase().trigger('click')
+    expect(wrapper.emitted('fontSize')).toEqual([['medium']])
+    await wrapper.setProps({ fontSize: 'medium' })
+    await increase().trigger('click')
+    expect(wrapper.emitted('fontSize')?.slice(-1)[0]).toEqual(['large'])
+    await wrapper.setProps({ fontSize: 'large' })
+    expect(increase().attributes('disabled')).toBeDefined()
+    await decrease().trigger('click')
+    expect(wrapper.emitted('fontSize')?.slice(-1)[0]).toEqual(['medium'])
+    await wrapper.setProps({ fontSize: 'medium' })
+    await decrease().trigger('click')
+    expect(wrapper.emitted('fontSize')?.slice(-1)[0]).toEqual(['small'])
+    await wrapper.setProps({ busy: true })
+    await increase().trigger('click')
+    await decrease().trigger('click')
+    expect(wrapper.emitted('fontSize')).toHaveLength(4)
+    await wrapper.setProps({
+      config: { ...config(), features: { ...config().features, fontSizeControl: false } },
+    })
+    expect(wrapper.find('.font-control').exists()).toBe(false)
+    wrapper.unmount()
+  })
   it('shows selected level content, description, full source links and attribution', () => {
     const wrapper = mount(StoryReader, { props: props() })
     expect(wrapper.text()).toContain('English')
     expect(wrapper.text()).toContain('B2')
     expect(wrapper.get('h2').text()).toBe('en story B2')
     expect(wrapper.get('time').attributes('datetime')).toBe('2026-12-07')
+    expect(wrapper.get('.metadata').text()).toBe('English · B2 · 7 December 2026')
+    expect(wrapper.get('.metadata time').attributes('datetime')).toBe('2026-12-07')
+    expect(wrapper.get('.reader-metadata-row').element.nextElementSibling).toBe(
+      wrapper.get('h2').element,
+    )
+    expect(wrapper.find('.story-date').exists()).toBe(false)
+    expect(wrapper.find('.reader-toolbar .font-control').exists()).toBe(true)
+    expect(wrapper.get('.font-control').attributes('aria-label')).toBe('Text size')
+    expect(wrapper.find('.reader-toolbar .back').exists()).toBe(true)
+    expect(wrapper.find('.reader-copy select').exists()).toBe(false)
     expect(wrapper.get('img').attributes('src')).toBe('https://example.com/image.webp')
     expect(wrapper.get('.story-text').text()).toBe('B2 story text.\n\nSecond paragraph.')
     expect(wrapper.get('.story-text').attributes('lang')).toBe('en')
@@ -105,7 +142,7 @@ describe('Reader content and controls', () => {
   })
   it('font selection, retry and Back emit actions without HTTP/storage calls in the component', async () => {
     const wrapper = mount(StoryReader, { props: props() })
-    await wrapper.get('select').setValue('large')
+    await wrapper.get('[aria-label="Increase text size"]').trigger('click')
     expect(wrapper.emitted('fontSize')).toEqual([['large']])
     await wrapper.setProps({ fontSize: 'large', fontSaveFailed: true })
     expect(wrapper.get('[role="alert"]').text()).toContain('could not be saved')
@@ -121,7 +158,8 @@ describe('Reader content and controls', () => {
   })
   it('blocks duplicate font changes/navigation while saving', () => {
     const wrapper = mount(StoryReader, { props: { ...props(), busy: true } })
-    expect(wrapper.get('select').attributes('disabled')).toBeDefined()
+    expect(wrapper.get('[aria-label="Increase text size"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.get('[aria-label="Decrease text size"]').attributes('disabled')).toBeDefined()
     expect(wrapper.get('.back').attributes('disabled')).toBeDefined()
     expect(wrapper.get('[role="status"]').text()).toContain('Saving text size')
     wrapper.unmount()

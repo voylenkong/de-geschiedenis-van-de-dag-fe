@@ -81,6 +81,8 @@ Skill отвечает за события, тексты, викторины, и
   The date text and small calendar icon open the date picker; there is no separate
   Calendar button. The trigger exposes its current date and expanded state to
   assistive technology. Back to today and unrestricted archive depth are preserved.
+  Inside the calendar, a single month/year picker supports direct month changes;
+  there are no additional previous/next month buttons. The outer date arrows remain.
 - Стрелки идут назад и вперёд по датам, где есть хотя бы одна история для выбранных активных языков, пропуская пустые дни.
 - Date picker позволяет выбрать только такие даты не позже сегодняшней.
 - Back to today всегда возвращает на сегодня, даже если историй нет. Вчерашние истории автоматически не подставляются.
@@ -449,3 +451,22 @@ is unavailable while saving and hidden during first-time setup or when all saved
 languages are unavailable; these cases still require a valid selection and Save.
 The updated `docs/design/reference/screens/01-language-settings.svg` illustrates
 editing existing preferences, not initial preselection.
+
+### Reader metadata and text-size placement (10 December 2026)
+
+Reader shows language name, selected level and formatted date together in one
+metadata line, separated by middle dots (for example, Nederlands · A1 ·
+4 December 2026). All three use the same accent colour, font size and font weight.
+The full-width title follows, then the image. Back to stories stays in the top
+toolbar, with A-minus/A-plus controls aligned right beside it.
+The size controls use muted text and a subtle centre divider, without an outer
+border, filled background, dropdown or visible Text size label. A-minus decreases
+one step (Large to Medium to Small); A-plus increases one step (Small to Medium to
+Large). Use accessible labels Decrease text size and Increase text size, grouped
+as Text size. Disable the relevant button at each limit and both while saving.
+Each has a minimum 44px touch target and keyboard focus styling. Controls may wrap
+below Back on narrow screens and obey the font-size
+feature flag. Saving feedback, a failed-save message and Retry appear below the
+title. Configurable sizes and preference persistence are unchanged; a failed write
+retains the selected size for Retry. The updated 03-story-reader.svg illustrates
+this arrangement. Attribution stays beside the image.

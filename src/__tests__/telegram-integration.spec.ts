@@ -138,7 +138,7 @@ describe('Telegram application integration (controlled SDK)', () => {
     const t = await render(bridge)
     await t.wrapper.get('.read-story').trigger('click')
     vi.mocked(bridge.cloud.setItem).mockImplementationOnce((_, __, callback) => callback('offline'))
-    await t.wrapper.get('#reader-font-size').setValue('large')
+    await t.wrapper.get('[aria-label="Increase text size"]').trigger('click')
     await flushPromises()
     expect(t.wrapper.text()).toContain('Your text size could not be saved')
     expect(t.preferences.screen.value).toBe('story')

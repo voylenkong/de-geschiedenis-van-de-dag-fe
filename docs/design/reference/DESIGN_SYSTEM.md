@@ -24,6 +24,10 @@ SVG tokens. The language-settings SVG was updated on 10 December 2026 to use the
 application tokens and show the implemented Save/Cancel editing state. The Stories
 feed SVG also uses these tokens, with a date-picker trigger, no repeated card
 dates and a secondary refresh action below the feed.
+The Reader SVG uses application tokens too: language/level above the title, a
+muted date underneath, and language/level/date separated by middle dots in matching accent typography, with
+A-minus/A-plus buttons at the top-right beside Back, followed by the full-width title,
+with muted labels and a subtle centre divider, without an outer border or fill.
 
 Telegram theme parameters take precedence when available. Outside Telegram,
 appearance.theme supports auto/light/dark; auto follows the system theme. There

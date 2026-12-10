@@ -32,12 +32,6 @@ watch(
     month.value = date.slice(0, 7)
   },
 )
-function moveMonth(direction: number) {
-  const value = new Date(month.value + '-01T12:00:00Z')
-  value.setUTCMonth(value.getUTCMonth() + direction)
-  const result = value.toISOString().slice(0, 7)
-  if (result >= firstMonth.value && result <= lastMonth.value) month.value = result
-}
 function changeMonth(event: Event) {
   const input = event.target
   if (!(input instanceof HTMLInputElement)) return
@@ -111,14 +105,6 @@ function select(date: string) {
       @keydown.esc.stop.prevent="close"
     >
       <div class="month-controls">
-        <button
-          type="button"
-          aria-label="Previous month"
-          :disabled="month <= firstMonth"
-          @click="moveMonth(-1)"
-        >
-          ‹
-        </button>
         <input
           aria-label="Calendar month"
           type="month"
@@ -127,14 +113,6 @@ function select(date: string) {
           :max="lastMonth"
           @change="changeMonth"
         />
-        <button
-          type="button"
-          aria-label="Next month"
-          :disabled="month >= lastMonth"
-          @click="moveMonth(1)"
-        >
-          ›
-        </button>
       </div>
       <div class="days">
         <span
@@ -173,8 +151,7 @@ function select(date: string) {
   padding: 8px;
   margin-bottom: 16px;
 }
-.date-controls,
-.month-controls {
+.date-controls {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
