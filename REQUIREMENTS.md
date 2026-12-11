@@ -1,6 +1,6 @@
 # History of the Day — требования к MVP
 
-Дата обновления: 10 декабря 2026 года.
+Дата обновления: 11 декабря 2026 года.
 
 ## 1. Статус документа
 
@@ -466,7 +466,7 @@ Reader и Quiz не прерываются. При возврате в сего�
 | AC-18 | Нет собственного backend, БД, Service Worker и офлайн-кеша |
 | AC-19 | Проверены актуальность JSON и обновление изображений с новым именем с учётом CDN |
 | AC-20 | Без настроек открыт Settings, после Save — лента; повторный запуск — сегодня |
-| AC-21 | Карточка содержит изображение, язык, уровень, заголовок уровня и дату |
+| AC-21 | Cards show image, language, level, level-specific title and optional quiz count; the date appears once above the feed, not per card |
 | AC-22 | Архив в Stories; стрелки пропускают пустые даты, календарь допускает даты с историями выбранных активных языков до сегодня включительно; Back to today допускает пустую ленту |
 | AC-23 | Reader показывает description, полные источники с внешними ссылками и доступную атрибуцию |
 | AC-24 | One question at a time; result shows score and correct answers; saved completion prevents a second attempt for that language/date/level and replaces Start quiz in Reader |
@@ -474,7 +474,7 @@ Reader и Quiz не прерываются. При возврате в сего�
 | AC-26 | Начальные языки nl/en без предвыбора; минимум один активный обязателен, при выборе уровень A1 |
 | AC-27 | Если все выбранные языки отключены, открыт Settings с сохранением прежних предпочтений |
 | AC-28 | Языки и карточки сортируются по названию, изменение уровня действует и в архиве |
-- The result screen has only Back to stories; no Try again or direct result-to-quiz restart.
+| AC-29 | Next requires an answer; no previous-question Back or Try again; correctness is revealed only on Result; confirmed unfinished exit resets answers; only completion consumes the attempt |
 | AC-30 | UI английский; тема следует правилам Telegram/auto/light/dark без пользовательского переключателя |
 | AC-31 | Config проверяется по разделу 7; все уровни и варианты шрифта постоянны, hideFutureStories отсутствует |
 | AC-32 | Флаги скрывают соответствующие элементы, обслуживание блокирует остальные экраны и показывает сообщение с Retry |
@@ -497,7 +497,8 @@ Reader и Quiz не прерываются. При возврате в сего�
 - **T-01 — выполнена для записанных корпусов, 8 декабря 2026.** [Исторический отчёт итерации 12](docs/SKILL_COMPATIBILITY.md) относится к пяти nl-выпускам и прежней схеме; машинный JSON-снимок больше не хранится. Позднее проверены шесть nl/en-выпусков; действующий Skill уже использует ISO 639-1, прежнее различие BCP 47 устранено. Оставшиеся различия и ограничения записаны в [Content Repository](https://github.com/voylenkong/de-geschiedenis-van-de-dag-content/blob/main/docs/CONTENT_COMPATIBILITY.md). Историческая достоверность и права заново не подтверждались; проверка конкретного корпуса не гарантирует совместимость будущих файлов. Контент опубликован и проверен в [итерации 13](docs/CONTENT_PUBLICATION.md). Публикация frontend и физический Telegram — отдельные проверки. Сокращённые примеры с пустыми quiz невалидны.
 - **T-02 — выполнена для записанных проверок, 8–9 декабря 2026.** Node.js 26.14.0/npm 11.21.3 проверены локально; workflow использует Node.js 24.15.0. Публичный Content Repository — `voylenkong/de-geschiedenis-van-de-dag-content`, Pages — `https://voylenkong.github.io/de-geschiedenis-van-de-dag-content/`. Frontend опубликован по адресу `https://voylenkong.github.io/de-geschiedenis-van-de-dag-fe/`; пути ресурсов, HTTPS и публичный браузерный сценарий проверены в [итерации 14](docs/FRONTEND_PUBLICATION.md).
 - **T-03 — выполнена для записанных публикаций, 8–9 декабря 2026.** Точные артефакты сверены с Pages по HTTPS/MIME/CORS и SHA-256; настоящий HTTP-клиент использует no-store для JSON. Проверены изменения каталога, новое имя изображения, отказ невалидного отключённого языка и восстановление. Pages отдаёт max-age=600; зафиксированные наблюдения одного edge не гарантируют мгновенное глобальное обновление. Доказательства контентной части: [отчёт](docs/CONTENT_PUBLICATION.md). В итерации 14 все четыре публичных файла frontend совпали с точным артефактом CI по SHA-256 и MIME; проверены HTTPS-пути и refresh с опубликованным контентом без пересборки. [Результаты frontend](docs/FRONTEND_PUBLICATION.md).
-- **T-04 — частично проверена, 9 декабря 2026.** В [итерации 15](docs/TELEGRAM_INTEGRATION.md) пользователь подтвердил на iOS запуск Mini App, сохранение настроек, смену темы, сброс сессионного контекста и ошибку Save/успешный Retry после восстановления сети. Reset повреждённых данных и отсутствие fallback проверены SDK-тестами. Нативные жесты, конфликт со сворачиванием, точные версии клиентов и матрица iOS/Android остаются итерации 16; один клиент не подтверждает остальные.
+- **T-04 - accepted within agreed limits, 11 December 2026; partial for the full client matrix.** The user confirmed iPhone/iPad gestures, Reader resume, unfinished quiz exit/restart, completed-score relaunch persistence and level isolation, image-credit/source navigation, theme/rotation, offline preferences/result saves and feed refresh Retry. See [iteration 16](docs/TELEGRAM_ACCEPTANCE.md). Exact device/OS/Telegram versions, Android and real midnight are unverified. Earlier iOS launch/preferences checks are retained in [iteration 15](docs/TELEGRAM_INTEGRATION.md). Scope-limited completion was explicitly approved; it is not acceptance of every target client.
+
 
 Повторное получение всей ранней переписки не является общим блокирующим условием. Проверки не требуют придумывать новые пользовательские функции.
 

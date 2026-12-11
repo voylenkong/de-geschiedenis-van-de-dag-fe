@@ -18,9 +18,16 @@ The local web MVP implements:
 - Feature flags, maintenance mode with Retry, local-day rollover and resume handling without interrupting Reader or Quiz.
 - Light/dark browser themes and Telegram appearance/safe-area adaptation, checked with SDK mocks.
 
-Frontend and content are published independently through GitHub Actions and Pages. The frontend workflow builds and validates master, then deploys only its verified dist artifact through the frontend-pages environment. Iteration 15 implements CloudStorage inside Telegram and localStorage outside it, without automatic fallback. SDK tests cover launch, storage failures and theme updates. The user confirmed Main Mini App launch, persistence, theme changes and offline Save/Retry on iOS; native gestures and the exact client matrix remain iteration 16. See [Telegram setup and checks](docs/TELEGRAM_INTEGRATION.md).
+Frontend and content are published independently through GitHub Actions and Pages. The frontend workflow builds and validates master, then deploys only its verified dist artifact through the frontend-pages environment. Iteration 15 implements CloudStorage inside Telegram and localStorage outside it, without automatic fallback. SDK tests cover launch, storage failures and theme updates. The user confirmed Main Mini App launch, persistence, theme changes and offline Save/Retry on iOS; native scenarios were subsequently checked within the agreed limits in iteration 16. See [Telegram setup and checks](docs/TELEGRAM_INTEGRATION.md).
 
-See the [documentation index](docs/README.md), [product requirements](REQUIREMENTS.md), [agent instructions](AGENTS.md) and local [implementation plan](IMPLEMENTATION_PLAN.md). The implementation plan is currently ignored by Git; it may be absent from a fresh clone.
+Iteration 16 completed on 11 December 2026 within user-approved limits. The user
+confirmed iPhone/iPad gestures, Reader resume, quiz completion/relaunch/level
+isolation, exit/restart, credit/source links, theme/rotation and offline Retry
+scenarios. See the [acceptance matrix](docs/TELEGRAM_ACCEPTANCE.md) for evidence.
+Exact client versions, Android and a real midnight crossing remain unverified;
+this is not full cross-platform acceptance.
+
+See the [documentation index](docs/README.md), [product requirements](REQUIREMENTS.md), [agent instructions](AGENTS.md) and [implementation plan](IMPLEMENTATION_PLAN.md). The plan is tracked with the project and records iteration status and acceptance evidence.
 
 ## Prerequisites
 

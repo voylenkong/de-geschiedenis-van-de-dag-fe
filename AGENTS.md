@@ -1,4 +1,4 @@
-﻿# AGENTS.md — History of the Day Frontend
+# AGENTS.md — History of the Day Frontend
 
 ## Purpose and scope
 
@@ -8,9 +8,15 @@ Q-01–Q-14 are agreed. Read their current decisions rather than reopening them.
 
 The Content Repository and the authoring Skill are separate projects. Their validation, generation and publication tools belong there. Do not copy their responsibilities or content into this repository.
 
+Iteration 16 completed on 11 December 2026 within user-approved limits. Consult the
+[Telegram acceptance matrix](docs/TELEGRAM_ACCEPTANCE.md) for user-reported
+iPhone/iPad checks and separate local/SDK/HTTP evidence. Exact native versions,
+Android and a real midnight crossing remain unverified; do not describe scoped
+completion as acceptance of the full target-client matrix.
+
 ## 1. Before starting a task
 
-1. Read the current requirements, applicable AGENTS.md files, [README.md](README.md) and implementation plan. Consult relevant design and acceptance documents.
+1. Read the current requirements, applicable AGENTS.md files, [README.md](README.md) and the tracked [implementation plan](IMPLEMENTATION_PLAN.md). Consult relevant design and acceptance documents.
 2. Inspect Git status and the existing implementation. Preserve user changes, including untracked files, and follow established conventions.
 3. Identify the requirements and acceptance criteria covered by the requested scope. Complete a bounded iteration unless the user explicitly requests more.
 4. Check dependencies on outstanding technical checks or genuinely new product questions. Continue independent work when a dependency is blocked.
@@ -84,7 +90,7 @@ Check exact fields against REQUIREMENTS.md sections 5–8 and the existing valid
 - Content publication validates all source stories, including disabled languages, and configuration before deploying one complete snapshot. A validation failure must preserve the previous publication. Do not implement client-side workarounds that silently accept broken content.
 - The public snapshot contains manifest, configuration, story JSON and images. Source tooling, workflows and language.json are not public client dependencies.
 
-Configuration, manifest, stories and preferences have independent schema versions; the current contract supports version 1. Reject unknown versions. Compatible optional additions may retain the version; changes to required fields, types or meaning require a new version.
+Configuration, manifest, stories, preferences and quiz-result records have independent schema versions; the current contract supports version 1. Reject unknown versions. Compatible optional additions may retain the version; changes to required fields, types or meaning require a new version.
 
 For an agreed breaking migration, deploy a client that supports both contracts and maps them to one internal model before publishing new content. Coordinate content-side validators separately. Migrate known older preferences while preserving choices; do not overwrite corrupt or unknown preferences before explicit Reset settings.
 
@@ -95,6 +101,7 @@ Historical accuracy, image rights and external source availability are authoring
 - At startup, load configuration, the complete manifest and preferences. Fetch stories only for selected active languages and the required date. Do not preload the archive.
 - Fetch configuration, manifest and story JSON with `cache: 'no-store'`. Reuse validated stories in session memory; refresh replaces that cache. Images use normal HTTP caching.
 - Pull to refresh works only at the top of Stories, shows an indicator and loads configuration, manifest and stories for the current local date without reloading the application.
+- The secondary Refresh stories button follows the feed in normal scroll flow. It invokes the same atomic refresh, including return to today from an archive date. Keep the indicator and error Retry above the cards. The refresh feature flag controls both the gesture and button; neither is available in Reader/Quiz/Result.
 - Refresh is atomic: prepare and validate the entire required set, then replace state. If any required request fails, retain the previous configuration, feed and cache, and offer Retry. An image failure may use a placeholder.
 - Startup configuration/manifest errors, including unsupported versions, show an error and Retry.
 - A story absent from the manifest is not a request error and does not hide other languages. If today has no stories, show the empty state rather than yesterday's content.
@@ -113,11 +120,18 @@ Historical accuracy, image rights and external source availability are authoring
 - Disabling a language preserves its preferences. Re-enabling it restores the previous selection and level.
 - Without preferences, open Settings with no languages preselected. At least one active language is mandatory; selecting a language initially assigns A1. Successful Save opens Stories; relaunch opens today.
 - If all selected languages become disabled, open Settings. Sort Settings languages and story cards alphabetically by language name.
+- Settings Cancel discards unsaved language/level edits and failed-save feedback without writing, then returns to Stories with the existing archive context. Leaving through the Stories tab does the same. Hide Cancel during first-time setup or when all saved languages are unavailable; disable it while saving.
 - Keep the agreed five main screens and mobile-first navigation.
-- Archive arrows skip empty dates for selected active languages. The date picker permits only their available dates up to today. Back to today works even when today is empty. Level changes also apply to archive content.
+- Archive arrows skip empty dates for selected active languages. The date text/calendar icon is one picker trigger; there is no separate Calendar button. Inside the calendar, use the month/year picker without extra month arrows. Only available dates up to today are selectable. Back to today works even when today is empty. Level changes also apply to archive content.
 - Reader displays the selected level, description in About this story, expandable historical sources with full external links, and available image attribution. Historical sources obey their feature flag; image attribution remains visible.
-- Quiz shows one question at a time with its number and progress. Answers may change before Next; Next is disabled without an answer. Back preserves answers. Reveal correctness only on the result screen, with the score out of three and correct answers.
-- Leaving an unfinished quiz requires confirmation and resets the attempt. Completed quizzes cannot be repeated for that language/date/level; Reader shows the saved score. Read failures block Start with Retry, and write failures retain the result with Retry saving. Preserve the originating archive date when returning to Stories.
+- Quiz shows one question at a time with its number and progress. Answers may change before Next; Next is disabled without an answer and is the sole bottom action. Do not restore a previous-question Back button. The Story header action requests exit confirmation. Reveal correctness only on Result, with the score out of three, questions and full correct answers.
+- Only a completed quiz counts, once per language/date/level. Confirmed unfinished exit resets the attempt without storing a result; an unfinished attempt can restart. There is no Try again or direct result-to-quiz restart. Preserve the originating archive date when returning to Stories.
+- Store completed scores separately from preferences via the quiz-results service, using CloudStorage inside Telegram and localStorage outside it, without fallback. Version 1 records contain an integer score 0–3 under `history-quiz-<language>-<date>-<level>`. Persist neither unfinished answers nor result-detail snapshots. Changing content under the same key does not reset completion; preference Reset must not delete scores. Do not silently evict or overwrite existing results.
+- Reader checks the stored result before enabling Start quiz. While loading, show status; on read or validation failure block Start and offer Retry without overwriting corrupt/unknown data. A saved score, including zero, replaces Start with a non-interactive Quiz completed / Your result: N / 3 panel. Other languages, dates and levels have independent results.
+- Result shows saving status while persisting. A failed write retains score/answers and offers Retry saving, never a new attempt. Back to stories remains disabled until persistence succeeds; after success enable it without a Result saved message. It is the only normal result action.
+- This is client-storage completion tracking, not server-enforced identity or cross-session locking. Clearing storage, using another browser or concurrent sessions can bypass it. A forced close before a failed save is retried may lose that unsaved result. Do not claim stronger guarantees or physical Telegram acceptance from SDK tests.
+- Collapse long image credits only in Stories feed: initially two lines, first click expands without opening Reader or the source, then the expanded credit text links to the supplied source on the next click. No separate Source, Read full credit or Show less controls. Short credits link directly; credits without URLs expand to plain text. Reader credits always display in full, without disclosure. Image failure and the sources flag must not hide attribution.
+- Keep feed credit controls above the card-wide Reader link hit area, use keyboard-accessible expansion and transfer focus to the expanded link or text. Measure unclipped text at the real caption width, recalculate on width/content changes, and reset expansion for a new image or credit. Mocked geometry tests are not proof that the two-line clamp renders correctly in a browser.
 - UI text is English. Do not add localisation, theme controls or screens based on illustrative configuration examples.
 
 ## 8. Design and accessibility
@@ -126,7 +140,7 @@ Use [the design guide](docs/design/README.md), its approved SVG screens/states, 
 
 Follow the documented web and Telegram adaptations: mobile-first layout, bounded desktop width, safe-area spacing, readable typography, accessible controls and loading/error/empty states. Use Telegram's own chrome rather than drawing an imitation inside the application. Outside Telegram, apply the documented web shell and theme behaviour.
 
-The design system records the mapping between original SVG tokens and implemented themes. Do not blindly copy obsolete source colours over the agreed implementation. Mockups are visual references, not pixel-perfect acceptance criteria or a source of new product behaviour.
+Current SVGs use the application theme tokens documented in the design system. Do not restore obsolete source colours. Reader metadata is one language/level/date line with matching accent typography; A-minus/A-plus controls sit beside Back in the top toolbar. Screen headings and Reader/Quiz exit labels share 23px, weight 700 and the theme heading colour. Mockups are visual references, not pixel-perfect acceptance criteria or a source of new product behaviour; taller Reader/feed canvases illustrate scrolling, not fixed application heights.
 
 For UI changes, check the relevant mobile flow, keyboard access, focus, touch targets and state visibility. Telegram themes, CloudStorage and gesture interactions require target-environment checks when available; SDK mocks do not replace them.
 
@@ -155,7 +169,8 @@ Run checks relevant to the change. Add meaningful tests for changed logic or con
 - Personalisation, missing stories and individual loading failures.
 - Atomic refresh rollback, maintenance, feature flags and attribution.
 - Local-day rollover, resume, archive context and uninterrupted Reader/Quiz flows.
-- Quiz navigation, confirmation, answers and reset behaviour.
+- Quiz completion persistence across relaunch, language/date/level isolation, zero scores, unfinished restart, read/write/validation failures, save Retry and prevention of repeat starts. Check archive context and unchanged preferences as well.
+- Feed credit overflow and resizing, first-click expansion/second-click source navigation, keyboard focus, card-hit-area interaction, credits without URLs, and full Reader attribution. Use browser rendering checks when available; distinguish these from mocked layout measurements.
 
 Use controlled network and storage fixtures. Positive fixtures must satisfy the contract, including complete quizzes. Do not present synthetic texts as verified published history. Do not test historical truth or crawl external sources as part of frontend unit tests.
 

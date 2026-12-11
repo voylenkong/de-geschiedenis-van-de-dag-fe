@@ -1,5 +1,11 @@
 # Iteration 15 — Telegram launch and preferences
 
+This is the historical iteration 15 snapshot from 9 December 2026. Later changes
+include persistent completed quiz scores and feed credit interaction. For current
+checks and native acceptance within user-approved limits, see
+[iteration 16](TELEGRAM_ACCEPTANCE.md); exact versions, Android and real midnight
+remain unverified.
+
 ## Status
 
 Iteration 15 is complete for the implemented client and user-reported iOS checks

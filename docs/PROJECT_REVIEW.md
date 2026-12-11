@@ -7,6 +7,10 @@ either repository or replace earlier acceptance reports.
 It was completed before iteration 14 publication. See [frontend publication](FRONTEND_PUBLICATION.md)
 for the subsequent cloud deployment and public browser acceptance.
 
+Subsequent documentation update, 11 December 2026: the implementation plan is now
+tracked in Git and available in fresh clones. The observations below describe
+the earlier review; its original ignore-policy decision has been superseded.
+
 ## Corrections
 
 - Vitest was discovering temporary Content Repository test copies under the
@@ -95,3 +99,30 @@ IMPLEMENTATION_PLAN.md was inspected and left byte-for-byte unchanged.
 Physical Telegram/CloudStorage/native gesture checks, frontend Pages publication
 and a new cloud/CDN acceptance remain outside this local review. No dependency
 updates, commits, pushes or deployments were performed.
+
+## Follow-up consistency check - 11 December 2026
+
+The implementation plan has been rewritten in English and is now tracked in Git.
+Its status now includes iterations 14–16 and the accepted limitations of native
+acceptance. Its checklists reflect the current shared feed date, Reader layout,
+one completed quiz per language/date/level, separately saved scores, and feed-only
+two-click image-credit disclosure. README and AGENTS references now describe the
+tracked plan. Earlier observations about an ignored plan remain historical.
+
+The review also incorporates the iteration 16 acceptance report and reconciles
+its status with the requirements and documentation index. No application code,
+dependencies or content sources changed in this follow-up.
+
+Checks on Node.js 26.14.0 / npm 11.21.3:
+
+- Unit tests: 331 passed; two opt-in external-corpus tests skipped.
+- Production Pages build, including type checking, and artifact verifier passed.
+- ESLint and Oxlint passed without fix options.
+- package.json dependencies, devDependencies and engines match the lockfile root.
+- All 101 checked local Markdown links resolve; SVG XML parses successfully.
+- The plan contains English prose; `git diff --check` passes.
+
+No new interactive browser or physical Telegram checks were performed during
+this documentation review. The [iteration 16 report](TELEGRAM_ACCEPTANCE.md)
+retains the user-approved limits: unknown exact native versions, no Android check
+and no real midnight crossing. Historical corpus/CDN checks were not repeated.
