@@ -1,47 +1,47 @@
-# History of the Day — требования к MVP
+# History of the Day — MVP requirements
 
-Дата обновления: 11 декабря 2026 года.
+Updated: 11 December 2026.
 
-## 1. Статус документа
+## 1. Document status
 
-Документ объединяет доступную часть диалога «Выбор Node.js для проекта» (`6b12ef8a-d6b8-83eb-940c-9681c5049a73`), предоставленную `HISTORY_OF_THE_DAY_FULL_SPECIFICATION.md` и последующие решения пользователя по Q-01–Q-14. Все 14 вопросов согласованы; решения ниже заменяют предварительные предложения исходных материалов. Исторический Markdown-отчёт итерации 12 сохранён в [docs](docs/README.md); его машинный снимок удалён при очистке документации; последующая сверка шести nl/en-выпусков и публикация контента завершены, см. T-01–T-03. Документ является требованиями, а не AGENTS.md или планом реализации.
+This document consolidates the available discussion from “Choosing Node.js for the project” (`6b12ef8a-d6b8-83eb-940c-9681c5049a73`), the supplied `HISTORY_OF_THE_DAY_FULL_SPECIFICATION.md`, and subsequent user decisions on Q-01–Q-14. All 14 questions are agreed; the decisions below supersede preliminary proposals in the source materials. The historical iteration 12 Markdown report remains in [the documentation](docs/README.md); its machine-readable snapshot was removed during documentation cleanup. Subsequent checks of six nl/en editions and content publication are recorded under T-01–T-03. These are product requirements, separate from agent instructions and the implementation plan.
 
-## 2. Назначение и объём MVP
+## 2. MVP purpose and scope
 
-History of the Day — Telegram Mini App для чтения ежедневных историй на выбранных языках и уровнях сложности, с архивом и викторинами. Первоначальное название — De geschiedenis van de dag.
+History of the Day is a Telegram Mini App for reading daily stories in selected languages and at individual difficulty levels, with an archive and quizzes. Its original name was De geschiedenis van de dag.
 
-- Начальные языки — только `nl` и `en`; новые добавляются декларативно.
-- На каждый язык и дату существует одна самостоятельная история; истории разных языков не являются переводами.
-- Каждая история содержит все обязательные уровни A0, A1, A2, B1, B2. Все уровни всегда доступны и не удаляются администратором.
-- Пользователь выбирает минимум один язык и отдельный уровень для каждого; уровень по умолчанию A1.
-- Лента содержит истории выбранных активных языков на активную дату; при запуске используется текущая локальная дата.
-- Доступны чтение, изображение, источники, изменение шрифта, архив и викторина с результатом.
-- Контент готовит существующий skill вне приложения; приложение загружает готовые данные.
+- Initial languages are `nl` and `en`; additional languages are added declaratively.
+- There is one independent story per language and date; stories in different languages are not translations.
+- Every story contains all mandatory levels A0, A1, A2, B1 and B2. All levels remain available and cannot be removed by an administrator.
+- Users select at least one language and a separate level for each; the default level is A1.
+- The feed contains stories for selected active languages on the active date; startup uses the current local date.
+- Reading, images, sources, font-size adjustment, archive navigation and quizzes with results are available.
+- The existing authoring Skill prepares content outside the application; the application loads completed data.
 
-Ориентир чтения — 3–5 минут на уровень. Предпочтительны необычные и забавные исторические сюжеты, связанные с культурой соответствующего языка; для нидерландского — Нидерланды и нидерландоязычная Бельгия. Мораль юмористическая, с современной перспективой.
+The target reading time is 3–5 minutes per level. Prefer unusual and amusing historical subjects connected to the language's culture; Dutch stories focus on the Netherlands and Dutch-speaking Belgium. The moral is humorous and takes a modern perspective.
 
-Telegram-канал — общая точка входа; персонализация находится в Mini App. Бот как основной интерфейс не используется, общие уведомления канала отложены.
+A Telegram channel is a shared entry point; personalisation belongs to the Mini App. A bot is not the primary interface, and channel-wide notifications are deferred.
 
-## 3. Архитектура и ответственность
+## 3. Architecture and responsibilities
 
-Два независимых репозитория:
+There are two independent repositories:
 
-| Репозиторий | Ответственность |
+| Repository | Responsibility |
 | --- | --- |
-| Application Repository, предлагаемое имя `history-of-the-day-app` | Frontend, Telegram, настройки, навигация, загрузка и отображение контента |
-| Content Repository, предлагаемое имя `history-of-the-day-content` | Истории, изображения, сведения о языках, конфигурация, валидация и публикация |
+| Application Repository | Frontend, Telegram integration, preferences, navigation, content loading and display |
+| Content Repository | Stories, images, language metadata, configuration, validation and publication |
 
-Приложение и контент публикуются независимо через GitHub Actions и GitHub Pages. Изменения контента и административных настроек требуют публикации контента, но не пересборки frontend. В репозитории приложения нет каталога историй. Сначала разрабатывается локальный MVP с HTTP-сервером контента и localStorage, затем подключаются GitHub Pages и Telegram.
+The application and content are published independently through GitHub Actions and GitHub Pages. Content and administrative configuration changes require content publication, not a frontend rebuild. The application repository has no story catalogue. Development proceeds from a local MVP with a separate content HTTP server and localStorage to independent Pages publication and Telegram integration. Recorded acceptance for those stages is linked in section 13 and the [implementation plan](IMPLEMENTATION_PLAN.md). Repository names and URLs are deployment configuration, not business-logic constants.
 
-Собственного backend и базы данных нет. Контент доступен по HTTP. `stories/` — единственный источник истины о языках и историях; manifest генерируется автоматически, ручного дублирования данных нет. Структура строго проверяется перед публикацией и на клиенте. Административные параметры вынесены во внешнюю конфигурацию; новая функциональность требует изменения кода. Архитектура остаётся простой, без лишних зависимостей и абстракций.
+There is no custom backend or database. Content is available over HTTP. `stories/` is the source of truth for languages and stories; the manifest is generated automatically without manually duplicating catalogue data. Structure is validated before publication and at runtime on the client. Administrative settings live in external configuration; new functionality requires code changes. Keep the architecture simple, without unnecessary dependencies or abstractions.
 
-Skill отвечает за события, тексты, викторины, изображения, достоверность, источники, лицензии и доставку файлов в `stories/`. Он работает только с `stories/`, не с административной конфигурацией. Content CI/CD проверяет структуру, генерирует manifest и публикует данные. Frontend проверяет загруженные данные и обеспечивает пользовательские сценарии.
+The Skill is responsible for events, text, quizzes, images, accuracy, sources, licensing and delivering files into `stories/`. It changes only `stories/`, not administrative configuration. Content CI/CD validates structure, generates the manifest and publishes data. The frontend validates downloaded data and implements user flows.
 
-## 4. Пользовательские настройки и сценарии
+## 4. User preferences and flows
 
-### 4.1. Настройки и первый запуск — Q-01, Q-07
+### 4.1. Settings and first launch — Q-01, Q-07
 
-Настройки хранят выбранные языки, уровень каждого и вариант шрифта. В Telegram используется CloudStorage, вне Telegram — localStorage, за единым сервисом. Автоматического fallback CloudStorage → localStorage при ошибке нет.
+Preferences store selected languages, each language's level and the font-size choice. Use CloudStorage inside Telegram and localStorage outside it through a shared service. A CloudStorage failure must not trigger automatic fallback to localStorage.
 
 ```json
 {
@@ -51,55 +51,40 @@ Skill отвечает за события, тексты, викторины, и
 }
 ```
 
-Это пример сохранённых предпочтений, а не первоначальный выбор. При первом запуске открывается Settings, языки заранее не отмечены. Пользователь выбирает минимум один активный язык; Save без такого выбора недоступна. При выборе языка ему устанавливается A1 с возможностью изменить уровень. После успешного Save открывается лента. При последующем запуске с действительными настройками открывается сегодняшняя лента.
+This is an example of saved preferences, not initial selection. First launch opens Settings with no languages preselected. At least one active language is mandatory; Save is unavailable without one. Selecting a language initially assigns A1, which the user may change. Successful Save opens Stories. Subsequent launches with valid preferences open today's feed.
 
-Отключение языка администратором скрывает его и истории, но сохраняет предпочтения пользователя; после включения они восстанавливаются. Если среди выбранных не осталось активных языков, открывается Settings с выбором доступного языка. Новый язык появляется в Settings после обновления и автоматически не выбирается.
+Administratively disabling a language hides it and its stories but preserves user preferences; re-enabling restores them. If none of the selected languages remain active, open Settings to choose an available language. A new language appears in Settings after refresh and is not selected automatically.
 
-Варианты шрифта `small`, `medium`, `large` постоянны, удалить их нельзя. Исходные размеры — 14, 16, 20 px, по умолчанию `medium`. При изменении величин администратором сохранённый вариант применяется к новому размеру. Уровни A0–B2 также постоянны; сценарий удаления уровня и замены предпочтения не применяется.
+The `small`, `medium` and `large` font choices are permanent and cannot be removed. Initial sizes are 14, 16 and 20 px, with `medium` as default. If an administrator changes their sizes, apply the saved choice to its new size. Levels A0–B2 are also permanent; administrative level removal and replacement of preferences are not supported.
 
 Active date, screen and open story are not restored. Completed quiz scores persist separately; unfinished answers remain session-only.
 
-When saved preferences include at least one currently active language, Settings
-shows Cancel below Save. Cancel discards unsaved language and level changes,
-clears any failed-save error, and returns to Stories without writing preferences.
-The current archive date is preserved using the existing date reconciliation rules.
-Leaving Settings through the Stories tab has the same discard behaviour. Cancel
-is unavailable while saving and hidden during first-time setup or when all saved
-languages are unavailable; these cases still require a valid selection and Save.
-The updated `docs/design/reference/screens/01-language-settings.svg` illustrates
-editing existing preferences, not initial preselection.
+When saved preferences include at least one currently active language, Settings shows Cancel below Save. Cancel discards unsaved language and level changes, clears any failed-save error, and returns to Stories without writing preferences. Preserve the current archive date using the existing date reconciliation rules. Leaving Settings through the Stories tab has the same discard behaviour. Cancel is unavailable while saving and hidden during first-time setup or when all saved languages are unavailable; these cases still require a valid selection and Save. The [Settings SVG](docs/design/reference/screens/01-language-settings.svg) illustrates editing existing preferences, not initial preselection.
 
-### 4.2. Запуск и общая навигация
+### 4.2. Startup and navigation
 
-При запуске загружаются конфигурация, весь manifest и настройки, данные проверяются, определяется локальная дата. Истории запрашиваются только для нужной даты и выбранных активных языков; весь архив заранее не загружается. Для каждого языка используется выбранный уровень.
+At startup, load configuration, the entire manifest and preferences, validate data and determine the local date. Request stories only for the required date and selected active languages; do not preload the archive. Use the user's selected level for each language.
 
-Интерфейс прежде всего мобильный. Главные разделы Stories и Settings; пять основных экранов: Settings, Stories, Story Reader, Quiz, Quiz Result. Переходы: Settings → Save → Stories; Stories ↔ Settings; Stories → Reader → Quiz → Result. Из Reader и Result можно вернуться к Stories; completed results cannot be restarted. Основной визуальный референс и правила адаптации зафиксированы в разделе 4.7; он имеет приоритет над реконструированными текстовыми макетами.
+The interface is mobile first. Stories and Settings are the main sections. There are five main screens: Settings, Stories, Story Reader, Quiz and Quiz Result. Navigation is Settings → Save → Stories; Stories ↔ Settings; Stories → Reader → Quiz → Result. Reader and Result can return to Stories; completed results cannot be restarted. Section 4.7 defines the current visual references and adaptation rules and takes precedence over reconstructed text mockups.
 
-### 4.3. Язык интерфейса и тема — Q-04
+### 4.3. Interface language and theme — Q-04
 
-Интерфейс MVP английский независимо от изучаемых языков; `defaultLocale` поддерживает только `en`. Многоязычный UI в MVP не вводится.
+The MVP UI is English regardless of learning languages; `defaultLocale` supports only `en`. A multilingual UI is outside MVP scope.
 
-В Telegram тема автоматически следует теме Telegram, с приоритетом над `appearance.theme`. Вне Telegram `auto` следует системной теме устройства, `light` и `dark` задают соответствующую тему. Пользовательского переключателя нет.
+Inside Telegram, the theme follows Telegram automatically and takes precedence over `appearance.theme`. Outside Telegram, `auto` follows the device's system theme; `light` and `dark` select their respective themes. There is no user theme switch.
 
-### 4.4. Лента и архив — Q-02, Q-06
+### 4.4. Feed and archive — Q-02, Q-06
 
-- Each card contains its image, language, selected level and level-specific title,
-  followed by “3 questions” when Quiz is enabled and a decorative forward arrow.
-  The shared date appears once above the feed, not on each card. Reader retains its date.
-- Показываются только выбранные активные языки; языки в Settings и карточки сортируются по названию языка по алфавиту.
-- Archive is inside Stories: previous/next arrows flank the shared date button.
-  The date text and small calendar icon open the date picker; there is no separate
-  Calendar button. The trigger exposes its current date and expanded state to
-  assistive technology. Back to today and unrestricted archive depth are preserved.
-  Inside the calendar, a single month/year picker supports direct month changes;
-  there are no additional previous/next month buttons. The outer date arrows remain.
-- Стрелки идут назад и вперёд по датам, где есть хотя бы одна история для выбранных активных языков, пропуская пустые дни.
-- Date picker позволяет выбрать только такие даты не позже сегодняшней.
-- Back to today всегда возвращает на сегодня, даже если историй нет. Вчерашние истории автоматически не подставляются.
-- Изменение уровня применяется и к архиву.
-- Будущие истории всегда скрыты до наступления локальной даты; администратор не может отключить правило. Поле `content.hideFutureStories` исключено из конфигурации.
+- Each card contains its image, language, selected level and level-specific title, followed by “3 questions” when Quiz is enabled and a decorative forward arrow. The shared date appears once above the feed, not on each card. Reader retains its date.
+- Show only selected active languages. Sort Settings languages and story cards alphabetically by language name.
+- Archive is inside Stories: previous/next arrows flank the shared date button. The date text and small calendar icon open the date picker; there is no separate Calendar button. The trigger exposes its current date and expanded state to assistive technology. Archive depth is unrestricted. Inside the calendar, a single month/year picker supports direct month changes; there are no additional previous/next month buttons. The outer date arrows remain.
+- The arrows move between dates with at least one story for selected active languages, skipping empty days.
+- The date picker permits only those available dates up to and including today.
+- Back to today always returns to today, even when it has no stories. Do not substitute yesterday's stories automatically.
+- Level changes also apply to archive content.
+- Future stories remain hidden until their local date arrives. Administrators cannot disable this rule; `content.hideFutureStories` is excluded from configuration.
 
-Файлы и manifest могут публиковаться заранее. Скрытие будущих дат — ограничение интерфейса, а не конфиденциальности: файлы публичны.
+Files and manifests may be published in advance. Hiding future dates is a UI restriction, not a confidentiality measure: the files are public.
 
 ### 4.5. Reader and attribution - Q-09
 
@@ -178,35 +163,22 @@ locking: clearing storage, another browser or concurrent sessions can bypass it.
 Closing before a failed save is retried can lose that unsaved result. Strict
 per-person enforcement and durable unsaved-attempt recovery remain outside scope.
 
-### 4.7. Согласованный визуальный дизайн — набор SVG
+### 4.7. Approved visual design — SVG references
 
-Актуальный референс — [набор макетов](docs/design/README.md) и [дизайн-система](docs/design/reference/DESIGN_SYSTEM.md), предоставленные пользователем из C:/Documents/history-of-the-day-design/design. Это единственный действующий визуальный набор; прежний JPEG-референс удалён как устаревший. Макеты — документация; приложение строится Vue-компонентами и не отображает SVG вместо интерфейса.
+The current references are the [design guide and SVG screens](docs/design/README.md) and [design system](docs/design/reference/DESIGN_SYSTEM.md), originally supplied by the user from `C:/Documents/history-of-the-day-design/design`. These are the current visual references; the earlier JPEG reference was removed as obsolete. Mockups are documentation: build the interface with Vue components, not by displaying SVGs in place of it.
 
-- Мобильная композиция: серый фон, светлые поверхности, заголовки 23–25px, отступы 20px, скругления 12px. Web-палитра следует дизайн-системе; синий primary затемнён до #176cad для контраста белого текста. Тёмная палитра: фон #17212b, поверхности #232e3c. Размеры Reader по-прежнему задаются конфигурацией.
-- Settings: Choose your languages, отдельная поверхность на язык, checkbox и пять кнопок выбора A0/A1/A2/B1/B2, выбранный уровень различим цветом и состоянием radio. Языки динамические, по алфавиту; первоначально ни один не выбран, A1 при включении. Минимум один язык обязателен. Save занимает ширину колонки и располагается внизу доступной области; длинная форма прокручивается.
-- Stories follows the revised `02-stories-feed.svg`: compact heading; centred date
-  button between archive arrows; padded surface cards with wide images around
-  330:142, “language name · level”, a 19px title, optional quiz count and forward
-  arrow. Cards omit repeated dates, ISO codes and reading-time estimates. Cards
-  open Reader; supplied image attribution and its separate link remain visible.
-  A secondary “Refresh stories” button with an icon follows the last card (or the
-  loading, empty or error state), in normal scroll flow above the fixed navigation.
-  It is disabled while refreshing or otherwise busy and hidden when the refresh
-  feature is disabled. It invokes the existing atomic refresh, including return
-  to today from an archive date. Pull to refresh remains available only at the top;
-  its indicator and failed-refresh Retry remain visible above the cards. The
-  button supports keyboard and desktop users without requiring a touch gesture.
-- Нижняя Stories / Settings закреплена, с текстовыми подписями и активным акцентом. Контент и Save доступны выше панели с безопасными отступами. В Reader — Back to stories без нижней навигации.
-- Reader follows section 4.5: matching language/level/date metadata, top-right A-minus/A-plus, full-width title, collapsible long image credits and the saved-score state.
-- Loading, empty и error используют общую палитру и понятные статусы/Retry. Управление клавиатурой, видимый фокус и области нажатия минимум 44px обязательны, в том числе для уровней, показанных в SVG меньше этого размера.
-- На широком web — центрированная колонка максимум 640px. В Telegram цвета и безопасные отступы клиента имеют приоритет; нативная верхняя панель не имитируется. В web сохраняются auto/light/dark без пользовательского переключателя.
+- Mobile composition uses a grey background, light surfaces, 23–25px reference headings, 20px spacing and 12px corners. The web palette follows the design system; light primary blue is #176cad for white-text contrast. Dark background is #17212b and surfaces #232e3c. Reader text sizes remain configurable. Screen headings and Reader/Quiz exit labels share 23px, weight 700 and the theme heading colour.
+- Settings shows Choose your languages, a surface per language, a checkbox and five A0/A1/A2/B1/B2 buttons. The selected level is distinguishable by colour and radio state. Languages are dynamic and alphabetical, with no first-launch selection and A1 on selection. At least one language is mandatory. Save spans the column and sits at the bottom of the available area; long forms scroll. Cancel follows the rules in section 4.1.
+- Stories follows the revised [feed SVG](docs/design/reference/screens/02-stories-feed.svg): compact heading; centred date button between archive arrows; padded cards with wide images around 330:142, “language name · level”, a 19px title, optional quiz count and forward arrow. Cards omit repeated dates, ISO codes and reading-time estimates. Cards open Reader; image attribution uses the feed interaction in section 4.5, with the supplied source link available after expansion.
+- A secondary Refresh stories button with an icon follows the last card or the loading, empty or error state in normal scroll flow above the fixed navigation. Disable it while refreshing or otherwise busy; hide it when the refresh feature is disabled. It invokes the same atomic refresh, including return to today from an archive date. Pull to refresh remains available only at the top; its indicator and failed-refresh Retry appear above the cards. The button supports keyboard and desktop users without requiring a touch gesture.
+- The Stories / Settings bottom navigation is fixed, labelled and shows the active section. Reserve space and safe-area padding so content and Save remain accessible above it. Reader uses Back to stories without bottom navigation.
+- Reader follows section 4.5: matching language/level/date metadata, top-right A-minus/A-plus, a full-width title, full image attribution without clamping, and the saved-score state. Only long feed credits collapse.
+- Loading, empty and error states use the shared palette and clear status/Retry controls. Keyboard access, visible focus and minimum 44px touch targets are mandatory, including level choices drawn smaller in SVG examples.
+- Wide web layouts use a centred column of at most 640px. Telegram colours and safe areas take precedence inside Telegram; do not imitate its native header. Web retains auto/light/dark without a user theme switch.
 
-The original design was integrated in iterations 06a and 07-10. Later approved
-updates include Settings Cancel, the simplified feed/calendar, persistent quiz
-results and expandable credits. Current SVG references reflect those updates;
-illustrative content is not a production fixture or physical Telegram evidence.
+The original design was integrated in iterations 06a and 07–10. Later approved updates include Settings Cancel, the simplified feed/calendar, persistent quiz results and expandable feed credits. Current SVG references reflect those updates; illustrative content is not a production fixture or physical Telegram evidence. Taller feed/Reader canvases illustrate scrolling, not fixed application heights.
 
-## 5. Организация Content Repository
+## 5. Content Repository organisation
 
 ```text
 history-of-the-day-content/
@@ -226,11 +198,11 @@ history-of-the-day-content/
 └── .github/workflows/publish.yml
 ```
 
-Код языка соответствует ISO 639-1 и каталогу. Дата — существующая календарная дата `YYYY-MM-DD`. Все пять уровней находятся в одном `story.json`. Изображение лежит рядом, имя берётся из `image`; `image.webp` — пример. `manifest.json` создаётся при публикации и не хранится в исходном репозитории.
+This is an illustrative repository name and layout, not a hardcoded deployment identity. Language codes follow ISO 639-1 and match their directories. Dates are valid calendar dates in `YYYY-MM-DD` form. All five levels are in one `story.json`. The image is adjacent to JSON; resolve its name from `image`, rather than assuming the illustrative `image.webp`. Generate `manifest.json` during publication; do not maintain it in the source repository.
 
-Добавление каталога с `language.json` добавляет язык в Settings; `enabled` управляет его доступностью. Изменение имени обновляет название. Добавление и удаление истории отражается в каталоге после публикации и обновления клиента. Frontend не содержит фиксированного списка языков.
+Adding a directory with `language.json` adds a language to Settings after publication and refresh; `enabled` controls availability. Renaming updates the display name. Story additions/deletions appear in the catalogue after publication and client refresh. The frontend has no fixed supported-language list.
 
-## 6. Контракты данных
+## 6. Data contracts
 
 ### 6.1. language.json
 
@@ -238,23 +210,23 @@ history-of-the-day-content/
 { "code": "nl", "name": "Nederlands", "enabled": true }
 ```
 
-Все поля обязательны: `code` и `name` — строки, `enabled` — boolean. Название на самом языке. Флаги стран, порядок сортировки и перечень уровней в контракт не добавляются.
+All fields are required: `code` and `name` are strings; `enabled` is a boolean. The name is in the language itself. Country flags, sorting order and a level list are not part of this contract.
 
 ### 6.2. story.json
 
-| Поле | Тип и назначение |
+| Field | Type and purpose |
 | --- | --- |
-| schemaVersion | Число, версия контракта; MVP — 1 |
-| language | Строка, код языка |
-| date | Строка YYYY-MM-DD |
-| title | Строка, общий заголовок |
-| description | Строка, исторический контекст и описание изображения |
-| image | Строка, имя файла изображения |
-| imageCredit | Необязательный объект: обязательный text, необязательный url |
-| sources | Непустой массив объектов `{ "title": string, "url": string }` |
-| levels | Объект со всеми ключами A0, A1, A2, B1, B2 |
+| schemaVersion | Number; contract version, 1 for the MVP |
+| language | String; language code |
+| date | String in YYYY-MM-DD form |
+| title | String; overall title |
+| description | String; historical context and image description |
+| image | String; image filename |
+| imageCredit | Optional object with required text and optional url |
+| sources | Nonempty array of `{ "title": string, "url": string }` objects |
+| levels | Object containing all A0, A1, A2, B1 and B2 keys |
 
-Все поля, кроме `imageCredit`, обязательны.
+All fields except `imageCredit` are required.
 
 ```typescript
 interface StoryLevel {
@@ -270,7 +242,7 @@ interface QuizQuestion {
 }
 ```
 
-`imageCredit` необязателен для совместимости со старым контентом. Для новых историй skill формирует его, если изображение требует атрибуции. Соответствие исходному контракту skill проверяется отдельно.
+`imageCredit` remains optional for legacy compatibility. For new stories, the Skill supplies it when attribution is required. Its text is required when the object is present; its URL is optional. Compatibility with the original Skill contract is checked separately.
 
 ### 6.3. manifest.json
 
@@ -284,9 +256,9 @@ interface QuizQuestion {
 }
 ```
 
-Manifest содержит версию, время генерации и только активные языки с кодом, названием и датами. Заголовки, изображения, описания и уровни не дублируются. Он полностью пересоздаётся по `stories/`, включая удаления. Будущие даты допустимы в manifest, видимость ограничивает клиент.
+The manifest contains the version, generation time and active languages only, with their codes, names and dates. It does not duplicate titles, images, descriptions or levels. Regenerate it entirely from `stories/`, including deletions. Future dates are permitted in the manifest; the client restricts visibility.
 
-### 6.4. Адреса ресурсов
+### 6.4. Resource URLs
 
 ```text
 <contentBaseUrl>/config/app.json
@@ -295,15 +267,15 @@ Manifest содержит версию, время генерации и тол�
 <contentBaseUrl>/stories/<language>/<date>/<image>
 ```
 
-Базовый адрес задаётся `VITE_CONTENT_BASE_URL`; локальный HTTP-сервер использует тот же контракт.
+Set the base URL through `VITE_CONTENT_BASE_URL`; the local HTTP server uses the same contract.
 
-## 7. Административная конфигурация — Q-05, Q-07, Q-08
+## 7. Administrative configuration — Q-05, Q-07, Q-08
 
-Администратор меняет `config/app.json` через GitHub, с историей и возможностью отката. Отдельной панели нет. Название и доступность языка управляются `language.json`, наличие историй — файлами и manifest, предпочтения — пользователем, URL подключения — окружением разработчика.
+Administrators change `config/app.json` through GitHub with history and rollback. There is no separate administration panel. `language.json` controls language names/availability; files and the manifest determine story availability; users control preferences; the developer environment supplies the connection URL.
 
-### 7.1. Схема app.json версии 1
+### 7.1. app.json schema version 1
 
-Все показанные группы и поля обязательны. Значения ниже — согласованные исходные значения.
+All groups and fields shown below are required. These are the agreed initial values.
 
 ```json
 {
@@ -333,179 +305,178 @@ Manifest содержит версию, время генерации и тол�
 }
 ```
 
-Правила runtime-валидации:
+Runtime validation rules:
 
-- `schemaVersion` — целое 1; `app.name` — непустая строка; `defaultLocale` — только `en`.
-- `availableLevels` содержит все пять A0–B2 без повторов и исключений; `defaultLevel` — A1. Административное ограничение уровней запрещено.
-- Feature flags и `maintenance.enabled` — boolean.
-- Тема — `auto`, `light`, `dark`, с приоритетами раздела 4.3.
-- Все три варианта шрифта обязательны. Размеры — числа 12–32 px, строго small < medium < large. `defaultFontSize` — один из этих вариантов, исходно medium.
-- `requestTimeoutMs` — целое 1000–60000, исходно 10000; `retryAttempts` — целое 0–3, исходно 2 повторные попытки после первоначального запроса.
-- Первый запрос конфигурации до получения удалённых настроек использует фиксированные 10000 мс и 2 повтора.
-- `maintenance.message` — непустой обычный текст.
-- Некорректная конфигурация отклоняется целиком.
+- `schemaVersion` is integer 1; `app.name` is nonempty; `defaultLocale` is only `en`.
+- `availableLevels` contains all five A0–B2 levels without duplicates or omissions; `defaultLevel` is A1. Administrative restrictions on levels are not supported.
+- Feature flags and `maintenance.enabled` are booleans.
+- Theme is `auto`, `light` or `dark`, with the priorities in section 4.3.
+- All three font choices are required. Sizes are numbers within 12–32 px, strictly small < medium < large. `defaultFontSize` is one of those choices, initially medium.
+- `requestTimeoutMs` is an integer within 1000–60000, initially 10000. `retryAttempts` is an integer within 0–3, initially 2 retries after the first request.
+- Configuration bootstrap before remote settings are available uses fixed 10000 ms and two retries.
+- `maintenance.message` is nonempty plain text.
+- Reject invalid configuration as a whole.
 
-Группа `content` с `hideFutureStories` удалена: скрытие будущих историй безусловно. Количество вопросов и ответов, алгоритм результата, навигация, структура компонентов и поддерживаемые версии контрактов конфигурацией не меняются.
+The `content` group with `hideFutureStories` has been removed: future stories are always hidden. Configuration cannot change question/option counts, scoring, navigation, component structure or supported contract versions.
 
-### 7.2. Загрузка и применение
+### 7.2. Loading and applying configuration
 
-Конфигурация загружается при запуске и обновлении ленты. Компоненты получают её через единый механизм и не дублируют значения. Проверки обязательны на публикации и клиенте. На первом запуске без корректной конфигурации показываются ошибка и Retry. При ошибке обновления сохраняется прежний корректный набор данных. Публичная конфигурация не содержит секретов, токенов и паролей.
+Load configuration at startup and feed refresh. Components access it through one shared mechanism without duplicating values. Validate it before publication and on the client. Startup without valid configuration shows an error and Retry. A failed refresh retains the previous valid dataset. Public configuration contains no secrets, tokens or passwords.
 
-Отключение архива скрывает выбор даты и возвращает ленту на сегодня. Остальные флаги скрывают соответствующие элементы викторины, исторических источников, управления шрифтом и Pull to refresh. Сохранённый размер шрифта продолжает действовать; атрибуция изображения остаётся видимой.
+Disabling archive hides date controls and returns the feed to today. Other flags hide quiz, historical sources, font controls and refresh controls as appropriate. The refresh flag controls both the gesture and the secondary button. The saved font size still applies, and image attribution remains visible.
 
-Режим обслуживания показывает отдельный экран с сообщением и Retry, блокируя остальные экраны. Изменения применяются при запуске или успешном обновлении ленты. Во время чтения и викторины конфигурация принудительно не обновляется, поэтому эти действия не прерываются.
+Maintenance displays a separate screen with the plain-text message and Retry, blocking normal screens. Apply changes at startup or a successful feed refresh. Do not force configuration updates during Reader or Quiz; those flows remain uninterrupted.
 
-## 8. Валидация и публикация — Q-14
+## 8. Validation and publication — Q-14
 
-Проверяются все истории в `stories/`, включая отключённые языки, и административная конфигурация.
+Validate all stories in `stories/`, including disabled languages, and administrative configuration.
 
-| Объект | Проверка |
+| Object | Validation |
 | --- | --- |
-| JSON | Корректная структура и поддерживаемая версия |
-| language.code | Соответствие каталогу |
-| Дата | Существующая календарная дата YYYY-MM-DD |
-| story.language и story.date | Соответствие каталогам |
-| Изображение | Указанный файл существует |
-| Источники | Не менее одного, непустой title, корректные HTTP/HTTPS URL |
-| Уровни | Все A0–B2 |
-| Заголовок, текст, мораль | Непустые |
-| Викторина уровня | Ровно три вопроса |
-| Варианты вопроса | Ровно четыре |
-| correctIndex | Целое 0–3 |
-| app.json | Соответствие схеме раздела 7 |
+| JSON | Valid structure and supported version |
+| language.code | Matches its directory |
+| Date | Existing calendar date in YYYY-MM-DD form |
+| story.language and story.date | Match their directories |
+| Image | Referenced file exists |
+| Sources | At least one, nonempty title, valid HTTP/HTTPS URLs |
+| Levels | All A0–B2 |
+| Title, text and moral | Nonempty |
+| Level quiz | Exactly three questions |
+| Question options | Exactly four |
+| correctIndex | Integer 0–3 |
+| app.json | Matches section 7 |
 
-Любая некорректная история или конфигурация отменяет публикацию целиком; предыдущая публикация остаётся доступной. Пропускать повреждённые истории при публикации нельзя. Клиент проверяет структуру во время выполнения, TypeScript-модели этого не заменяют. Достоверность и фактическую доступность внешних ссылок обеспечивает skill, не frontend или CI/CD.
+Any invalid story or configuration cancels the entire publication; the previous publication remains available. Do not silently skip damaged stories. The client validates structure at runtime; TypeScript models do not replace this. The Skill is responsible for historical accuracy and actual external-source availability, rather than the frontend or CI/CD.
 
-Процесс: сканирование `stories/` и `language.json`, определение активных языков и дат, проверка всех данных и изображений, полная генерация manifest, единый deployment после успешной проверки. Генератору достаточно JavaScript и стандартных возможностей Node.js. Manifest включает только активные языки.
+Process: scan `stories/` and `language.json`, determine active languages and dates, validate all data/images, regenerate the manifest completely, and deploy one snapshot only after successful validation. JavaScript and standard Node.js capabilities are sufficient for the generator. The manifest contains only active languages.
 
-Публичный результат содержит config/app.json, manifest.json, JSON историй и изображения. Скрипты, workflow, README и language.json клиенту не нужны, публиковать их не требуется.
+The public snapshot contains `config/app.json`, `manifest.json`, story JSON and images. Scripts, workflows, README and `language.json` are not client dependencies and need not be published.
 
-## 9. Загрузка и обновление — Q-12, Q-13
+## 9. Loading and refresh — Q-12, Q-13
 
-### 9.1. Кеширование и атомарность
+### 9.1. Caching and atomicity
 
-Конфигурация, manifest и истории запрашиваются с `fetch` и `cache: 'no-store'`. Manifest загружается целиком. Истории повторно используются из памяти в пределах сессии, при обновлении загружаются заново. Изображения используют стандартное HTTP-кеширование; при замене изображения публикуется новое имя файла и обновляется `image`.
+Fetch configuration, manifest and stories with `cache: 'no-store'`. Load the entire manifest. Reuse validated stories in session memory; fetch them again during refresh. Images use normal HTTP caching. Replacing an image requires publishing a new filename and updating `image`.
 
-Обновление атомарно: сначала загружаются и проверяются конфигурация, manifest и необходимые истории, затем одновременно заменяются данные на экране и кеш историй. При сбое любого обязательного запроса сохраняется весь предыдущий корректный набор, показываются ошибка и Retry. Отсутствие истории в manifest не является ошибкой. Сбой изображения не отменяет обновление, используется placeholder.
+Refresh is atomic: load and validate configuration, manifest and required stories before replacing displayed data and the story cache together. Any required request failure retains the entire previous valid dataset with an error and Retry. A story absent from the manifest is not an error. Image failure does not cancel refresh; use a placeholder.
 
-Pull to refresh доступен только на верхней границе прокрутки Stories, с индикатором. Успешное обновление загружает конфигурацию, manifest и истории выбранных языков, заменяет кеш, устанавливает текущую локальную дату и обновляет ленту без перезагрузки приложения. `window.location.reload()` не используется. Принудительного refresh в Reader/Quiz и баннера новой версии нет. Дополнительная библиотека жестов пока не требуется.
+Pull to refresh works only at the top of Stories and shows an indicator. A successful refresh loads configuration, manifest and stories for selected languages, replaces the cache, selects the current local date and updates the feed without reloading the application. The secondary Refresh stories button invokes the same operation as described in section 4.7. Do not use `window.location.reload()`. Reader/Quiz/Result have no refresh controls or update banner. No additional gesture library is currently required.
 
-GitHub Pages использует CDN; `no-store` не гарантирует мгновенного появления публикации. Политика проверяется интеграционно. Офлайн-кеш, Service Worker, фоновый polling контента и собственная сложная система кеширования не используются.
+GitHub Pages uses a CDN; `no-store` does not guarantee immediate publication visibility. Verify caching behaviour during integration. There is no offline cache, Service Worker, background content polling or custom complex caching system.
 
-### 9.2. Смена суток
+### 9.2. Day rollover
 
-При наступлении нового дня открытая сегодняшняя лента переходит на новую локальную дату и загружает истории. Если пользователь просматривает архив, выбранная дата сохраняется.
+When a new local day begins, an open today feed switches to that date and loads its stories. Preserve a selected archive date.
 
-Reader и Quiz не прерываются. При возврате в сегодняшнюю ленту показывается новый день, при возврате в архив сохраняется архивная дата. Те же проверки выполняются при возвращении из свёрнутого приложения. При ошибке загрузки сохраняется прежняя лента и показывается Retry. Проверка смены локальной даты не требует polling контента.
+Do not interrupt Reader, Quiz or their result context. Returning to the today feed uses the new day; returning to archive retains the archive date. Perform the same checks on resume from minimisation. A load failure retains the previous feed and offers Retry. Checking the local date does not require content polling.
 
-## 10. Ошибки, версии и миграции — Q-10, Q-11
+## 10. Errors, versions and migrations — Q-10, Q-11
 
-### 10.1. Состояния и ошибки
+### 10.1. States and errors
 
-| Ситуация | Поведение |
+| Situation | Behaviour |
 | --- | --- |
-| На сегодня нет историй | Пустое состояние `No stories for today yet` |
-| Для одного языка нет истории в manifest | Остальные истории показываются |
-| Manifest/config недоступен или невалиден при запуске | Ошибка и Retry |
-| Ошибка обновления | Предыдущие конфигурация и лента сохраняются целиком, Retry |
-| Изображение не загрузилось | Placeholder |
-| Все выбранные языки отключены | Settings; прежние предпочтения сохраняются |
-| Язык включён повторно | Восстановление прежних предпочтений |
-| Добавлены/удалены язык или история | Изменения после публикации и успешного обновления, с учётом будущих дат |
+| No stories today | Empty state: No stories for today yet |
+| One language has no story in the manifest | Show the other stories |
+| Manifest/config unavailable or invalid at startup | Error and Retry |
+| Refresh failure | Retain the complete previous configuration/feed and offer Retry |
+| Image load failure | Placeholder; preserve attribution |
+| All selected languages disabled | Settings; retain saved preferences |
+| Language re-enabled | Restore previous preferences |
+| Language/story added or removed | Apply after publication and successful refresh, subject to future-date rules |
 
-При обычной загрузке сбой или невалидность отдельного story.json не скрывает остальные истории: для проблемной истории показываются сообщение и Retry. При обновлении существующей ленты действует атомарность раздела 9.
+During ordinary loading, a failed or invalid individual `story.json` does not hide other stories: show its error and Retry. Refresh of an existing feed follows section 9's atomicity rule.
 
-Ошибка чтения настроек показывает ошибку с Retry и не перезаписывает данные. Повреждённые или неизвестной версии настройки предлагается явно сбросить через Reset settings; до подтверждения они не перезаписываются. При ошибке записи выбор сохраняется на экране, предлагается повтор записи; успешное сохранение не показывается. В Telegram автоматического fallback на localStorage нет.
+Preference read failures show an error and Retry without overwriting data. Corrupt or unknown-version preferences offer explicit Reset settings and are not overwritten before confirmation. Write failures retain the selection on screen and offer another save attempt without claiming success. Inside Telegram, do not fall back automatically to localStorage. Quiz-result read/validation/write errors follow section 4.6; preference Reset must not remove scores.
 
-### 10.2. Изменение схем
+### 10.2. Schema changes
 
-В MVP поддерживается `schemaVersion: 1`. Configuration, manifest, stories, preferences and quiz-result records have independent versions. Неизвестная версия внешних данных отклоняется: при запуске показываются ошибка и Retry, при обновлении сохраняются предыдущие корректные данные. Для настроек неизвестной версии доступен явный Reset settings.
+The MVP supports `schemaVersion: 1`. Configuration, manifest, stories, preferences and quiz-result records have independent versions. Reject unknown external-data versions: show an error and Retry at startup; retain the previous valid data on refresh. Unknown preference versions permit explicit Reset settings. Unknown quiz-result versions block Start with Retry and must not be overwritten.
 
-Совместимое расширение, например необязательное поле, которое старый клиент может игнорировать, допускается без повышения версии. Изменение обязательных полей, их типов или смысла требует новой версии.
+Compatible additions, such as optional fields an older client can ignore, may retain the version. Changes to required fields, their types or meaning require a new version.
 
-Порядок несовместимого изменения:
+For a breaking change:
 
-1. Определить новую версию контракта.
-2. Обновить приложение для переходной поддержки старой и новой схем с приведением к общей внутренней модели.
-3. Опубликовать приложение, затем контент новой версии.
-4. Обновить валидатор и генератор manifest в Content Repository для соответствующих контрактов.
+1. Define the new contract version.
+2. Update the application to support both old and new schemas during transition and map them to a common internal model.
+3. Publish the compatible application before publishing new-version content.
+4. Coordinate the Content Repository validator and manifest generator for the corresponding contracts before that content publication.
 
-Известные старые версии настроек мигрируются автоматически с сохранением выбора. Сброс используется только для неизвестной или повреждённой структуры и требует явного действия пользователя.
+Migrate known older preference versions automatically while preserving choices. Reset is for unknown or corrupt structures and requires explicit user action. Do not invent historical schemas to implement speculative migrations.
 
-## 11. Технологии и предложенная организация frontend
+## 11. Technologies and proposed frontend organisation
 
-Стек: Vue 3, Composition API, TypeScript, Vite, npm, Fetch API, обычный CSS, Telegram WebApp API, Vitest, Oxlint, ESLint, Prettier. Среда: Windows, PowerShell, IntelliJ IDEA. Локальный web-MVP реализован; результаты приёмки и границы интеграций зафиксированы в [документации](docs/README.md). Актуальное окружение и реализацию нужно проверять перед задачей. Node.js — инструмент разработки и генератора manifest, не собственный backend приложения. Допустимые версии Node.js определяет engines в package.json: `^22.22.2 || ^24.15.0 || >=26.0.0`; записанная локальная среда — Node.js 26.14.0/npm 11.21.3. Публикация frontend проверена в итерации 14; полноценная Telegram-интеграция остаётся отдельным этапом.
+Stack: Vue 3, Composition API, TypeScript, Vite, npm, Fetch API, plain CSS, Telegram WebApp API, Vitest, Oxlint, ESLint and Prettier. Recorded development environment: Windows, PowerShell and IntelliJ IDEA. The local web MVP is implemented; acceptance evidence and integration limits are in [the documentation](docs/README.md). Check the actual environment and implementation before starting a task. Node.js is a development/content-generator tool, not a custom application backend. Supported Node.js versions are defined by package.json engines: `^22.22.2 || ^24.15.0 || >=26.0.0`; recorded local versions are Node.js 26.14.0/npm 11.21.3. Frontend publication was accepted in iteration 14; Telegram integration and user-reported iPhone/iPad acceptance were recorded in iterations 15–16 within the limits of T-04.
 
-Для MVP не используются Vue Router, Pinia, Axios, Tailwind CSS, UI framework и Service Worker. Дополнительные зависимости вводятся только при необходимости.
+The MVP does not use Vue Router, Pinia, Axios, Tailwind CSS, a UI framework or Service Worker. Add dependencies only when necessary.
 
-Предложенные слои: Views/Components для отображения и действий, composables для общего реактивного состояния и логики, Services для HTTP/хранения/Telegram/config, Types для моделей, Utils для дат и валидации. Сервисы — обычные TypeScript-модули без компонентов и реактивного состояния. Контент-сервис загружает и проверяет данные, формирует URL, обрабатывает HTTP-ошибки, но не выбирает языки и уровни пользователя. Состояние composables разделяется между потребителями, а не создаётся заново при каждом вызове.
+Proposed responsibilities: Views/Components render UI and handle actions; composables own shared reactive state and application logic; Services handle HTTP, storage, Telegram and configuration; Types describe models; Utils contain small date/validation functions. Services are ordinary TypeScript modules without components or reactive state. Content services load/validate data, construct URLs and handle HTTP errors, but do not select the user's languages or levels. Composable state is shared between consumers rather than recreated on every call.
 
-Предложенные экраны: settings, stories, story, quiz, quiz-result. Возможные composables: useContent, usePreferences, useNavigation, useQuiz, usePullToRefresh, useTheme, useConfig. Для конфигурации предложены types/config.ts и services/config.service.ts. Имена файлов, дерево компонентов и сигнатуры — предложения, не требование создавать все файлы заранее.
+The five screen roles are settings, stories, story, quiz and quiz-result. Illustrative composables include useContent, usePreferences, useNavigation, useQuiz, usePullToRefresh, useTheme and useConfig; earlier suggestions included types/config.ts and services/config.service.ts. These names, component trees and signatures are proposals, not a requirement to create every file or rename the existing implementation.
 
-## 12. Критерии приёмки
+## 12. Acceptance criteria
 
-| ID | Проверяемый результат |
+| ID | Verifiable outcome |
 | --- | --- |
-| AC-01 | Frontend и контент публикуются независимо, новая история доступна без пересборки frontend |
-| AC-02 | Новый активный язык обнаруживается по файлам и manifest без изменения кода |
-| AC-03 | Лента использует выбранные языки и отдельный уровень каждого |
-| AC-04 | Manifest загружается целиком, истории — только для нужной даты и выбранных языков |
-| AC-05 | Отсутствие истории одного языка не скрывает остальные; отсутствие всех даёт пустое состояние |
-| AC-06 | Языки, уровни и шрифт восстанавливаются из соответствующего хранилища |
-| AC-07 | Отключение/включение языка сохраняет прежний выбор и уровень |
-| AC-08 | Будущие истории всегда скрыты; новая дата обновляет сегодняшнюю ленту, сохраняет архив и не прерывает Reader/Quiz |
-| AC-09 | История содержит выбранный уровень и викторину из трёх вопросов по четыре варианта |
-| AC-10 | Добавления, изменения и удаления отражаются в полностью пересозданном manifest |
-| AC-11 | Одна невалидная история любого языка или конфигурация блокирует публикацию; прежняя доступна |
-| AC-12 | Проверяются каталоги, даты, версии, уровни, викторины, источники и изображения |
-| AC-13 | Клиент проверяет внешние данные во время выполнения |
-| AC-14 | Конфигурация и флаги применяются без пересборки frontend |
-| AC-15 | Pull to refresh атомарно обновляет данные на сегодня без перезагрузки |
-| AC-16 | Неудачное обновление сохраняет прежние конфигурацию и ленту целиком |
-| AC-17 | На старте при ошибке manifest/config доступны ошибка и Retry; при сбое изображения — placeholder |
-| AC-18 | Нет собственного backend, БД, Service Worker и офлайн-кеша |
-| AC-19 | Проверены актуальность JSON и обновление изображений с новым именем с учётом CDN |
-| AC-20 | Без настроек открыт Settings, после Save — лента; повторный запуск — сегодня |
+| AC-01 | Frontend and content publish independently; a new story is available without rebuilding frontend |
+| AC-02 | New active languages are discovered through files and the manifest without code changes |
+| AC-03 | The feed uses selected languages and an individual level for each |
+| AC-04 | Load the entire manifest, but stories only for the required date and selected languages |
+| AC-05 | Missing one language's story does not hide others; no stories produces an empty state |
+| AC-06 | Languages, levels and font choice are restored from the appropriate storage |
+| AC-07 | Disabling/re-enabling a language preserves the previous selection and level |
+| AC-08 | Future stories are always hidden; a new day updates the today feed, preserves archive context and does not interrupt Reader/Quiz |
+| AC-09 | A story provides the selected level and a quiz with three questions and four options each |
+| AC-10 | Additions, changes and deletions appear in a completely regenerated manifest |
+| AC-11 | One invalid story in any language, or invalid configuration, blocks publication; the previous publication remains available |
+| AC-12 | Validate directories, dates, versions, levels, quizzes, sources and images |
+| AC-13 | The client validates external data at runtime |
+| AC-14 | Apply configuration and feature flags without rebuilding frontend |
+| AC-15 | Pull to refresh atomically loads today's data without reloading the application |
+| AC-16 | Failed refresh retains the complete previous configuration and feed |
+| AC-17 | Startup manifest/config failures show an error and Retry; image failures use a placeholder |
+| AC-18 | No custom backend, database, Service Worker or offline cache |
+| AC-19 | Verify JSON freshness and image replacement with a new filename, accounting for CDN behaviour |
+| AC-20 | Without preferences, open Settings; successful Save opens the feed; relaunch opens today |
 | AC-21 | Cards show image, language, level, level-specific title and optional quiz count; the date appears once above the feed, not per card |
-| AC-22 | Архив в Stories; стрелки пропускают пустые даты, календарь допускает даты с историями выбранных активных языков до сегодня включительно; Back to today допускает пустую ленту |
-| AC-23 | Reader показывает description, полные источники с внешними ссылками и доступную атрибуцию |
-| AC-24 | One question at a time; result shows score and correct answers; saved completion prevents a second attempt for that language/date/level and replaces Start quiz in Reader |
-| AC-25 | Pull to refresh только наверху Stories, с индикатором, недоступен в Reader/Quiz |
-| AC-26 | Начальные языки nl/en без предвыбора; минимум один активный обязателен, при выборе уровень A1 |
-| AC-27 | Если все выбранные языки отключены, открыт Settings с сохранением прежних предпочтений |
-| AC-28 | Языки и карточки сортируются по названию, изменение уровня действует и в архиве |
+| AC-22 | Archive is inside Stories; arrows skip empty dates; the calendar permits dates with stories for selected active languages up to today; Back to today permits an empty feed |
+| AC-23 | Reader shows description, full historical sources with external links and available image attribution |
+| AC-24 | One question at a time; Result shows score and correct answers; saved completion prevents a second attempt for that language/date/level and replaces Start quiz in Reader |
+| AC-25 | Pull to refresh is available only at the top of Stories, with an indicator, and unavailable in Reader/Quiz |
+| AC-26 | Initial languages nl/en have no preselection; at least one active language is mandatory, with A1 assigned on selection |
+| AC-27 | If all selected languages are disabled, open Settings while retaining previous preferences |
+| AC-28 | Sort languages/cards by language name; level changes apply to archive content too |
 | AC-29 | Next requires an answer; no previous-question Back or Try again; correctness is revealed only on Result; confirmed unfinished exit resets answers; only completion consumes the attempt |
-| AC-30 | UI английский; тема следует правилам Telegram/auto/light/dark без пользовательского переключателя |
-| AC-31 | Config проверяется по разделу 7; все уровни и варианты шрифта постоянны, hideFutureStories отсутствует |
-| AC-32 | Флаги скрывают соответствующие элементы, обслуживание блокирует остальные экраны и показывает сообщение с Retry |
-| AC-33 | Атрибуция независима от sources, выбранный размер действует при отключённом управлении шрифтом |
-| AC-34 | Неизвестные схемы отклоняются; известные старые настройки мигрируются, неизвестные и повреждённые не перезаписываются без явного сброса |
-| AC-35 | Ошибки отдельной истории допускают остальные при обычной загрузке; ошибки хранилища имеют Retry без ложного успеха и fallback |
-| AC-36 | Config/manifest/story используют no-store; истории кешируются в памяти сессии и заново загружаются при обновлении |
-| AC-37 | Публикация валидирует отключённые языки, manifest содержит только активные |
-| AC-38 | Лента, Settings и Reader соответствуют актуальному набору SVG по композиции, иерархии, изображениям, метаданным и акцентам; атрибуция сохранена |
-| AC-39 | Нижняя Stories/Settings закреплена, активный раздел различим, safe areas и резерв места исключают перекрытие контента |
-| AC-40 | Мобильный и широкий web адаптивны; Telegram chrome не имитируется; контекст Telegram имеет приоритет темы и безопасные отступы |
-| AC-41 | Settings/Reader/состояния согласованы визуально, доступны клавиатуре и читаемы в светлом/тёмном оформлении |
+| AC-30 | English UI; theme follows Telegram/auto/light/dark rules without a user switch |
+| AC-31 | Validate configuration against section 7; all levels/font choices remain permanent; hideFutureStories is absent |
+| AC-32 | Flags hide their corresponding controls; maintenance blocks normal screens and shows a message with Retry |
+| AC-33 | Attribution is independent of sources; the selected font size applies even with font controls disabled |
+| AC-34 | Reject unknown schemas; migrate known older preferences; do not overwrite unknown/corrupt preferences without explicit Reset |
+| AC-35 | Individual-story failures allow other stories during ordinary loading; storage failures offer Retry without false success or fallback |
+| AC-36 | Config/manifest/story requests use no-store; stories are cached in session memory and fetched again on refresh |
+| AC-37 | Publication validates disabled languages; the manifest contains active languages only |
+| AC-38 | Feed, Settings and Reader follow the current SVG composition, hierarchy, images, metadata and accents while preserving attribution |
+| AC-39 | Fixed Stories/Settings navigation shows the active section; safe areas and reserved spacing prevent content overlap |
+| AC-40 | Mobile and wide web layouts adapt; Telegram chrome is not imitated; Telegram theme/safe areas take precedence |
+| AC-41 | Settings, Reader and states are visually consistent, keyboard accessible and readable in light/dark themes |
 
-## 13. Статус согласования и технические проверки
+## 13. Agreed decisions and technical checks
 
-Все вопросы Q-01–Q-14 закрыты решениями пользователя и отражены выше. Уточнение Q-07 заменяет предложение ограничивать availableLevels из Q-05: все пять уровней обязательны, удаления и автоматической замены уровня из-за административного ограничения нет.
+All Q-01–Q-14 questions are closed by user decisions reflected above. The Q-07 clarification supersedes Q-05's earlier proposal to restrict availableLevels: all five levels are mandatory, with no removal or automatic preference replacement caused by administrative level restrictions.
 
-Остаются технические проверки, а не несогласованные пользовательские сценарии:
+The following are technical checks, not unresolved product decisions:
 
-- **T-01 — выполнена для записанных корпусов, 8 декабря 2026.** [Исторический отчёт итерации 12](docs/SKILL_COMPATIBILITY.md) относится к пяти nl-выпускам и прежней схеме; машинный JSON-снимок больше не хранится. Позднее проверены шесть nl/en-выпусков; действующий Skill уже использует ISO 639-1, прежнее различие BCP 47 устранено. Оставшиеся различия и ограничения записаны в [Content Repository](https://github.com/voylenkong/de-geschiedenis-van-de-dag-content/blob/main/docs/CONTENT_COMPATIBILITY.md). Историческая достоверность и права заново не подтверждались; проверка конкретного корпуса не гарантирует совместимость будущих файлов. Контент опубликован и проверен в [итерации 13](docs/CONTENT_PUBLICATION.md). Публикация frontend и физический Telegram — отдельные проверки. Сокращённые примеры с пустыми quiz невалидны.
-- **T-02 — выполнена для записанных проверок, 8–9 декабря 2026.** Node.js 26.14.0/npm 11.21.3 проверены локально; workflow использует Node.js 24.15.0. Публичный Content Repository — `voylenkong/de-geschiedenis-van-de-dag-content`, Pages — `https://voylenkong.github.io/de-geschiedenis-van-de-dag-content/`. Frontend опубликован по адресу `https://voylenkong.github.io/de-geschiedenis-van-de-dag-fe/`; пути ресурсов, HTTPS и публичный браузерный сценарий проверены в [итерации 14](docs/FRONTEND_PUBLICATION.md).
-- **T-03 — выполнена для записанных публикаций, 8–9 декабря 2026.** Точные артефакты сверены с Pages по HTTPS/MIME/CORS и SHA-256; настоящий HTTP-клиент использует no-store для JSON. Проверены изменения каталога, новое имя изображения, отказ невалидного отключённого языка и восстановление. Pages отдаёт max-age=600; зафиксированные наблюдения одного edge не гарантируют мгновенное глобальное обновление. Доказательства контентной части: [отчёт](docs/CONTENT_PUBLICATION.md). В итерации 14 все четыре публичных файла frontend совпали с точным артефактом CI по SHA-256 и MIME; проверены HTTPS-пути и refresh с опубликованным контентом без пересборки. [Результаты frontend](docs/FRONTEND_PUBLICATION.md).
-- **T-04 - accepted within agreed limits, 11 December 2026; partial for the full client matrix.** The user confirmed iPhone/iPad gestures, Reader resume, unfinished quiz exit/restart, completed-score relaunch persistence and level isolation, image-credit/source navigation, theme/rotation, offline preferences/result saves and feed refresh Retry. See [iteration 16](docs/TELEGRAM_ACCEPTANCE.md). Exact device/OS/Telegram versions, Android and real midnight are unverified. Earlier iOS launch/preferences checks are retained in [iteration 15](docs/TELEGRAM_INTEGRATION.md). Scope-limited completion was explicitly approved; it is not acceptance of every target client.
+- **T-01 — complete for the recorded corpora, 8 December 2026.** The [historical iteration 12 report](docs/SKILL_COMPATIBILITY.md) covers five nl editions and the earlier schema; its machine-readable JSON snapshot is no longer retained. Six nl/en editions were subsequently checked. The current Skill uses ISO 639-1; the earlier BCP 47 difference was resolved. Remaining differences and limitations are recorded in the [Content Repository](https://github.com/voylenkong/de-geschiedenis-van-de-dag-content/blob/main/docs/CONTENT_COMPATIBILITY.md). Historical accuracy and rights were not re-established; checking one corpus does not guarantee future-file compatibility. Content publication was checked in [iteration 13](docs/CONTENT_PUBLICATION.md). Frontend publication and physical Telegram are separate checks. Abbreviated examples with empty quizzes are invalid.
+- **T-02 — complete for the recorded checks, 8–9 December 2026.** Node.js 26.14.0/npm 11.21.3 were checked locally; the workflow uses Node.js 24.15.0. The public Content Repository is `voylenkong/de-geschiedenis-van-de-dag-content`, with Pages at `https://voylenkong.github.io/de-geschiedenis-van-de-dag-content/`. Frontend is published at `https://voylenkong.github.io/de-geschiedenis-van-de-dag-fe/`; resource paths, HTTPS and the public browser flow were checked in [iteration 14](docs/FRONTEND_PUBLICATION.md).
+- **T-03 — complete for the recorded publications, 8–9 December 2026.** Exact artifacts were compared with Pages using HTTPS/MIME/CORS and SHA-256; the real HTTP client uses no-store for JSON. Checks covered catalogue changes, a new image filename, rejection of an invalid disabled-language story and restoration. Pages returned max-age=600; observations from one edge do not guarantee immediate global updates. Content evidence: [publication report](docs/CONTENT_PUBLICATION.md). In iteration 14, all four public frontend files matched the exact CI artifact by SHA-256 and MIME; HTTPS paths and refresh using published content without a frontend rebuild were checked. See [frontend results](docs/FRONTEND_PUBLICATION.md).
+- **T-04 — accepted within agreed limits, 11 December 2026; partial for the full client matrix.** The user confirmed iPhone/iPad gestures, Reader resume, unfinished quiz exit/restart, completed-score relaunch persistence and level isolation, image-credit/source navigation, theme/rotation, offline preferences/result saves and feed refresh Retry. See [iteration 16](docs/TELEGRAM_ACCEPTANCE.md). Exact device/OS/Telegram versions, Android and real midnight are unverified. Earlier iOS launch/preferences checks are retained in [iteration 15](docs/TELEGRAM_INTEGRATION.md). Scope-limited completion was explicitly approved; it is not acceptance of every target client.
 
+Recovering the entire early conversation is not a general blocking prerequisite. Technical checks do not require inventing new user-facing functionality.
 
-Повторное получение всей ранней переписки не является общим блокирующим условием. Проверки не требуют придумывать новые пользовательские функции.
+## 14. Scope boundaries
 
-## 14. Ограничения объёма
+The MVP excludes a custom backend, database, administration panel, offline cache, background content polling, Service Worker, update banner and a bot as the primary interface. Channel-wide notifications are deferred. Date, screen and open story are not persisted; completed quiz scores are stored separately.
 
-В MVP не входят собственный backend, база данных, административная панель, офлайн-кеш, фоновый polling, Service Worker, баннер новой версии и бот как основной интерфейс. Общие уведомления канала отложены. Date, screen and open story are not persisted; completed quiz scores are stored separately.
+Rejected approaches: stories bundled inside frontend through `import.meta.glob`, rebuilding Vue for every story, directory discovery through the GitHub REST API, manual date/language lists and refresh through `window.location.reload()`. Use the separate Content Repository, HTTP, generated manifest and state updates.
 
-Отменённые подходы: истории внутри frontend через import.meta.glob, пересборка Vue при каждой истории, обнаружение каталогов через GitHub REST API, ручные списки дат и языков, refresh через window.location.reload(). Используются отдельный Content Repository, HTTP, генерируемый manifest и обновление состояния.
-
-Технические проверки и предложенная организация кода не расширяют согласованный объём продукта.
+Technical checks and proposed code organisation do not expand the agreed product scope.
