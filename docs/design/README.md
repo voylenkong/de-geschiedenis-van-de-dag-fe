@@ -1,6 +1,6 @@
 # History of the Day - design references
 
-Current references reconciled with the application on 10 December 2026.
+Current references reconciled with the application and project documents on 11 December 2026.
 [REQUIREMENTS.md](../../REQUIREMENTS.md) defines behaviour;
 [DESIGN_SYSTEM.md](reference/DESIGN_SYSTEM.md) defines visual tokens and adaptations.
 SVGs are editable illustrations, not application components or pixel-perfect
@@ -92,4 +92,9 @@ These descriptions follow the current components and storage contracts. Historic
 [publication](../FRONTEND_PUBLICATION.md) and
 [Telegram integration](../TELEGRAM_INTEGRATION.md) describe their dated snapshots;
 they do not establish fresh visual or native-client acceptance of later changes.
+The [iteration 16 acceptance matrix](../TELEGRAM_ACCEPTANCE.md) separately records
+user-reported iPhone/iPad checks of the current quiz, credit and gesture flows.
+Completion was accepted within limits: exact native versions, Android and a real
+midnight crossing remain unverified. This documentation check is not a new browser
+or native-client acceptance pass.
 This reconciliation changes documentation and illustrations only.

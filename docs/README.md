@@ -17,7 +17,7 @@ recorded separately from earlier acceptance snapshots.
 
 | Document | Purpose and evidence scope |
 | --- | --- |
-| [Project review](PROJECT_REVIEW.md) | Local consistency checks before iteration 14, corrected test discovery and implementation-plan observations |
+| [Project review](PROJECT_REVIEW.md) | Historical local audit and 11 December follow-up: test discovery, tracked English plan and consistency checks |
 | [Design](design/README.md) | Consolidated guide to the current SVG references and web/Telegram adaptation |
 | [Local MVP acceptance](LOCAL_MVP_ACCEPTANCE.md) | Historical iteration 11 report using synthetic content |
 | [Skill compatibility](SKILL_COMPATIBILITY.md) | Historical iteration 12 audit of five Dutch editions and the schema then in use |
@@ -38,4 +38,6 @@ its Markdown report is retained. Public content availability does not
 establish publication of the frontend itself or operation in physical Telegram.
 
 Documentation prose is in English. Original edition titles retain their source
-language. SVG artwork is not translated or rewritten during documentation maintenance.
+language. SVG stories and example content retain their source language. Update SVGs when
+needed to reflect approved behaviour; they remain illustrative references rather
+than implementation or acceptance evidence.

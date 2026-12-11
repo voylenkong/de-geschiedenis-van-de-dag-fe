@@ -194,7 +194,7 @@ The [iteration 12 report](docs/SKILL_COMPATIBILITY.md) records five Dutch editio
 ## Runtime behaviour and code layout
 
 - `src/types/` defines external contracts and stable level/font choices; `src/utils/` contains runtime validation and local calendar helpers.
-- `src/services/` isolates HTTP, content access, local preferences, browser themes and Telegram appearance. It does not select the user's languages or levels.
+- `src/services/` isolates HTTP, content access, preferences, completed quiz results, browser themes and Telegram launch/storage/appearance. It does not select the user's languages or levels.
 - `src/composables/` manages shared configuration, preferences, feed personalisation, quiz state, refresh and lifecycle behaviour.
 - `src/components/` renders the five main screens and shared controls. Approved references and web/Telegram adaptations are described in the [design guide](docs/design/README.md).
 
@@ -204,18 +204,25 @@ Ordinary loading isolates individual story failures and offers Retry. Refresh pr
 
 Browser preferences are stored under `history-of-the-day.preferences`; Telegram CloudStorage uses `history-of-the-day-preferences`, because cloud keys do not allow dots. The storage system is selected once and never changed on failure. Languages, per-language levels and font choice are persisted as preferences. Completed quiz scores are stored separately per language/date/level, using schema version 1 records under `history-quiz-<language>-<date>-<level>` in the same selected storage system. Reader reads that key before permitting a quiz; saved scores replace Start quiz. Unfinished attempts remain in memory and can be restarted. Dates, active screens and open stories are not restored. Quiz read errors block Start and offer Retry; result write errors retain answers and offer Retry saving before returning to Stories. Unknown/corrupt quiz records are preserved and block a new attempt; preference Reset does not delete results. Storage failures offer explicit recovery; corrupt or unsupported saved preferences require Reset settings rather than silent replacement.
 
+Quiz completion is remembered while the selected browser or Telegram storage retains
+the record. This client-only application cannot enforce a per-person limit after
+storage clearing or across concurrent sessions. A forced close before a failed
+result write is retried can lose that unsaved result. Storage quota failures are
+reported; results are not silently evicted or moved to another storage backend.
+
 Archive dates survive navigation through Reader and Quiz. Local-day rollover and resume update a today context while retaining an archive context and avoiding interruptions to Reader, Quiz or Result. Feature flags and maintenance changes apply at startup or a successful data refresh, not through forced updates while reading.
 
 ## Acceptance evidence and remaining integration
 
-- [Project consistency review](docs/PROJECT_REVIEW.md): local checks on 9 December 2026, temporary-test discovery correction and observations about the unchanged implementation plan.
+- [Project consistency review](docs/PROJECT_REVIEW.md): the 9 December local audit and 11 December follow-up, including test discovery, the tracked English implementation plan and consistency checks.
 - [Frontend publication](docs/FRONTEND_PUBLICATION.md): iteration 14 workflow, Pages build settings and deployment acceptance status.
 - [Telegram integration](docs/TELEGRAM_INTEGRATION.md): iteration 15 implementation, BotFather setup and user-confirmed iOS acceptance.
+- [Telegram acceptance](docs/TELEGRAM_ACCEPTANCE.md): iteration 16 user-reported iPhone/iPad gestures and current flows, accepted within the documented limits.
 - [Local MVP acceptance](docs/LOCAL_MVP_ACCEPTANCE.md): historical iteration 11 checks with synthetic content, including browser flows and controlled lifecycle/error scenarios.
 - [Skill compatibility](docs/SKILL_COMPATIBILITY.md): historical iteration 12 evidence; later corpus checks are linked separately.
 - [Content publication](docs/CONTENT_PUBLICATION.md): iteration 13 Actions/Pages acceptance, rejected invalid publication, catalogue changes, restoration and CDN limitations.
 
-T-01 is complete for the recorded corpora, not all future content. Content portions of T-02/T-03 are complete for their documented snapshots. Iteration 14 established the frontend public URL and verified its artifact bytes, paths and browser flows. Iteration 15 added user-confirmed Telegram/CloudStorage checks on iOS. T-04 remains open for native gestures and the final client/version matrix; neither SDK mocks nor one reported client establish all-platform acceptance.
+T-01 is complete for the recorded corpora, not all future content. Content portions of T-02/T-03 are complete for their documented snapshots. Iteration 14 established the frontend public URL and verified its artifact bytes, paths and browser flows. Iteration 15 added user-confirmed Telegram/CloudStorage checks on iOS. Iteration 16 added user-reported iPhone/iPad gesture and current-flow checks. T-04 is accepted within those agreed limits and remains partial for the broader client matrix: exact device/OS/Telegram versions, Android and a real midnight crossing remain unverified. Neither SDK mocks nor one reported client establish all-platform acceptance.
 
 ## Git hooks and commits
 
@@ -248,9 +255,3 @@ Security fixes are handled separately from the weekly version-update groups.
 Automerge is disabled: review and merge updates manually after the existing PR
 checks pass. PR checks do not deploy; merging into master triggers the normal
 frontend publication workflow.
-
-Quiz completion is remembered while the selected browser or Telegram storage retains
-the record. This client-only application cannot enforce a per-person limit after
-storage clearing or across concurrent sessions. A forced close before a failed
-result write is retried can lose that unsaved result. Storage quota failures are
-reported; results are not silently evicted or moved to another storage backend.
